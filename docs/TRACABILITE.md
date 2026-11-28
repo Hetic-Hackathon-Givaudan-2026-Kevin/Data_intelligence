@@ -62,6 +62,8 @@ Le prototype a trois briques :
 
 **Signaux incomplets.**
 
+> **Mise à jour du 28/11/2026.** S-09 a maintenant l'adresse publique du rapport, S-08 et S-11 ne citent plus de disque local, et « pourquoi maintenant » signale S-02 et S-05 comme données anciennes. S-01, S-04 et S-07 restent sans référence (fictifs). Détail : `docs/RAPPORT_CORRECTIONS.md`.
+
 | Signal | Ce qui manque | Ce qu'il faudrait faire |
 |---|---|---|
 | S-01, S-04, S-07 | Pas de `source_ref` (comptes rendus et demande client). C'est autorisé parce que ces signaux sont fictifs, mais le commercial n'a rien à ouvrir | En vrai : un lien vers le compte rendu ou la demande dans le CRM |
