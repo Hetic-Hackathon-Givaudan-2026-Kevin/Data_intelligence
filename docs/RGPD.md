@@ -76,6 +76,8 @@ Deux exceptions à connaître :
 
 ## 4. Écarts à corriger
 
+> **Mise à jour du 28/11/2026.** Écart 1 corrigé dans ce dépôt (rôles « KAM A (fictif) »… dans `ia/donnees/clients.json` et `fiches_clients/`). Écarts 1, 2 et 3 : correctifs prêts pour l'API RAG dans `propositions/api-rag/`, à discuter en groupe. Détail : `docs/RAPPORT_CORRECTIONS.md`.
+
 | # | Écart | Où | Correction proposée | Qui |
 |---|---|---|---|---|
 | 1 | Nom du responsable commercial envoyé au LLM | Fiches de l'API RAG, `fiches_clients.json` | Remplacer le nom par un rôle | Amir, ou avec son accord |

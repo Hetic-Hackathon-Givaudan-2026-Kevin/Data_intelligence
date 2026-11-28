@@ -158,6 +158,8 @@ Fichier `meetings.json`. Un rendez-vous commercial préparé avec le Meeting Cop
 
 ## 6. Différences avec l'application de Tech (pour information)
 
+> **Mise à jour du 28/11/2026.** Un correctif pour l'application (rôles à la place des noms, module de correspondance des valeurs) est prêt dans `propositions/app-tech/`, à discuter en groupe. Les noms de personnes sont déjà retirés de la copie de ces données dans `ia/donnees/clients.json`.
+
 Comparaison faite avec les fichiers de `app-hackathon/web/data/json/` présents sur le poste d'Ossama (version du 12/11/2026). Les deux côtés n'ont pas le même jeu de données : Tech a 12 clients, 27 projets, 18 opportunités, 18 signaux et 11 rendez-vous ; la démo v2 de la Data a 3 clients, 7 projets, 6 opportunités, 11 signaux et 2 rendez-vous.
 
 ### Champs qui n'ont pas le même nom
