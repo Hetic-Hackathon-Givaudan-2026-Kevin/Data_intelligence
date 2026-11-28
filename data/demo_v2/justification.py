@@ -35,6 +35,7 @@ EQUIPES_PAR_CATEGORIE = {
 }
 SOURCES_MARKETING = {"market_trend", "company_report"}
 PREFIXES = {"fact": "", "hypothesis": "Hypothèse : ", "to_confirm": "À confirmer : "}
+AGE_MAX_JOURS = 365  # au-delà, un signal de marché est signalé comme ancien dans « pourquoi maintenant »
 
 
 def phrase(texte, evidence_type, sources):
@@ -57,6 +58,16 @@ def definition(niveau):
 
 def niveau_grille(critere, valeur):
     return next(n for n in critere["niveaux"] if n["valeur"] == valeur)
+
+
+def avertissement_age(s, recent):
+    """Avertit quand un signal de marché a plus d'un an de moins que le signal le plus récent :
+    il ne suffit plus à dire « pourquoi maintenant »."""
+    ecart = date.fromisoformat(recent["source_date"]) - date.fromisoformat(s["source_date"])
+    if ecart.days <= AGE_MAX_JOURS:
+        return ""
+    return (f" Donnée ancienne : plus d'un an avant le signal le plus récent ({date_fr(recent['source_date'])}), "
+            "à réactualiser.")
 
 
 def phrase_signal(s, texte):
@@ -105,7 +116,8 @@ def justifier(opp, client, signaux, contexte_rdv, criteres, sources_criteres, ch
     maintenant = [phrase_signal(recent, f"Signal le plus récent : {LIBELLES_SOURCE[recent['source_type']]} du "
                                         f"{date_fr(recent['source_date'])} ({recent['id']}).")]
     maintenant += [phrase_signal(s, f"Signal de marché rattaché ({LIBELLES_SOURCE[s['source_type']]}, "
-                                    f"{date_fr(s['source_date'])}, {s['id']}) : {s['description']}") for s in marche]
+                                    f"{date_fr(s['source_date'])}, {s['id']}) : {s['description']}"
+                                    + avertissement_age(s, recent)) for s in marche]
 
     potentiel = criteres["estimated_potential"]
     if opp["estimated_potential"] == potentiel["valeur_inconnue"]:
