@@ -1,0 +1,194 @@
+[
+  {
+    "id": "E-01",
+    "name": "Brisane Boissons",
+    "sector": "Boissons",
+    "division": "Taste & Wellbeing",
+    "country": "France",
+    "account_manager": "KAM Boissons (fictif)"
+  },
+  {
+    "id": "E-02",
+    "name": "Aquilon Drinks",
+    "sector": "Boissons",
+    "division": "Taste & Wellbeing",
+    "country": "Belgique",
+    "account_manager": "KAM Boissons (fictif)"
+  },
+  {
+    "id": "E-03",
+    "name": "Ondine Soft",
+    "sector": "Boissons",
+    "division": "Taste & Wellbeing",
+    "country": "Espagne",
+    "account_manager": "KAM Boissons (fictif)"
+  },
+  {
+    "id": "E-04",
+    "name": "Kilda Water",
+    "sector": "Boissons",
+    "division": "Taste & Wellbeing",
+    "country": "Irlande",
+    "account_manager": "KAM Boissons (fictif)"
+  },
+  {
+    "id": "E-05",
+    "name": "Sirocco Juices",
+    "sector": "Boissons",
+    "division": "Taste & Wellbeing",
+    "country": "Maroc",
+    "account_manager": "KAM Boissons (fictif)"
+  },
+  {
+    "id": "E-06",
+    "name": "Polaris Brew",
+    "sector": "Boissons",
+    "division": "Taste & Wellbeing",
+    "country": "Danemark",
+    "account_manager": "KAM Boissons (fictif)"
+  },
+  {
+    "id": "E-07",
+    "name": "Laiterie des Combes",
+    "sector": "Produits laitiers",
+    "division": "Taste & Wellbeing",
+    "country": "France",
+    "account_manager": "KAM Produits laitiers (fictif)"
+  },
+  {
+    "id": "E-08",
+    "name": "Fromagerie Albaret",
+    "sector": "Produits laitiers",
+    "division": "Taste & Wellbeing",
+    "country": "Suisse",
+    "account_manager": "KAM Produits laitiers (fictif)"
+  },
+  {
+    "id": "E-09",
+    "name": "Crèmerie Vallin",
+    "sector": "Produits laitiers",
+    "division": "Taste & Wellbeing",
+    "country": "France",
+    "account_manager": "KAM Produits laitiers (fictif)"
+  },
+  {
+    "id": "E-10",
+    "name": "Skyrdal Mejeri",
+    "sector": "Produits laitiers",
+    "division": "Taste & Wellbeing",
+    "country": "Norvège",
+    "account_manager": "KAM Produits laitiers (fictif)"
+  },
+  {
+    "id": "E-11",
+    "name": "Latteria Brenta",
+    "sector": "Produits laitiers",
+    "division": "Taste & Wellbeing",
+    "country": "Italie",
+    "account_manager": "KAM Produits laitiers (fictif)"
+  },
+  {
+    "id": "E-12",
+    "name": "Mleczarnia Wisła",
+    "sector": "Produits laitiers",
+    "division": "Taste & Wellbeing",
+    "country": "Pologne",
+    "account_manager": "KAM Produits laitiers (fictif)"
+  },
+  {
+    "id": "E-13",
+    "name": "Maison Ternac",
+    "sector": "Plats préparés et sauces",
+    "division": "Taste & Wellbeing",
+    "country": "France",
+    "account_manager": "KAM Plats préparés et sauces (fictif)"
+  },
+  {
+    "id": "E-14",
+    "name": "Cocina Alta",
+    "sector": "Plats préparés et sauces",
+    "division": "Taste & Wellbeing",
+    "country": "Espagne",
+    "account_manager": "KAM Plats préparés et sauces (fictif)"
+  },
+  {
+    "id": "E-15",
+    "name": "Saveurs du Rhin",
+    "sector": "Plats préparés et sauces",
+    "division": "Taste & Wellbeing",
+    "country": "Allemagne",
+    "account_manager": "KAM Plats préparés et sauces (fictif)"
+  },
+  {
+    "id": "E-16",
+    "name": "Atlas Épices",
+    "sector": "Plats préparés et sauces",
+    "division": "Taste & Wellbeing",
+    "country": "Maroc",
+    "account_manager": "KAM Plats préparés et sauces (fictif)"
+  },
+  {
+    "id": "E-17",
+    "name": "Bangkok Kitchen Co.",
+    "sector": "Plats préparés et sauces",
+    "division": "Taste & Wellbeing",
+    "country": "Thaïlande",
+    "account_manager": "KAM Plats préparés et sauces (fictif)"
+  },
+  {
+    "id": "E-18",
+    "name": "Nordhav Seafood",
+    "sector": "Plats préparés et sauces",
+    "division": "Taste & Wellbeing",
+    "country": "Norvège",
+    "account_manager": "KAM Plats préparés et sauces (fictif)"
+  },
+  {
+    "id": "E-19",
+    "name": "Lysa Cosmétiques",
+    "sector": "Hygiène et soins",
+    "division": "Fragrance & Beauty",
+    "country": "France",
+    "account_manager": "KAM Hygiène et soins (fictif)"
+  },
+  {
+    "id": "E-20",
+    "name": "Brumea Care",
+    "sector": "Hygiène et soins",
+    "division": "Fragrance & Beauty",
+    "country": "Belgique",
+    "account_manager": "KAM Hygiène et soins (fictif)"
+  },
+  {
+    "id": "E-21",
+    "name": "Verdalis Beauty",
+    "sector": "Hygiène et soins",
+    "division": "Fragrance & Beauty",
+    "country": "Allemagne",
+    "account_manager": "KAM Hygiène et soins (fictif)"
+  },
+  {
+    "id": "E-22",
+    "name": "Sakuya Beauty",
+    "sector": "Hygiène et soins",
+    "division": "Fragrance & Beauty",
+    "country": "Japon",
+    "account_manager": "KAM Hygiène et soins (fictif)"
+  },
+  {
+    "id": "E-23",
+    "name": "Andina Cuidado",
+    "sector": "Hygiène et soins",
+    "division": "Fragrance & Beauty",
+    "country": "Colombie",
+    "account_manager": "KAM Hygiène et soins (fictif)"
+  },
+  {
+    "id": "E-24",
+    "name": "Nordlys Skin",
+    "sector": "Hygiène et soins",
+    "division": "Fragrance & Beauty",
+    "country": "Suède",
+    "account_manager": "KAM Hygiène et soins (fictif)"
+  }
+]
