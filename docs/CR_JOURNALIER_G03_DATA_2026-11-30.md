@@ -1,6 +1,6 @@
 # Compte rendu journalier — Groupe 03 « Marvel » — Data — 30/11/2026
 
-> Dépôt : `Hetic-Hackathon-Givaudan-2026-Kevin/Data_intelligence` · Défi 01 (copilote pour commerciaux juniors) · Rédigé par Amir MERAKA (Data).
+> Dépôt : `Hetic-Hackathon-Givaudan-2026-Kevin/Data_intelligence` · Défi 01 (copilote pour commerciaux juniors).
 > Toutes les données citées sont **fictives** (aucun vrai client ni vraie marque).
 
 ## 1. Contexte et objectifs
