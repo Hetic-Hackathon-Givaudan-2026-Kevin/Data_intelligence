@@ -1,0 +1,738 @@
+{
+  "moteur": "data/demo_v2/detection.py + regles_detection.json (version de main)",
+  "global": {
+    "attendues": 36,
+    "detectees": 22,
+    "justes": 15,
+    "manquees": 21,
+    "en_trop": 7,
+    "precision": 0.682,
+    "rappel": 0.417,
+    "f1": 0.518,
+    "statut_juste": 15,
+    "pieges": 18,
+    "pieges_respectes": 11,
+    "clients_plantes": 3
+  },
+  "par_specialite": {
+    "Boissons": {
+      "attendues": 9,
+      "detectees": 5,
+      "justes": 3,
+      "manquees": 6,
+      "en_trop": 2,
+      "precision": 0.6,
+      "rappel": 0.333,
+      "f1": 0.428,
+      "statut_juste": 3,
+      "pieges": 5,
+      "pieges_respectes": 3,
+      "clients_plantes": 1
+    },
+    "Produits laitiers": {
+      "attendues": 9,
+      "detectees": 6,
+      "justes": 5,
+      "manquees": 4,
+      "en_trop": 1,
+      "precision": 0.833,
+      "rappel": 0.556,
+      "f1": 0.667,
+      "statut_juste": 5,
+      "pieges": 4,
+      "pieges_respectes": 3,
+      "clients_plantes": 0
+    },
+    "Plats préparés et sauces": {
+      "attendues": 9,
+      "detectees": 5,
+      "justes": 3,
+      "manquees": 6,
+      "en_trop": 2,
+      "precision": 0.6,
+      "rappel": 0.333,
+      "f1": 0.428,
+      "statut_juste": 3,
+      "pieges": 4,
+      "pieges_respectes": 2,
+      "clients_plantes": 1
+    },
+    "Hygiène et soins": {
+      "attendues": 9,
+      "detectees": 6,
+      "justes": 4,
+      "manquees": 5,
+      "en_trop": 2,
+      "precision": 0.667,
+      "rappel": 0.444,
+      "f1": 0.533,
+      "statut_juste": 4,
+      "pieges": 5,
+      "pieges_respectes": 3,
+      "clients_plantes": 1
+    }
+  },
+  "par_type_de_cas": {
+    "explicite": {
+      "total": 14,
+      "ok": 14
+    },
+    "paraphrase": {
+      "total": 9,
+      "ok": 1
+    },
+    "hypothese": {
+      "total": 4,
+      "ok": 4
+    },
+    "deja_engage": {
+      "total": 4,
+      "ok": 1
+    },
+    "negation": {
+      "total": 4,
+      "ok": 0
+    },
+    "marche_seul": {
+      "total": 4,
+      "ok": 4
+    },
+    "suivi_projet": {
+      "total": 2,
+      "ok": 2
+    },
+    "vocabulaire_metier": {
+      "total": 6,
+      "ok": 0
+    },
+    "double_signal": {
+      "total": 6,
+      "ok": 0
+    },
+    "marque_distributeur": {
+      "total": 1,
+      "ok": 0
+    }
+  },
+  "lancement_global": {
+    "plante": true,
+    "opportunites": 0,
+    "erreur": "SE-0601 déclenche deux opportunités (O-06, O-07) : un signal n'est rattaché qu'à une opportunité."
+  },
+  "detail": [
+    {
+      "client_id": "E-01",
+      "client": "Brisane Boissons",
+      "specialite": "Boissons",
+      "plantage": null,
+      "lignes": [
+        {
+          "resultat": "juste",
+          "category": "Nouvelle gamme",
+          "type_cas": "explicite",
+          "statut_juste": true,
+          "rule_id": "R-01"
+        },
+        {
+          "resultat": "juste",
+          "category": "Amélioration produit",
+          "type_cas": "explicite",
+          "statut_juste": true,
+          "rule_id": "R-04"
+        }
+      ],
+      "pieges": []
+    },
+    {
+      "client_id": "E-02",
+      "client": "Aquilon Drinks",
+      "specialite": "Boissons",
+      "plantage": null,
+      "lignes": [
+        {
+          "resultat": "manquee",
+          "category": "Nouvelle gamme",
+          "type_cas": "paraphrase",
+          "statut_juste": null,
+          "rule_id": null
+        },
+        {
+          "resultat": "manquee",
+          "category": "Nouvelle formulation",
+          "type_cas": "paraphrase",
+          "statut_juste": null,
+          "rule_id": null
+        },
+        {
+          "resultat": "manquee",
+          "category": "Optimisation",
+          "type_cas": "paraphrase",
+          "statut_juste": null,
+          "rule_id": null
+        }
+      ],
+      "pieges": []
+    },
+    {
+      "client_id": "E-03",
+      "client": "Ondine Soft",
+      "specialite": "Boissons",
+      "plantage": null,
+      "lignes": [
+        {
+          "resultat": "en_trop",
+          "category": "Nouvelle formulation",
+          "type_cas": "deja_engage",
+          "statut_juste": null,
+          "rule_id": "R-03"
+        }
+      ],
+      "pieges": [
+        {
+          "signal_id": "SE-0301",
+          "type_cas": "hypothese",
+          "respecte": true
+        },
+        {
+          "signal_id": "SE-0302",
+          "type_cas": "deja_engage",
+          "respecte": false
+        }
+      ]
+    },
+    {
+      "client_id": "E-04",
+      "client": "Kilda Water",
+      "specialite": "Boissons",
+      "plantage": null,
+      "lignes": [
+        {
+          "resultat": "en_trop",
+          "category": "Optimisation",
+          "type_cas": "negation",
+          "statut_juste": null,
+          "rule_id": "R-05"
+        }
+      ],
+      "pieges": [
+        {
+          "signal_id": "SE-0401",
+          "type_cas": "negation",
+          "respecte": false
+        },
+        {
+          "signal_id": "SE-0402",
+          "type_cas": "marche_seul",
+          "respecte": true
+        },
+        {
+          "signal_id": "SE-0403",
+          "type_cas": "suivi_projet",
+          "respecte": true
+        }
+      ]
+    },
+    {
+      "client_id": "E-05",
+      "client": "Sirocco Juices",
+      "specialite": "Boissons",
+      "plantage": null,
+      "lignes": [
+        {
+          "resultat": "juste",
+          "category": "Extension de gamme",
+          "type_cas": "explicite",
+          "statut_juste": true,
+          "rule_id": "R-02"
+        },
+        {
+          "resultat": "manquee",
+          "category": "Nouvelle formulation",
+          "type_cas": "vocabulaire_metier",
+          "statut_juste": null,
+          "rule_id": null
+        }
+      ],
+      "pieges": []
+    },
+    {
+      "client_id": "E-06",
+      "client": "Polaris Brew",
+      "specialite": "Boissons",
+      "plantage": "SE-0601 déclenche deux opportunités (O-01, O-02) : un signal n'est rattaché qu'à une opportunité.",
+      "lignes": [
+        {
+          "resultat": "manquee",
+          "category": "Nouvelle gamme",
+          "type_cas": "double_signal",
+          "statut_juste": null,
+          "rule_id": null
+        },
+        {
+          "resultat": "manquee",
+          "category": "Optimisation",
+          "type_cas": "double_signal",
+          "statut_juste": null,
+          "rule_id": null
+        }
+      ],
+      "pieges": []
+    },
+    {
+      "client_id": "E-07",
+      "client": "Laiterie des Combes",
+      "specialite": "Produits laitiers",
+      "plantage": null,
+      "lignes": [
+        {
+          "resultat": "juste",
+          "category": "Nouvelle gamme",
+          "type_cas": "explicite",
+          "statut_juste": true,
+          "rule_id": "R-01"
+        },
+        {
+          "resultat": "juste",
+          "category": "Amélioration produit",
+          "type_cas": "explicite",
+          "statut_juste": true,
+          "rule_id": "R-04"
+        }
+      ],
+      "pieges": []
+    },
+    {
+      "client_id": "E-08",
+      "client": "Fromagerie Albaret",
+      "specialite": "Produits laitiers",
+      "plantage": null,
+      "lignes": [
+        {
+          "resultat": "manquee",
+          "category": "Nouvelle gamme",
+          "type_cas": "paraphrase",
+          "statut_juste": null,
+          "rule_id": null
+        },
+        {
+          "resultat": "manquee",
+          "category": "Nouvelle formulation",
+          "type_cas": "paraphrase",
+          "statut_juste": null,
+          "rule_id": null
+        },
+        {
+          "resultat": "juste",
+          "category": "Optimisation",
+          "type_cas": "paraphrase",
+          "statut_juste": true,
+          "rule_id": "R-05"
+        }
+      ],
+      "pieges": []
+    },
+    {
+      "client_id": "E-09",
+      "client": "Crèmerie Vallin",
+      "specialite": "Produits laitiers",
+      "plantage": null,
+      "lignes": [],
+      "pieges": [
+        {
+          "signal_id": "SE-0901",
+          "type_cas": "deja_engage",
+          "respecte": true
+        },
+        {
+          "signal_id": "SE-0902",
+          "type_cas": "hypothese",
+          "respecte": true
+        }
+      ]
+    },
+    {
+      "client_id": "E-10",
+      "client": "Skyrdal Mejeri",
+      "specialite": "Produits laitiers",
+      "plantage": null,
+      "lignes": [
+        {
+          "resultat": "en_trop",
+          "category": "Optimisation",
+          "type_cas": "negation",
+          "statut_juste": null,
+          "rule_id": "R-05"
+        }
+      ],
+      "pieges": [
+        {
+          "signal_id": "SE-1001",
+          "type_cas": "negation",
+          "respecte": false
+        },
+        {
+          "signal_id": "SE-1002",
+          "type_cas": "marche_seul",
+          "respecte": true
+        }
+      ]
+    },
+    {
+      "client_id": "E-11",
+      "client": "Latteria Brenta",
+      "specialite": "Produits laitiers",
+      "plantage": null,
+      "lignes": [
+        {
+          "resultat": "juste",
+          "category": "Extension de gamme",
+          "type_cas": "explicite",
+          "statut_juste": true,
+          "rule_id": "R-02"
+        },
+        {
+          "resultat": "manquee",
+          "category": "Nouvelle formulation",
+          "type_cas": "vocabulaire_metier",
+          "statut_juste": null,
+          "rule_id": null
+        }
+      ],
+      "pieges": []
+    },
+    {
+      "client_id": "E-12",
+      "client": "Mleczarnia Wisła",
+      "specialite": "Produits laitiers",
+      "plantage": null,
+      "lignes": [
+        {
+          "resultat": "manquee",
+          "category": "Nouvelle référence",
+          "type_cas": "marque_distributeur",
+          "statut_juste": null,
+          "rule_id": null
+        },
+        {
+          "resultat": "juste",
+          "category": "Optimisation",
+          "type_cas": "explicite",
+          "statut_juste": true,
+          "rule_id": "R-05"
+        }
+      ],
+      "pieges": []
+    },
+    {
+      "client_id": "E-13",
+      "client": "Maison Ternac",
+      "specialite": "Plats préparés et sauces",
+      "plantage": null,
+      "lignes": [
+        {
+          "resultat": "juste",
+          "category": "Nouvelle gamme",
+          "type_cas": "explicite",
+          "statut_juste": true,
+          "rule_id": "R-01"
+        },
+        {
+          "resultat": "juste",
+          "category": "Amélioration produit",
+          "type_cas": "explicite",
+          "statut_juste": true,
+          "rule_id": "R-04"
+        }
+      ],
+      "pieges": []
+    },
+    {
+      "client_id": "E-14",
+      "client": "Cocina Alta",
+      "specialite": "Plats préparés et sauces",
+      "plantage": null,
+      "lignes": [
+        {
+          "resultat": "manquee",
+          "category": "Nouvelle gamme",
+          "type_cas": "paraphrase",
+          "statut_juste": null,
+          "rule_id": null
+        },
+        {
+          "resultat": "manquee",
+          "category": "Nouvelle formulation",
+          "type_cas": "paraphrase",
+          "statut_juste": null,
+          "rule_id": null
+        },
+        {
+          "resultat": "manquee",
+          "category": "Optimisation",
+          "type_cas": "paraphrase",
+          "statut_juste": null,
+          "rule_id": null
+        }
+      ],
+      "pieges": []
+    },
+    {
+      "client_id": "E-15",
+      "client": "Saveurs du Rhin",
+      "specialite": "Plats préparés et sauces",
+      "plantage": null,
+      "lignes": [
+        {
+          "resultat": "en_trop",
+          "category": "Nouvelle formulation",
+          "type_cas": "deja_engage",
+          "statut_juste": null,
+          "rule_id": "R-03"
+        }
+      ],
+      "pieges": [
+        {
+          "signal_id": "SE-1501",
+          "type_cas": "deja_engage",
+          "respecte": false
+        },
+        {
+          "signal_id": "SE-1502",
+          "type_cas": "hypothese",
+          "respecte": true
+        }
+      ]
+    },
+    {
+      "client_id": "E-16",
+      "client": "Atlas Épices",
+      "specialite": "Plats préparés et sauces",
+      "plantage": null,
+      "lignes": [
+        {
+          "resultat": "en_trop",
+          "category": "Optimisation",
+          "type_cas": "negation",
+          "statut_juste": null,
+          "rule_id": "R-05"
+        }
+      ],
+      "pieges": [
+        {
+          "signal_id": "SE-1601",
+          "type_cas": "negation",
+          "respecte": false
+        },
+        {
+          "signal_id": "SE-1602",
+          "type_cas": "marche_seul",
+          "respecte": true
+        }
+      ]
+    },
+    {
+      "client_id": "E-17",
+      "client": "Bangkok Kitchen Co.",
+      "specialite": "Plats préparés et sauces",
+      "plantage": null,
+      "lignes": [
+        {
+          "resultat": "juste",
+          "category": "Extension de gamme",
+          "type_cas": "explicite",
+          "statut_juste": true,
+          "rule_id": "R-02"
+        },
+        {
+          "resultat": "manquee",
+          "category": "Nouvelle formulation",
+          "type_cas": "vocabulaire_metier",
+          "statut_juste": null,
+          "rule_id": null
+        }
+      ],
+      "pieges": []
+    },
+    {
+      "client_id": "E-18",
+      "client": "Nordhav Seafood",
+      "specialite": "Plats préparés et sauces",
+      "plantage": "SE-1801 déclenche deux opportunités (O-01, O-02) : un signal n'est rattaché qu'à une opportunité.",
+      "lignes": [
+        {
+          "resultat": "manquee",
+          "category": "Nouvelle gamme",
+          "type_cas": "double_signal",
+          "statut_juste": null,
+          "rule_id": null
+        },
+        {
+          "resultat": "manquee",
+          "category": "Optimisation",
+          "type_cas": "double_signal",
+          "statut_juste": null,
+          "rule_id": null
+        }
+      ],
+      "pieges": []
+    },
+    {
+      "client_id": "E-19",
+      "client": "Lysa Cosmétiques",
+      "specialite": "Hygiène et soins",
+      "plantage": null,
+      "lignes": [
+        {
+          "resultat": "manquee",
+          "category": "Nouvelle gamme",
+          "type_cas": "vocabulaire_metier",
+          "statut_juste": null,
+          "rule_id": null
+        },
+        {
+          "resultat": "juste",
+          "category": "Amélioration produit",
+          "type_cas": "explicite",
+          "statut_juste": true,
+          "rule_id": "R-04"
+        }
+      ],
+      "pieges": []
+    },
+    {
+      "client_id": "E-20",
+      "client": "Brumea Care",
+      "specialite": "Hygiène et soins",
+      "plantage": null,
+      "lignes": [
+        {
+          "resultat": "juste",
+          "category": "Nouvelle gamme",
+          "type_cas": "explicite",
+          "statut_juste": true,
+          "rule_id": "R-01"
+        },
+        {
+          "resultat": "manquee",
+          "category": "Nouvelle formulation",
+          "type_cas": "vocabulaire_metier",
+          "statut_juste": null,
+          "rule_id": null
+        },
+        {
+          "resultat": "juste",
+          "category": "Optimisation",
+          "type_cas": "explicite",
+          "statut_juste": true,
+          "rule_id": "R-05"
+        }
+      ],
+      "pieges": []
+    },
+    {
+      "client_id": "E-21",
+      "client": "Verdalis Beauty",
+      "specialite": "Hygiène et soins",
+      "plantage": null,
+      "lignes": [
+        {
+          "resultat": "en_trop",
+          "category": "Nouvelle formulation",
+          "type_cas": "deja_engage",
+          "statut_juste": null,
+          "rule_id": "R-03"
+        }
+      ],
+      "pieges": [
+        {
+          "signal_id": "SE-2101",
+          "type_cas": "deja_engage",
+          "respecte": false
+        },
+        {
+          "signal_id": "SE-2102",
+          "type_cas": "hypothese",
+          "respecte": true
+        }
+      ]
+    },
+    {
+      "client_id": "E-22",
+      "client": "Sakuya Beauty",
+      "specialite": "Hygiène et soins",
+      "plantage": null,
+      "lignes": [
+        {
+          "resultat": "en_trop",
+          "category": "Optimisation",
+          "type_cas": "negation",
+          "statut_juste": null,
+          "rule_id": "R-05"
+        }
+      ],
+      "pieges": [
+        {
+          "signal_id": "SE-2201",
+          "type_cas": "negation",
+          "respecte": false
+        },
+        {
+          "signal_id": "SE-2202",
+          "type_cas": "marche_seul",
+          "respecte": true
+        },
+        {
+          "signal_id": "SE-2203",
+          "type_cas": "suivi_projet",
+          "respecte": true
+        }
+      ]
+    },
+    {
+      "client_id": "E-23",
+      "client": "Andina Cuidado",
+      "specialite": "Hygiène et soins",
+      "plantage": null,
+      "lignes": [
+        {
+          "resultat": "juste",
+          "category": "Extension de gamme",
+          "type_cas": "explicite",
+          "statut_juste": true,
+          "rule_id": "R-02"
+        },
+        {
+          "resultat": "manquee",
+          "category": "Nouvelle formulation",
+          "type_cas": "vocabulaire_metier",
+          "statut_juste": null,
+          "rule_id": null
+        }
+      ],
+      "pieges": []
+    },
+    {
+      "client_id": "E-24",
+      "client": "Nordlys Skin",
+      "specialite": "Hygiène et soins",
+      "plantage": "SE-2401 déclenche deux opportunités (O-01, O-02) : un signal n'est rattaché qu'à une opportunité.",
+      "lignes": [
+        {
+          "resultat": "manquee",
+          "category": "Nouvelle gamme",
+          "type_cas": "double_signal",
+          "statut_juste": null,
+          "rule_id": null
+        },
+        {
+          "resultat": "manquee",
+          "category": "Optimisation",
+          "type_cas": "double_signal",
+          "statut_juste": null,
+          "rule_id": null
+        }
+      ],
+      "pieges": []
+    }
+  ]
+}
