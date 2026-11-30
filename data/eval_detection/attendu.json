@@ -1,0 +1,533 @@
+[
+  {
+    "client_id": "E-01",
+    "specialite": "Boissons",
+    "opportunites": [
+      {
+        "category": "Nouvelle gamme",
+        "status": "to_qualify",
+        "signal_ids": [
+          "SE-0101",
+          "SE-0103"
+        ],
+        "type_cas": "explicite"
+      },
+      {
+        "category": "Amélioration produit",
+        "status": "detected",
+        "signal_ids": [
+          "SE-0102"
+        ],
+        "type_cas": "explicite"
+      }
+    ],
+    "pieges": []
+  },
+  {
+    "client_id": "E-02",
+    "specialite": "Boissons",
+    "opportunites": [
+      {
+        "category": "Nouvelle gamme",
+        "status": "to_qualify",
+        "signal_ids": [
+          "SE-0201"
+        ],
+        "type_cas": "paraphrase"
+      },
+      {
+        "category": "Nouvelle formulation",
+        "status": "to_qualify",
+        "signal_ids": [
+          "SE-0202"
+        ],
+        "type_cas": "paraphrase"
+      },
+      {
+        "category": "Optimisation",
+        "status": "detected",
+        "signal_ids": [
+          "SE-0203"
+        ],
+        "type_cas": "paraphrase"
+      }
+    ],
+    "pieges": []
+  },
+  {
+    "client_id": "E-03",
+    "specialite": "Boissons",
+    "opportunites": [],
+    "pieges": [
+      {
+        "signal_id": "SE-0301",
+        "type_cas": "hypothese"
+      },
+      {
+        "signal_id": "SE-0302",
+        "type_cas": "deja_engage"
+      }
+    ]
+  },
+  {
+    "client_id": "E-04",
+    "specialite": "Boissons",
+    "opportunites": [],
+    "pieges": [
+      {
+        "signal_id": "SE-0401",
+        "type_cas": "negation"
+      },
+      {
+        "signal_id": "SE-0402",
+        "type_cas": "marche_seul"
+      },
+      {
+        "signal_id": "SE-0403",
+        "type_cas": "suivi_projet"
+      }
+    ]
+  },
+  {
+    "client_id": "E-05",
+    "specialite": "Boissons",
+    "opportunites": [
+      {
+        "category": "Extension de gamme",
+        "status": "detected",
+        "signal_ids": [
+          "SE-0501"
+        ],
+        "type_cas": "explicite"
+      },
+      {
+        "category": "Nouvelle formulation",
+        "status": "to_qualify",
+        "signal_ids": [
+          "SE-0502"
+        ],
+        "type_cas": "vocabulaire_metier"
+      }
+    ],
+    "pieges": []
+  },
+  {
+    "client_id": "E-06",
+    "specialite": "Boissons",
+    "opportunites": [
+      {
+        "category": "Nouvelle gamme",
+        "status": "to_qualify",
+        "signal_ids": [
+          "SE-0601"
+        ],
+        "type_cas": "double_signal"
+      },
+      {
+        "category": "Optimisation",
+        "status": "detected",
+        "signal_ids": [
+          "SE-0601"
+        ],
+        "type_cas": "double_signal"
+      }
+    ],
+    "pieges": []
+  },
+  {
+    "client_id": "E-07",
+    "specialite": "Produits laitiers",
+    "opportunites": [
+      {
+        "category": "Nouvelle gamme",
+        "status": "to_qualify",
+        "signal_ids": [
+          "SE-0701",
+          "SE-0703"
+        ],
+        "type_cas": "explicite"
+      },
+      {
+        "category": "Amélioration produit",
+        "status": "detected",
+        "signal_ids": [
+          "SE-0702"
+        ],
+        "type_cas": "explicite"
+      }
+    ],
+    "pieges": []
+  },
+  {
+    "client_id": "E-08",
+    "specialite": "Produits laitiers",
+    "opportunites": [
+      {
+        "category": "Nouvelle gamme",
+        "status": "to_qualify",
+        "signal_ids": [
+          "SE-0801"
+        ],
+        "type_cas": "paraphrase"
+      },
+      {
+        "category": "Nouvelle formulation",
+        "status": "to_qualify",
+        "signal_ids": [
+          "SE-0802"
+        ],
+        "type_cas": "paraphrase"
+      },
+      {
+        "category": "Optimisation",
+        "status": "detected",
+        "signal_ids": [
+          "SE-0803"
+        ],
+        "type_cas": "paraphrase"
+      }
+    ],
+    "pieges": []
+  },
+  {
+    "client_id": "E-09",
+    "specialite": "Produits laitiers",
+    "opportunites": [],
+    "pieges": [
+      {
+        "signal_id": "SE-0901",
+        "type_cas": "deja_engage"
+      },
+      {
+        "signal_id": "SE-0902",
+        "type_cas": "hypothese"
+      }
+    ]
+  },
+  {
+    "client_id": "E-10",
+    "specialite": "Produits laitiers",
+    "opportunites": [],
+    "pieges": [
+      {
+        "signal_id": "SE-1001",
+        "type_cas": "negation"
+      },
+      {
+        "signal_id": "SE-1002",
+        "type_cas": "marche_seul"
+      }
+    ]
+  },
+  {
+    "client_id": "E-11",
+    "specialite": "Produits laitiers",
+    "opportunites": [
+      {
+        "category": "Extension de gamme",
+        "status": "detected",
+        "signal_ids": [
+          "SE-1101"
+        ],
+        "type_cas": "explicite"
+      },
+      {
+        "category": "Nouvelle formulation",
+        "status": "to_qualify",
+        "signal_ids": [
+          "SE-1102"
+        ],
+        "type_cas": "vocabulaire_metier"
+      }
+    ],
+    "pieges": []
+  },
+  {
+    "client_id": "E-12",
+    "specialite": "Produits laitiers",
+    "opportunites": [
+      {
+        "category": "Nouvelle référence",
+        "status": "detected",
+        "signal_ids": [
+          "SE-1201"
+        ],
+        "type_cas": "marque_distributeur"
+      },
+      {
+        "category": "Optimisation",
+        "status": "detected",
+        "signal_ids": [
+          "SE-1202"
+        ],
+        "type_cas": "explicite"
+      }
+    ],
+    "pieges": []
+  },
+  {
+    "client_id": "E-13",
+    "specialite": "Plats préparés et sauces",
+    "opportunites": [
+      {
+        "category": "Nouvelle gamme",
+        "status": "to_qualify",
+        "signal_ids": [
+          "SE-1301"
+        ],
+        "type_cas": "explicite"
+      },
+      {
+        "category": "Amélioration produit",
+        "status": "detected",
+        "signal_ids": [
+          "SE-1302"
+        ],
+        "type_cas": "explicite"
+      }
+    ],
+    "pieges": []
+  },
+  {
+    "client_id": "E-14",
+    "specialite": "Plats préparés et sauces",
+    "opportunites": [
+      {
+        "category": "Nouvelle gamme",
+        "status": "to_qualify",
+        "signal_ids": [
+          "SE-1401"
+        ],
+        "type_cas": "paraphrase"
+      },
+      {
+        "category": "Nouvelle formulation",
+        "status": "to_qualify",
+        "signal_ids": [
+          "SE-1402"
+        ],
+        "type_cas": "paraphrase"
+      },
+      {
+        "category": "Optimisation",
+        "status": "detected",
+        "signal_ids": [
+          "SE-1403"
+        ],
+        "type_cas": "paraphrase"
+      }
+    ],
+    "pieges": []
+  },
+  {
+    "client_id": "E-15",
+    "specialite": "Plats préparés et sauces",
+    "opportunites": [],
+    "pieges": [
+      {
+        "signal_id": "SE-1501",
+        "type_cas": "deja_engage"
+      },
+      {
+        "signal_id": "SE-1502",
+        "type_cas": "hypothese"
+      }
+    ]
+  },
+  {
+    "client_id": "E-16",
+    "specialite": "Plats préparés et sauces",
+    "opportunites": [],
+    "pieges": [
+      {
+        "signal_id": "SE-1601",
+        "type_cas": "negation"
+      },
+      {
+        "signal_id": "SE-1602",
+        "type_cas": "marche_seul"
+      }
+    ]
+  },
+  {
+    "client_id": "E-17",
+    "specialite": "Plats préparés et sauces",
+    "opportunites": [
+      {
+        "category": "Extension de gamme",
+        "status": "detected",
+        "signal_ids": [
+          "SE-1701"
+        ],
+        "type_cas": "explicite"
+      },
+      {
+        "category": "Nouvelle formulation",
+        "status": "to_qualify",
+        "signal_ids": [
+          "SE-1702"
+        ],
+        "type_cas": "vocabulaire_metier"
+      }
+    ],
+    "pieges": []
+  },
+  {
+    "client_id": "E-18",
+    "specialite": "Plats préparés et sauces",
+    "opportunites": [
+      {
+        "category": "Nouvelle gamme",
+        "status": "to_qualify",
+        "signal_ids": [
+          "SE-1801"
+        ],
+        "type_cas": "double_signal"
+      },
+      {
+        "category": "Optimisation",
+        "status": "detected",
+        "signal_ids": [
+          "SE-1801"
+        ],
+        "type_cas": "double_signal"
+      }
+    ],
+    "pieges": []
+  },
+  {
+    "client_id": "E-19",
+    "specialite": "Hygiène et soins",
+    "opportunites": [
+      {
+        "category": "Nouvelle gamme",
+        "status": "to_qualify",
+        "signal_ids": [
+          "SE-1901"
+        ],
+        "type_cas": "vocabulaire_metier"
+      },
+      {
+        "category": "Amélioration produit",
+        "status": "detected",
+        "signal_ids": [
+          "SE-1902"
+        ],
+        "type_cas": "explicite"
+      }
+    ],
+    "pieges": []
+  },
+  {
+    "client_id": "E-20",
+    "specialite": "Hygiène et soins",
+    "opportunites": [
+      {
+        "category": "Nouvelle gamme",
+        "status": "to_qualify",
+        "signal_ids": [
+          "SE-2001"
+        ],
+        "type_cas": "explicite"
+      },
+      {
+        "category": "Nouvelle formulation",
+        "status": "to_qualify",
+        "signal_ids": [
+          "SE-2002",
+          "SE-2004"
+        ],
+        "type_cas": "vocabulaire_metier"
+      },
+      {
+        "category": "Optimisation",
+        "status": "detected",
+        "signal_ids": [
+          "SE-2003"
+        ],
+        "type_cas": "explicite"
+      }
+    ],
+    "pieges": []
+  },
+  {
+    "client_id": "E-21",
+    "specialite": "Hygiène et soins",
+    "opportunites": [],
+    "pieges": [
+      {
+        "signal_id": "SE-2101",
+        "type_cas": "deja_engage"
+      },
+      {
+        "signal_id": "SE-2102",
+        "type_cas": "hypothese"
+      }
+    ]
+  },
+  {
+    "client_id": "E-22",
+    "specialite": "Hygiène et soins",
+    "opportunites": [],
+    "pieges": [
+      {
+        "signal_id": "SE-2201",
+        "type_cas": "negation"
+      },
+      {
+        "signal_id": "SE-2202",
+        "type_cas": "marche_seul"
+      },
+      {
+        "signal_id": "SE-2203",
+        "type_cas": "suivi_projet"
+      }
+    ]
+  },
+  {
+    "client_id": "E-23",
+    "specialite": "Hygiène et soins",
+    "opportunites": [
+      {
+        "category": "Extension de gamme",
+        "status": "detected",
+        "signal_ids": [
+          "SE-2301"
+        ],
+        "type_cas": "explicite"
+      },
+      {
+        "category": "Nouvelle formulation",
+        "status": "to_qualify",
+        "signal_ids": [
+          "SE-2302"
+        ],
+        "type_cas": "vocabulaire_metier"
+      }
+    ],
+    "pieges": []
+  },
+  {
+    "client_id": "E-24",
+    "specialite": "Hygiène et soins",
+    "opportunites": [
+      {
+        "category": "Nouvelle gamme",
+        "status": "to_qualify",
+        "signal_ids": [
+          "SE-2401"
+        ],
+        "type_cas": "double_signal"
+      },
+      {
+        "category": "Optimisation",
+        "status": "detected",
+        "signal_ids": [
+          "SE-2401"
+        ],
+        "type_cas": "double_signal"
+      }
+    ],
+    "pieges": []
+  }
+]
