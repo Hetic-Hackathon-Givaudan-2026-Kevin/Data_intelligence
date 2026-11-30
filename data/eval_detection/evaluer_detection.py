@@ -17,7 +17,6 @@ Méthode :
 
 import importlib.util
 import json
-import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -128,7 +127,7 @@ def evaluer():
     resultats = [evaluer_client(c, projets, signaux, attendu[c["id"]], regles) for c in clients]
     specialites = list(dict.fromkeys(c["sector"] for c in clients))
     return {
-        "moteur": "data/demo_v2/detection.py + regles_detection.json (version de main)",
+        "moteur": "data/demo_v2/detection.py + regles_detection.json",
         "global": agreger(resultats),
         "par_specialite": {s: agreger([r for r in resultats if r["specialite"] == s]) for s in specialites},
         "par_type_de_cas": par_type(resultats),
@@ -174,9 +173,9 @@ def rapport_md(res):
 
 if __name__ == "__main__":
     res = evaluer()
-    (DOSSIER / "resultats_detection.json").write_text(json.dumps(res, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    (DOSSIER / "resultats_detection.md").write_text(rapport_md(res), encoding="utf-8")
+    (DOSSIER / "resultats_detection.json").write_text(json.dumps(res, ensure_ascii=False, indent=2) + "\n",
+                                                         encoding="utf-8", newline="\n")
+    (DOSSIER / "resultats_detection.md").write_text(rapport_md(res), encoding="utf-8", newline="\n")
     g = res["global"]
     print(f"Précision {pct(g['precision'])}, rappel {pct(g['rappel'])}, F1 {g['f1']:.2f}, "
           f"pièges {g['pieges_respectes']}/{g['pieges']}, clients plantés {g['clients_plantes']}")
-    sys.exit(0)

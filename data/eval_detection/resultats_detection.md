@@ -1,6 +1,6 @@
 # Évaluation de la détection des opportunités, par spécialité
 
-Jeu fictif : 24 clients, 4 spécialités Givaudan (3 Taste & Wellbeing, 1 Fragrance & Beauty), 36 opportunités attendues et 18 pièges. Moteur : data/demo_v2/detection.py + regles_detection.json (version de main).
+Jeu fictif : 24 clients, 4 spécialités Givaudan (3 Taste & Wellbeing, 1 Fragrance & Beauty), 36 opportunités attendues et 18 pièges. Moteur : data/demo_v2/detection.py + regles_detection.json.
 Généré par `data/eval_detection/evaluer_detection.py`.
 
 ## Résultat par spécialité
