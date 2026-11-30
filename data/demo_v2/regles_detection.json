@@ -5,8 +5,9 @@
     "Une règle se déclenche pour un client quand il a au moins « nombre_min_signaux » signaux qui remplissent la condition.",
     "Une hypothèse seule ne suffit pas : parmi les signaux qui déclenchent la règle, au moins un ne doit pas être de type « hypothesis ».",
     "Anti-doublon : une règle produit au plus une opportunité par client ; tous les signaux qui la déclenchent sont rattachés à cette opportunité.",
+    "Un signal n'a qu'une opportunité : s'il remplit plusieurs règles, il va à la première dans l'ordre R-01, R-02… et n'est plus disponible pour les suivantes.",
     "Travail déjà engagé : si un projet actif du client contient un des mots de « deja_engage_si_un_projet_actif_contient » (dans son nom ou sa description), aucune opportunité n'est créée. {theme} y désigne le mot-clé du thème trouvé.",
-    "Signaux de marché (Open Food Facts, INSEE, rapport Givaudan, règlement UE) : ils ne sont propres à aucun client et ne créent jamais d'opportunité. Chacun se rattache à l'opportunité détectée de sa catégorie ; si l'opportunité a un thème, le signal doit aussi le mentionner.",
+    "Signaux de marché (Open Food Facts, INSEE, rapport Givaudan, règlement UE) : ils ne sont propres à aucun client et ne créent jamais d'opportunité. Chacun se rattache à l'opportunité détectée de sa catégorie ; si l'opportunité a un thème, le signal doit aussi le mentionner. S'il peut se rattacher à plusieurs opportunités, il n'est rattaché à aucune.",
     "Les opportunités sont numérotées O-01, O-02… dans l'ordre des clients, puis des règles."
   ],
   "regles": [

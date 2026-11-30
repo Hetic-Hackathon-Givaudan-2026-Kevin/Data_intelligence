@@ -54,15 +54,18 @@ python -m pytest -q data/tests/test_eval_detection.py
 Si une règle change, relancer `evaluer_detection.py` puis commiter les résultats : le test
 `test_resultats_a_jour_avec_le_moteur` le rappelle.
 
-## Constats sur la version de main (30/11/2026)
+## Constats (30/11/2026, après correction du plantage)
+
+Avant correction : précision 68 %, rappel 42 %, F1 0.52. Après : 72 %, 50 %, 0.59.
+
 
 | Constat | Effet mesuré | Piste |
 |---|---|---|
-| Mot-clé présent → toujours détecté, bon statut | `explicite` 14/14, statut 15/15 | Garder |
+| Mot-clé présent → toujours détecté, bon statut | `explicite` 14/14, statut 18/18 | Garder |
 | Paraphrases et mots du métier non reconnus | `paraphrase` 1/9, `vocabulaire_metier` 0/6 | Synonymes par spécialité (ligne, collection, reformuler, sans…, sucre, sel, prix, cher) |
 | Négation ignorée | `negation` 0/4 | Écarter « pas de / aucun / n'est pas » avant le mot-clé |
 | « Déjà engagé » ne marche que pour les thèmes listés | `deja_engage` 1/4 | Comparer aussi la catégorie au nom des projets actifs |
-| Un signal qui touche 2 règles fait planter le moteur | 3 clients plantés ; le lancement sur les 24 clients plante | Autoriser 2 opportunités par signal, ou garder la plus forte |
+| Un signal qui touche 2 règles faisait planter le moteur | Corrigé : 0 client planté (avant : 3, et plantage sur les 24 clients d'un coup) ; `double_signal` 3/6 | La 1re règle garde le signal ; la 2e opportunité reste à repérer par le commercial |
 | R-06 réservée au secteur « Distribution alimentaire » | `marque_distributeur` 0/1 | Ouvrir R-06 aux fabricants sous marque de distributeur |
 
 Pour juger une version corrigée sans biais, ajouter d'abord de nouveaux clients écrits par
