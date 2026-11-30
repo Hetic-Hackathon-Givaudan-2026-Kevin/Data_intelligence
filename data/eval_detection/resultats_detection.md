@@ -7,13 +7,13 @@ Généré par `data/eval_detection/evaluer_detection.py`.
 
 | Spécialité | Attendues | Détectées | Justes | Précision | Rappel | F1 | Pièges respectés | Clients plantés |
 |---|---|---|---|---|---|---|---|---|
-| Boissons | 9 | 5 | 3 | 60 % | 33 % | 0.43 | 3/5 | 1 |
+| Boissons | 9 | 6 | 4 | 67 % | 44 % | 0.53 | 3/5 | 0 |
 | Produits laitiers | 9 | 6 | 5 | 83 % | 56 % | 0.67 | 3/4 | 0 |
-| Plats préparés et sauces | 9 | 5 | 3 | 60 % | 33 % | 0.43 | 2/4 | 1 |
-| Hygiène et soins | 9 | 6 | 4 | 67 % | 44 % | 0.53 | 3/5 | 1 |
-| **Total** | 36 | 22 | 15 | 68 % | 42 % | 0.52 | 11/18 | 3 |
+| Plats préparés et sauces | 9 | 6 | 4 | 67 % | 44 % | 0.53 | 2/4 | 0 |
+| Hygiène et soins | 9 | 7 | 5 | 71 % | 56 % | 0.62 | 3/5 | 0 |
+| **Total** | 36 | 25 | 18 | 72 % | 50 % | 0.59 | 11/18 | 0 |
 
-Statut juste (detected / to_qualify) sur les opportunités justes : 15/15.
+Statut juste (detected / to_qualify) sur les opportunités justes : 18/18.
 
 ## Résultat par type de cas
 
@@ -24,7 +24,7 @@ Statut juste (detected / to_qualify) sur les opportunités justes : 15/15.
 | marche_seul | piege | 4/4 |
 | negation | piege | 0/4 |
 | suivi_projet | piege | 2/2 |
-| double_signal | positif | 0/6 |
+| double_signal | positif | 3/6 |
 | explicite | positif | 14/14 |
 | marque_distributeur | positif | 0/1 |
 | paraphrase | positif | 1/9 |
@@ -32,7 +32,7 @@ Statut juste (detected / to_qualify) sur les opportunités justes : 15/15.
 
 ## Lancement sur les 24 clients d'un coup
 
-Plantage : oui. Erreur : « SE-0601 déclenche deux opportunités (O-06, O-07) : un signal n'est rattaché qu'à une opportunité. »
+Plantage : non.
 
 ## Erreurs, client par client
 
@@ -44,7 +44,7 @@ Plantage : oui. Erreur : « SE-0601 déclenche deux opportunités (O-06, O-07) :
 | E-03 Ondine Soft | Boissons | en_trop | Nouvelle formulation | deja_engage |
 | E-04 Kilda Water | Boissons | en_trop | Optimisation | negation |
 | E-05 Sirocco Juices | Boissons | manquee | Nouvelle formulation | vocabulaire_metier |
-| E-06 Polaris Brew | Boissons | plantage | – | SE-0601 déclenche deux opportunités (O-01, O-02) : un signal n'est rattaché qu'à… |
+| E-06 Polaris Brew | Boissons | manquee | Optimisation | double_signal |
 | E-08 Fromagerie Albaret | Produits laitiers | manquee | Nouvelle gamme | paraphrase |
 | E-08 Fromagerie Albaret | Produits laitiers | manquee | Nouvelle formulation | paraphrase |
 | E-10 Skyrdal Mejeri | Produits laitiers | en_trop | Optimisation | negation |
@@ -56,10 +56,10 @@ Plantage : oui. Erreur : « SE-0601 déclenche deux opportunités (O-06, O-07) :
 | E-15 Saveurs du Rhin | Plats préparés et sauces | en_trop | Nouvelle formulation | deja_engage |
 | E-16 Atlas Épices | Plats préparés et sauces | en_trop | Optimisation | negation |
 | E-17 Bangkok Kitchen Co. | Plats préparés et sauces | manquee | Nouvelle formulation | vocabulaire_metier |
-| E-18 Nordhav Seafood | Plats préparés et sauces | plantage | – | SE-1801 déclenche deux opportunités (O-01, O-02) : un signal n'est rattaché qu'à… |
+| E-18 Nordhav Seafood | Plats préparés et sauces | manquee | Optimisation | double_signal |
 | E-19 Lysa Cosmétiques | Hygiène et soins | manquee | Nouvelle gamme | vocabulaire_metier |
 | E-20 Brumea Care | Hygiène et soins | manquee | Nouvelle formulation | vocabulaire_metier |
 | E-21 Verdalis Beauty | Hygiène et soins | en_trop | Nouvelle formulation | deja_engage |
 | E-22 Sakuya Beauty | Hygiène et soins | en_trop | Optimisation | negation |
 | E-23 Andina Cuidado | Hygiène et soins | manquee | Nouvelle formulation | vocabulaire_metier |
-| E-24 Nordlys Skin | Hygiène et soins | plantage | – | SE-2401 déclenche deux opportunités (O-01, O-02) : un signal n'est rattaché qu'à… |
+| E-24 Nordlys Skin | Hygiène et soins | manquee | Optimisation | double_signal |
