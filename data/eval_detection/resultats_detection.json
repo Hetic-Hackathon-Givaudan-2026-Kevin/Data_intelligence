@@ -2,32 +2,32 @@
   "moteur": "data/demo_v2/detection.py + regles_detection.json (version de main)",
   "global": {
     "attendues": 36,
-    "detectees": 22,
-    "justes": 15,
-    "manquees": 21,
+    "detectees": 25,
+    "justes": 18,
+    "manquees": 18,
     "en_trop": 7,
-    "precision": 0.682,
-    "rappel": 0.417,
-    "f1": 0.518,
-    "statut_juste": 15,
+    "precision": 0.72,
+    "rappel": 0.5,
+    "f1": 0.59,
+    "statut_juste": 18,
     "pieges": 18,
     "pieges_respectes": 11,
-    "clients_plantes": 3
+    "clients_plantes": 0
   },
   "par_specialite": {
     "Boissons": {
       "attendues": 9,
-      "detectees": 5,
-      "justes": 3,
-      "manquees": 6,
+      "detectees": 6,
+      "justes": 4,
+      "manquees": 5,
       "en_trop": 2,
-      "precision": 0.6,
-      "rappel": 0.333,
-      "f1": 0.428,
-      "statut_juste": 3,
+      "precision": 0.667,
+      "rappel": 0.444,
+      "f1": 0.533,
+      "statut_juste": 4,
       "pieges": 5,
       "pieges_respectes": 3,
-      "clients_plantes": 1
+      "clients_plantes": 0
     },
     "Produits laitiers": {
       "attendues": 9,
@@ -45,20 +45,6 @@
     },
     "Plats préparés et sauces": {
       "attendues": 9,
-      "detectees": 5,
-      "justes": 3,
-      "manquees": 6,
-      "en_trop": 2,
-      "precision": 0.6,
-      "rappel": 0.333,
-      "f1": 0.428,
-      "statut_juste": 3,
-      "pieges": 4,
-      "pieges_respectes": 2,
-      "clients_plantes": 1
-    },
-    "Hygiène et soins": {
-      "attendues": 9,
       "detectees": 6,
       "justes": 4,
       "manquees": 5,
@@ -67,9 +53,23 @@
       "rappel": 0.444,
       "f1": 0.533,
       "statut_juste": 4,
+      "pieges": 4,
+      "pieges_respectes": 2,
+      "clients_plantes": 0
+    },
+    "Hygiène et soins": {
+      "attendues": 9,
+      "detectees": 7,
+      "justes": 5,
+      "manquees": 4,
+      "en_trop": 2,
+      "precision": 0.714,
+      "rappel": 0.556,
+      "f1": 0.625,
+      "statut_juste": 5,
       "pieges": 5,
       "pieges_respectes": 3,
-      "clients_plantes": 1
+      "clients_plantes": 0
     }
   },
   "par_type_de_cas": {
@@ -107,7 +107,7 @@
     },
     "double_signal": {
       "total": 6,
-      "ok": 0
+      "ok": 3
     },
     "marque_distributeur": {
       "total": 1,
@@ -115,9 +115,9 @@
     }
   },
   "lancement_global": {
-    "plante": true,
-    "opportunites": 0,
-    "erreur": "SE-0601 déclenche deux opportunités (O-06, O-07) : un signal n'est rattaché qu'à une opportunité."
+    "plante": false,
+    "opportunites": 25,
+    "erreur": null
   },
   "detail": [
     {
@@ -259,14 +259,14 @@
       "client_id": "E-06",
       "client": "Polaris Brew",
       "specialite": "Boissons",
-      "plantage": "SE-0601 déclenche deux opportunités (O-01, O-02) : un signal n'est rattaché qu'à une opportunité.",
+      "plantage": null,
       "lignes": [
         {
-          "resultat": "manquee",
+          "resultat": "juste",
           "category": "Nouvelle gamme",
           "type_cas": "double_signal",
-          "statut_juste": null,
-          "rule_id": null
+          "statut_juste": true,
+          "rule_id": "R-01"
         },
         {
           "resultat": "manquee",
@@ -557,14 +557,14 @@
       "client_id": "E-18",
       "client": "Nordhav Seafood",
       "specialite": "Plats préparés et sauces",
-      "plantage": "SE-1801 déclenche deux opportunités (O-01, O-02) : un signal n'est rattaché qu'à une opportunité.",
+      "plantage": null,
       "lignes": [
         {
-          "resultat": "manquee",
+          "resultat": "juste",
           "category": "Nouvelle gamme",
           "type_cas": "double_signal",
-          "statut_juste": null,
-          "rule_id": null
+          "statut_juste": true,
+          "rule_id": "R-01"
         },
         {
           "resultat": "manquee",
@@ -715,14 +715,14 @@
       "client_id": "E-24",
       "client": "Nordlys Skin",
       "specialite": "Hygiène et soins",
-      "plantage": "SE-2401 déclenche deux opportunités (O-01, O-02) : un signal n'est rattaché qu'à une opportunité.",
+      "plantage": null,
       "lignes": [
         {
-          "resultat": "manquee",
+          "resultat": "juste",
           "category": "Nouvelle gamme",
           "type_cas": "double_signal",
-          "statut_juste": null,
-          "rule_id": null
+          "statut_juste": true,
+          "rule_id": "R-01"
         },
         {
           "resultat": "manquee",
