@@ -1,0 +1,121 @@
+[
+  {
+    "id": "PE-0101",
+    "client_id": "E-01",
+    "name": "Limonade citron",
+    "description": "Arôme citron d'une limonade, livré en mars 2026.",
+    "status": "completed"
+  },
+  {
+    "id": "PE-0102",
+    "client_id": "E-01",
+    "name": "Thé glacé pêche",
+    "description": "Arôme pêche pour un thé glacé.",
+    "status": "active"
+  },
+  {
+    "id": "PE-0301",
+    "client_id": "E-03",
+    "name": "Nouvelle formulation du tonic",
+    "description": "Reformulation du tonic pour réduire son amertume.",
+    "status": "active"
+  },
+  {
+    "id": "PE-0401",
+    "client_id": "E-04",
+    "name": "Eau pétillante framboise",
+    "description": "Arôme framboise pour une eau pétillante.",
+    "status": "active"
+  },
+  {
+    "id": "PE-0501",
+    "client_id": "E-05",
+    "name": "Nectar mangue",
+    "description": "Renforcer la note mangue des nectars du client.",
+    "status": "active"
+  },
+  {
+    "id": "PE-0701",
+    "client_id": "E-07",
+    "name": "Yaourt brassé fraise",
+    "description": "Arôme fraise d'un yaourt brassé, livré en 2025.",
+    "status": "completed"
+  },
+  {
+    "id": "PE-0702",
+    "client_id": "E-07",
+    "name": "Fromage frais fines herbes",
+    "description": "Arôme ail et fines herbes pour un fromage frais.",
+    "status": "active"
+  },
+  {
+    "id": "PE-0901",
+    "client_id": "E-09",
+    "name": "Yaourt végétal coco",
+    "description": "Développement d'une recette de yaourt végétal à base de coco.",
+    "status": "active"
+  },
+  {
+    "id": "PE-1101",
+    "client_id": "E-11",
+    "name": "Mozzarella fumée",
+    "description": "Arôme fumé pour les mozzarellas du client.",
+    "status": "active"
+  },
+  {
+    "id": "PE-1201",
+    "client_id": "E-12",
+    "name": "Yaourt nature pour enseigne",
+    "description": "Yaourt nature fabriqué pour la marque de distributeur d'une enseigne.",
+    "status": "active"
+  },
+  {
+    "id": "PE-1301",
+    "client_id": "E-13",
+    "name": "Sauce béarnaise",
+    "description": "Arôme estragon pour une sauce béarnaise, livré en 2025.",
+    "status": "completed"
+  },
+  {
+    "id": "PE-1501",
+    "client_id": "E-15",
+    "name": "Nouvelle formulation du fond de veau",
+    "description": "Nouvelle recette du fond de veau, moins grasse.",
+    "status": "active"
+  },
+  {
+    "id": "PE-1701",
+    "client_id": "E-17",
+    "name": "Pâte de curry vert",
+    "description": "Arôme pour les pâtes de curry du client.",
+    "status": "active"
+  },
+  {
+    "id": "PE-1901",
+    "client_id": "E-19",
+    "name": "Parfum gel douche fleur d'oranger",
+    "description": "Parfum fleur d'oranger d'un gel douche, livré en 2025.",
+    "status": "completed"
+  },
+  {
+    "id": "PE-2101",
+    "client_id": "E-21",
+    "name": "Nouvelle formulation crème mains",
+    "description": "Nouvelle formulation du parfum de la crème mains du client.",
+    "status": "active"
+  },
+  {
+    "id": "PE-2201",
+    "client_id": "E-22",
+    "name": "Parfum lotion apaisante",
+    "description": "Parfum léger pour une lotion apaisante.",
+    "status": "active"
+  },
+  {
+    "id": "PE-2301",
+    "client_id": "E-23",
+    "name": "Parfum savon liquide",
+    "description": "Parfum pour les savons liquides du client.",
+    "status": "active"
+  }
+]

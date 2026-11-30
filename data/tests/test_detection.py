@@ -204,9 +204,18 @@ def test_statut_du_projet_cite_respecte():
         "Amélioration de la texture d'un produit"]
 
 
-def test_signal_de_marche_ambigu_refuse():
+def test_signal_de_marche_ambigu_non_rattache():
     signaux = [signal("S-90", cid="C-90"), signal("S-91", cid="C-91"),
                signal("S-92", cid=None, description="Tendance générale.", source_type="market_trend",
                       category="Nouvelle gamme", source_ref="https://exemple.test")]
-    with pytest.raises(ValueError, match="plusieurs opportunités"):
-        detection.detecter([client("C-90"), client("C-91")], [], signaux, REGLES)
+    opportunites, sortie = detection.detecter([client("C-90"), client("C-91")], [], signaux, REGLES)
+    assert len(opportunites) == 2 and all(o["signal_ids"] != ["S-92"] for o in opportunites)
+    assert {s["id"]: s["opportunity_id"] for s in sortie}["S-92"] is None
+
+
+def test_signal_qui_remplit_deux_regles_ne_plante_pas():
+    """« Nouvelle gamme… budget serré » remplit R-01 et R-05 : la première règle garde le signal."""
+    signaux = [signal("S-90", description="Le client veut une nouvelle gamme de soupes, avec un budget serré.")]
+    opportunites, sortie = detection.detecter([client()], [], signaux, REGLES)
+    assert [(o["rule_id"], o["signal_ids"]) for o in opportunites] == [("R-01", ["S-90"])]
+    assert sortie[0]["opportunity_id"] == "O-01"
