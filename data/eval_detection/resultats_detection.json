@@ -1,5 +1,5 @@
 {
-  "moteur": "data/demo_v2/detection.py + regles_detection.json (version de main)",
+  "moteur": "data/demo_v2/detection.py + regles_detection.json",
   "global": {
     "attendues": 36,
     "detectees": 25,
