@@ -1,0 +1,542 @@
+[
+  {
+    "id": "SE-0101",
+    "client_id": "E-01",
+    "category": null,
+    "description": "Compte rendu du 04/11/2026 : le client veut lancer une nouvelle gamme d'eaux aromatisées pour l'été 2027.",
+    "source_type": "meeting_report",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-01"
+  },
+  {
+    "id": "SE-0102",
+    "client_id": "E-01",
+    "category": null,
+    "description": "Retour technique du client sur le projet terminé PE-0101 : note citron jugée trop amère après trois mois en rayon.",
+    "source_type": "project_history",
+    "evidence_type": "fact",
+    "source_ref": "data/eval_detection/projects.json#PE-0101",
+    "pour_client": "E-01"
+  },
+  {
+    "id": "SE-0103",
+    "client_id": null,
+    "category": "Nouvelle gamme",
+    "description": "Tendance marché (fictive) : hausse des lancements d'eaux aromatisées en Europe.",
+    "source_type": "market_trend",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-01"
+  },
+  {
+    "id": "SE-0201",
+    "client_id": "E-02",
+    "category": null,
+    "description": "Le client prépare le lancement d'une ligne de boissons énergisantes pour 2027.",
+    "source_type": "meeting_report",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-02"
+  },
+  {
+    "id": "SE-0202",
+    "client_id": "E-02",
+    "category": null,
+    "description": "Le client demande de reformuler son soda cola sans benzoate de sodium.",
+    "source_type": "client_request",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-02"
+  },
+  {
+    "id": "SE-0203",
+    "client_id": "E-02",
+    "category": null,
+    "description": "Le prix du jus de citron concentré a fortement augmenté et pèse sur les marges du client.",
+    "source_type": "meeting_report",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-02"
+  },
+  {
+    "id": "SE-0301",
+    "client_id": "E-03",
+    "category": null,
+    "description": "Impression du KAM, non confirmée : le client pourrait s'intéresser à une nouvelle gamme de boissons protéinées.",
+    "source_type": "meeting_report",
+    "evidence_type": "hypothesis",
+    "source_ref": null,
+    "pour_client": "E-03"
+  },
+  {
+    "id": "SE-0302",
+    "client_id": "E-03",
+    "category": null,
+    "description": "Le client relance sa demande de nouvelle formulation du tonic.",
+    "source_type": "client_request",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-03"
+  },
+  {
+    "id": "SE-0401",
+    "client_id": "E-04",
+    "category": null,
+    "description": "Compte rendu : pour ce projet, le budget n'est pas un frein selon le client.",
+    "source_type": "meeting_report",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-04"
+  },
+  {
+    "id": "SE-0402",
+    "client_id": null,
+    "category": "Optimisation",
+    "description": "Taxe britannique sur les boissons sucrées : les boissons lactées y seront soumises à partir du 01/01/2028 (fait public, simplifié pour la démo).",
+    "source_type": "regulation",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-04"
+  },
+  {
+    "id": "SE-0403",
+    "client_id": "E-04",
+    "category": null,
+    "description": "Suivi du projet PE-0401 : échantillon validé par le client le 02/11/2026.",
+    "source_type": "project_history",
+    "evidence_type": "fact",
+    "source_ref": "data/eval_detection/projects.json#PE-0401",
+    "pour_client": "E-04"
+  },
+  {
+    "id": "SE-0501",
+    "client_id": "E-05",
+    "category": null,
+    "description": "Le projet PE-0501 porte sur la gamme existante de nectars du client.",
+    "source_type": "project_history",
+    "evidence_type": "fact",
+    "source_ref": "data/eval_detection/projects.json#PE-0501",
+    "pour_client": "E-05"
+  },
+  {
+    "id": "SE-0502",
+    "client_id": "E-05",
+    "category": null,
+    "description": "Le client demande de baisser de 30 % le sucre de ses nectars sans perdre le goût fruité.",
+    "source_type": "client_request",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-05"
+  },
+  {
+    "id": "SE-0601",
+    "client_id": "E-06",
+    "category": null,
+    "description": "Compte rendu du 06/11/2026 : le client veut une nouvelle gamme de bières sans alcool, avec un budget serré.",
+    "source_type": "meeting_report",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-06"
+  },
+  {
+    "id": "SE-0701",
+    "client_id": "E-07",
+    "category": null,
+    "description": "Le client souhaite une nouvelle gamme de yaourts riches en protéines.",
+    "source_type": "client_request",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-07"
+  },
+  {
+    "id": "SE-0702",
+    "client_id": "E-07",
+    "category": null,
+    "description": "Retour technique sur le projet terminé PE-0701 : texture granuleuse signalée par le panel de consommateurs.",
+    "source_type": "project_history",
+    "evidence_type": "fact",
+    "source_ref": "data/eval_detection/projects.json#PE-0701",
+    "pour_client": "E-07"
+  },
+  {
+    "id": "SE-0703",
+    "client_id": null,
+    "category": "Nouvelle gamme",
+    "description": "Tendance marché (fictive) : les yaourts riches en protéines gagnent des parts en Europe.",
+    "source_type": "market_trend",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-07"
+  },
+  {
+    "id": "SE-0801",
+    "client_id": "E-08",
+    "category": null,
+    "description": "Le client veut se lancer sur les desserts lactés pour enfants l'an prochain.",
+    "source_type": "meeting_report",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-08"
+  },
+  {
+    "id": "SE-0802",
+    "client_id": "E-08",
+    "category": null,
+    "description": "Le client demande une version sans lactose de sa crème dessert à la vanille.",
+    "source_type": "client_request",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-08"
+  },
+  {
+    "id": "SE-0803",
+    "client_id": "E-08",
+    "category": null,
+    "description": "Les acheteurs du client demandent une baisse de 8 % du coût des arômes.",
+    "source_type": "meeting_report",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-08"
+  },
+  {
+    "id": "SE-0901",
+    "client_id": "E-09",
+    "category": null,
+    "description": "Le client demande où en est son yaourt végétal à la noix de coco.",
+    "source_type": "client_request",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-09"
+  },
+  {
+    "id": "SE-0902",
+    "client_id": "E-09",
+    "category": null,
+    "description": "Le KAM suppose que le client pourrait vouloir une nouvelle gamme de kéfirs.",
+    "source_type": "meeting_report",
+    "evidence_type": "hypothesis",
+    "source_ref": null,
+    "pour_client": "E-09"
+  },
+  {
+    "id": "SE-1001",
+    "client_id": "E-10",
+    "category": null,
+    "description": "Le client a précisé qu'il n'a aucune contrainte budgétaire sur le projet fromage.",
+    "source_type": "meeting_report",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-10"
+  },
+  {
+    "id": "SE-1002",
+    "client_id": null,
+    "category": "Optimisation",
+    "description": "Prix du lait en hausse de 6 % sur un an (chiffre fictif).",
+    "source_type": "commodity_price",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-10"
+  },
+  {
+    "id": "SE-1101",
+    "client_id": "E-11",
+    "category": null,
+    "description": "Projet PE-1101 en cours sur la gamme existante de mozzarellas.",
+    "source_type": "project_history",
+    "evidence_type": "fact",
+    "source_ref": "data/eval_detection/projects.json#PE-1101",
+    "pour_client": "E-11"
+  },
+  {
+    "id": "SE-1102",
+    "client_id": "E-11",
+    "category": null,
+    "description": "Le client veut remplacer l'arôme vanille de synthèse de ses crèmes par un arôme naturel.",
+    "source_type": "client_request",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-11"
+  },
+  {
+    "id": "SE-1201",
+    "client_id": "E-12",
+    "category": null,
+    "description": "Le client fabrique des yaourts pour la marque de distributeur d'une enseigne locale.",
+    "source_type": "project_history",
+    "evidence_type": "fact",
+    "source_ref": "data/eval_detection/projects.json#PE-1201",
+    "pour_client": "E-12"
+  },
+  {
+    "id": "SE-1202",
+    "client_id": "E-12",
+    "category": null,
+    "description": "Le client demande une offre moins chère sur ses arômes fruits rouges : son budget 2027 baisse.",
+    "source_type": "client_request",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-12"
+  },
+  {
+    "id": "SE-1301",
+    "client_id": "E-13",
+    "category": null,
+    "description": "Le client annonce une nouvelle gamme de sauces froides pour le snacking.",
+    "source_type": "meeting_report",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-13"
+  },
+  {
+    "id": "SE-1302",
+    "client_id": "E-13",
+    "category": null,
+    "description": "Retour technique sur le projet terminé PE-1301 : la sauce se sépare après congélation.",
+    "source_type": "project_history",
+    "evidence_type": "fact",
+    "source_ref": "data/eval_detection/projects.json#PE-1301",
+    "pour_client": "E-13"
+  },
+  {
+    "id": "SE-1401",
+    "client_id": "E-14",
+    "category": null,
+    "description": "Le client veut élargir son offre avec des plats cuisinés végétariens.",
+    "source_type": "meeting_report",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-14"
+  },
+  {
+    "id": "SE-1402",
+    "client_id": "E-14",
+    "category": null,
+    "description": "Le client demande de retirer le glutamate de ses bouillons.",
+    "source_type": "client_request",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-14"
+  },
+  {
+    "id": "SE-1403",
+    "client_id": "E-14",
+    "category": null,
+    "description": "Le client trouve nos arômes fumés trop chers par rapport à la concurrence.",
+    "source_type": "meeting_report",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-14"
+  },
+  {
+    "id": "SE-1501",
+    "client_id": "E-15",
+    "category": null,
+    "description": "Le client attend la nouvelle formulation de son fond de veau.",
+    "source_type": "client_request",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-15"
+  },
+  {
+    "id": "SE-1502",
+    "client_id": "E-15",
+    "category": null,
+    "description": "Hypothèse du KAM : intérêt possible pour une nouvelle gamme de soupes asiatiques.",
+    "source_type": "meeting_report",
+    "evidence_type": "hypothesis",
+    "source_ref": null,
+    "pour_client": "E-15"
+  },
+  {
+    "id": "SE-1601",
+    "client_id": "E-16",
+    "category": null,
+    "description": "Le client dit que le coût n'est pas son critère principal : il cherche d'abord la qualité.",
+    "source_type": "meeting_report",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-16"
+  },
+  {
+    "id": "SE-1602",
+    "client_id": null,
+    "category": "Nouvelle formulation",
+    "description": "Tendance marché (fictive) : hausse des recettes à teneur réduite en sel.",
+    "source_type": "market_trend",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-16"
+  },
+  {
+    "id": "SE-1701",
+    "client_id": "E-17",
+    "category": null,
+    "description": "Projet PE-1701 en cours sur la gamme existante de pâtes de curry.",
+    "source_type": "project_history",
+    "evidence_type": "fact",
+    "source_ref": "data/eval_detection/projects.json#PE-1701",
+    "pour_client": "E-17"
+  },
+  {
+    "id": "SE-1702",
+    "client_id": "E-17",
+    "category": null,
+    "description": "Le client veut réduire de 25 % le sel de ses bouillons sans perte de goût.",
+    "source_type": "client_request",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-17"
+  },
+  {
+    "id": "SE-1801",
+    "client_id": "E-18",
+    "category": null,
+    "description": "Compte rendu du 09/11/2026 : nouvelle gamme de soupes de poisson envisagée, sous forte contrainte budgétaire.",
+    "source_type": "meeting_report",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-18"
+  },
+  {
+    "id": "SE-1901",
+    "client_id": "E-19",
+    "category": null,
+    "description": "Le client prépare une nouvelle collection de soins pour bébé.",
+    "source_type": "meeting_report",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-19"
+  },
+  {
+    "id": "SE-1902",
+    "client_id": "E-19",
+    "category": null,
+    "description": "Retour technique sur le projet terminé PE-1901 : le parfum s'estompe trop vite après la douche.",
+    "source_type": "project_history",
+    "evidence_type": "fact",
+    "source_ref": "data/eval_detection/projects.json#PE-1901",
+    "pour_client": "E-19"
+  },
+  {
+    "id": "SE-2001",
+    "client_id": "E-20",
+    "category": null,
+    "description": "Le client veut une nouvelle gamme de déodorants sans alcool.",
+    "source_type": "client_request",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-20"
+  },
+  {
+    "id": "SE-2002",
+    "client_id": "E-20",
+    "category": null,
+    "description": "Le client veut revoir le parfum de son shampooing pour retirer les allergènes à déclarer.",
+    "source_type": "client_request",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-20"
+  },
+  {
+    "id": "SE-2003",
+    "client_id": "E-20",
+    "category": null,
+    "description": "Le client doit réduire de 10 % le coût du parfum de ses gels douche.",
+    "source_type": "meeting_report",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-20"
+  },
+  {
+    "id": "SE-2004",
+    "client_id": null,
+    "category": "Nouvelle formulation",
+    "description": "Règlement (UE) 2023/1545 : étiquetage étendu des allergènes de parfum, obligatoire pour les nouveaux produits à partir du 31/07/2026 et pour les produits déjà sur le marché à partir du 31/07/2028.",
+    "source_type": "regulation",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-20"
+  },
+  {
+    "id": "SE-2101",
+    "client_id": "E-21",
+    "category": null,
+    "description": "Le client demande l'avancement de la nouvelle formulation de sa crème mains.",
+    "source_type": "client_request",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-21"
+  },
+  {
+    "id": "SE-2102",
+    "client_id": "E-21",
+    "category": null,
+    "description": "Rumeur non confirmée : le client pourrait lancer une nouvelle gamme solaire.",
+    "source_type": "meeting_report",
+    "evidence_type": "hypothesis",
+    "source_ref": null,
+    "pour_client": "E-21"
+  },
+  {
+    "id": "SE-2201",
+    "client_id": "E-22",
+    "category": null,
+    "description": "Pas de contrainte budgétaire particulière évoquée par le client pour 2027.",
+    "source_type": "meeting_report",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-22"
+  },
+  {
+    "id": "SE-2202",
+    "client_id": null,
+    "category": "Nouvelle gamme",
+    "description": "Tendance marché (fictive) : forte croissance des soins pour peaux sensibles en Asie.",
+    "source_type": "market_trend",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-22"
+  },
+  {
+    "id": "SE-2203",
+    "client_id": "E-22",
+    "category": null,
+    "description": "Suivi du projet PE-2201 : tests de stabilité en cours.",
+    "source_type": "project_history",
+    "evidence_type": "fact",
+    "source_ref": "data/eval_detection/projects.json#PE-2201",
+    "pour_client": "E-22"
+  },
+  {
+    "id": "SE-2301",
+    "client_id": "E-23",
+    "category": null,
+    "description": "Projet PE-2301 en cours sur la gamme existante de savons liquides.",
+    "source_type": "project_history",
+    "evidence_type": "fact",
+    "source_ref": "data/eval_detection/projects.json#PE-2301",
+    "pour_client": "E-23"
+  },
+  {
+    "id": "SE-2302",
+    "client_id": "E-23",
+    "category": null,
+    "description": "Le client demande un parfum adapté à un shampooing solide sans microplastiques.",
+    "source_type": "client_request",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-23"
+  },
+  {
+    "id": "SE-2401",
+    "client_id": "E-24",
+    "category": null,
+    "description": "Le client lance une nouvelle gamme de soins pour homme, mais son budget parfum est limité.",
+    "source_type": "meeting_report",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "E-24"
+  }
+]

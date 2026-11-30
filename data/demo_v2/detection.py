@@ -86,7 +86,8 @@ def detecter(clients, projets, signaux, regles):
             condition = regle["condition"]
             if condition["secteurs_client"] and client["sector"] not in condition["secteurs_client"]:
                 continue
-            declencheurs = [s for s in propres if declenche(regle, s, projets)]
+            # un signal déjà rattaché par une règle précédente (ordre R-01, R-02…) n'est plus disponible
+            declencheurs = [s for s in propres if s["id"] not in rattachement and declenche(regle, s, projets)]
             if len(declencheurs) < condition["nombre_min_signaux"]:
                 continue
             if all(s["evidence_type"] == "hypothesis" for s in declencheurs):
@@ -108,9 +109,6 @@ def detecter(clients, projets, signaux, regles):
                 "signal_ids": [s["id"] for s in declencheurs],
             }
             for s in declencheurs:
-                if s["id"] in rattachement:
-                    raise ValueError(f"{s['id']} déclenche deux opportunités ({rattachement[s['id']]}, {opp['id']}) : "
-                                     "un signal n'est rattaché qu'à une opportunité.")
                 rattachement[s["id"]] = opp["id"]
             opportunites.append(opp)
 
@@ -119,10 +117,7 @@ def detecter(clients, projets, signaux, regles):
             continue
         cibles = [o for o in opportunites if o["category"] == s.get("category")
                   and (o["theme"] is None or contient(s["description"], o["theme"]))]
-        if len(cibles) > 1:
-            raise ValueError(f"Signal de marché {s['id']} rattachable à plusieurs opportunités "
-                             f"({', '.join(o['id'] for o in cibles)}) : un signal n'a qu'une opportunité.")
-        if cibles:
+        if len(cibles) == 1:  # ambigu (plusieurs cibles) : non rattaché plutôt qu'un lien au hasard
             rattachement[s["id"]] = cibles[0]["id"]
             cibles[0]["signal_ids"].append(s["id"])
 
