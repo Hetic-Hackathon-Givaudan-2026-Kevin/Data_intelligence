@@ -1,0 +1,583 @@
+{
+  "titre": "Registre des choix de données",
+  "date": "2026-11-30",
+  "natures": {
+    "fictif": "Inventé par l'équipe",
+    "reel": "Source publique réelle",
+    "calcule": "Calculé à partir d'autres données",
+    "choix": "Choix de méthode ou d'outil"
+  },
+  "choix": [
+    {
+      "id": "D-01",
+      "theme": "Clients",
+      "element": "Clients, projets, opportunités et rendez-vous fictifs",
+      "nature": "fictif",
+      "fichiers": [
+        "data/demo_v2/clients.json",
+        "data/demo_v2/projects.json",
+        "data/demo_v2/opportunities.json",
+        "data/demo_v2/meetings.json",
+        "data/demo_v2/meeting_context.json"
+      ],
+      "origine": "Écrits par l'équipe Data d'après la doc fonctionnelle v2 (tickets DATA-US03 à US06), générés par data/demo_v2/generer_demo_v2.py.",
+      "pourquoi": "L'équipe n'a pas accès aux données de Givaudan. Des données inventées évitent tout risque RGPD et toute confusion avec un vrai client.",
+      "alternatives_ecartees": [
+        {
+          "option": "Vraies données CRM de Givaudan",
+          "raison": "Pas d'accès pendant le hackathon"
+        },
+        {
+          "option": "Données récupérées sur internet (scraping)",
+          "raison": "Interdit par nos règles : licence floue, données personnelles possibles"
+        },
+        {
+          "option": "Vrais noms de marques",
+          "raison": "Fait croire à une vraie relation commerciale ; remplacés par des noms inventés"
+        }
+      ],
+      "preuves": [
+        "data/demo_v2/README.md",
+        "data/tests/test_clients_v2.py"
+      ],
+      "limites": "Les situations sont plausibles mais simplifiées : elles ne remplacent pas un test avec de vrais commerciaux.",
+      "statut": "en place"
+    },
+    {
+      "id": "D-02",
+      "theme": "Clients",
+      "element": "3 clients de démo aux profils différents",
+      "nature": "fictif",
+      "fichiers": [
+        "data/demo_v2/clients.json"
+      ],
+      "origine": "Doc fonctionnelle v2 : C-01 stratégique en croissance, C-02 actif avec contrainte budgétaire, C-03 à développer.",
+      "pourquoi": "Trois profils suffisent à montrer les 6 types d'opportunité de la doc, chacun avec ses signaux.",
+      "alternatives_ecartees": [
+        {
+          "option": "Un seul client",
+          "raison": "Ne montre pas la différence de priorité entre profils"
+        },
+        {
+          "option": "Beaucoup de clients dans la démo",
+          "raison": "Démo plus longue à présenter ; le volume est couvert par D-15"
+        }
+      ],
+      "preuves": [
+        "data/demo_v2/README.md",
+        "data/tests/test_clients_v2.py"
+      ],
+      "limites": "Les compteurs (projets actifs, opportunités) ne sont pas stockés : ils sont calculés, pour ne jamais se contredire.",
+      "statut": "en place"
+    },
+    {
+      "id": "D-03",
+      "theme": "Clients",
+      "element": "Jeu de démo v1 (8 clients, 12 opportunités, 36 questions)",
+      "nature": "fictif",
+      "fichiers": [
+        "data/demo/clients.json",
+        "data/demo/opportunities.json",
+        "data/demo/questions.json",
+        "data/demo/best_practices.json",
+        "data/demo/users.json",
+        "data/demo/meetings.json"
+      ],
+      "origine": "Section 9.3 de la doc fonctionnelle, généré par data/demo/generer_demo.py.",
+      "pourquoi": "Première version du prototype, gardée pour la comparaison V1 / V2.",
+      "alternatives_ecartees": [
+        {
+          "option": "Supprimer la v1",
+          "raison": "Perdrait la base de comparaison V1 / V2 demandée par le formateur"
+        }
+      ],
+      "preuves": [
+        "data/demo/README.md"
+      ],
+      "limites": "Remplacé par la v2 pour la démo ; ne plus l'enrichir.",
+      "statut": "en place"
+    },
+    {
+      "id": "D-04",
+      "theme": "Clients",
+      "element": "Données de l'API V1 (dossier ia/donnees)",
+      "nature": "fictif",
+      "fichiers": [
+        "ia/donnees/clients.json",
+        "ia/donnees/clients-insights.json",
+        "ia/donnees/meetings.json",
+        "ia/donnees/opportunities.json",
+        "ia/donnees/projects.json",
+        "ia/donnees/questions_preparees.json",
+        "ia/donnees/signals.json"
+      ],
+      "origine": "Jeu de données de Tech, copié tel quel (ia/README.md).",
+      "pourquoi": "Garder exactement les données de l'app de Tech, pour que l'API V1 réponde sur les mêmes clients.",
+      "alternatives_ecartees": [
+        {
+          "option": "Réécrire ces données côté Data",
+          "raison": "Écart avec l'app de Tech"
+        }
+      ],
+      "preuves": [
+        "ia/README.md",
+        "docs/TESTS_MODELES.md"
+      ],
+      "limites": "ia/donnees/clients.json contient encore 3 vraies marques (PepsiCo, Danone, Nestlé) : à remplacer par des noms inventés, avec Tech.",
+      "statut": "écart à corriger"
+    },
+    {
+      "id": "D-05",
+      "theme": "Signaux",
+      "element": "Tendances de marché Open Food Facts",
+      "nature": "reel",
+      "fichiers": [
+        "data/signaux/signaux_marche.json"
+      ],
+      "origine": "Open Food Facts, export CSV, produits vendus en France ; licence ODbL 1.0 (base dérivée, même licence).",
+      "pourquoi": "Seule source ouverte trouvée qui donne des tendances par catégorie de produit, sans clé ni coût.",
+      "alternatives_ecartees": [
+        {
+          "option": "Période 2023→2025",
+          "raison": "Biais de maturité : les produits récents ont moins de tags, presque toutes les parts baissent à tort"
+        },
+        {
+          "option": "Oqali (INRAE / Anses)",
+          "raison": "Pas de licence claire trouvée"
+        },
+        {
+          "option": "Tendances inventées",
+          "raison": "C'était le cas en v1 : remplacées par des chiffres vérifiables"
+        }
+      ],
+      "preuves": [
+        "data/signaux/README.md",
+        "data/signaux/biais_maturite.py",
+        "data/tests/test_signaux.py"
+      ],
+      "limites": "Base contributive (bénévoles), années Covid, échantillons parfois petits (< 50 produits : indicatif). Période affichée 2020→2022.",
+      "statut": "en place"
+    },
+    {
+      "id": "D-06",
+      "theme": "Signaux",
+      "element": "Prix du sucre importé (INSEE, IPPMP, idbank 010002028)",
+      "nature": "reel",
+      "fichiers": [
+        "data/demo_v2/signals.json"
+      ],
+      "origine": "INSEE, API SDMX sans clé, Licence Ouverte 2.0, « Source : Insee ». Signal S-08.",
+      "pourquoi": "Coût réel d'une matière première, mis à jour chaque mois : étaye une contrainte budgétaire.",
+      "alternatives_ecartees": [
+        {
+          "option": "Eurostat IPCH et SCB (Suède)",
+          "raison": "Baisse due à la TVA alimentaire suédoise (12 % → 6 % au 01/04/2026), et ce sont des prix consommateurs, pas des coûts d'ingrédients"
+        }
+      ],
+      "preuves": [
+        "data/sources/README_sources.md"
+      ],
+      "limites": "Prix mondial à l'import, pas le coût du client : +15 % sur un an mais environ −39 % depuis octobre 2023, les deux chiffres sont à montrer.",
+      "statut": "en place"
+    },
+    {
+      "id": "D-07",
+      "theme": "Signaux",
+      "element": "Liste européenne des arômes autorisés (règlement 1334/2008)",
+      "nature": "reel",
+      "fichiers": [
+        "data/demo_v2/signals.json"
+      ],
+      "origine": "Commission européenne (DG SANTE), API JSON sans clé, CC BY 4.0. Signal S-11 (limonène).",
+      "pourquoi": "Fait réglementaire vérifiable, en lien direct avec le métier des arômes.",
+      "alternatives_ecartees": [
+        {
+          "option": "Liste des additifs (1333/2008)",
+          "raison": "Licence vérifiée mais pas encore de cas d'usage dans la démo"
+        }
+      ],
+      "preuves": [
+        "data/sources/README_sources.md"
+      ],
+      "limites": "La liste dit ce qui est autorisé, pas ce qui est tendance ; elle ne couvre pas l'étiquetage.",
+      "statut": "en place"
+    },
+    {
+      "id": "D-08",
+      "theme": "Signaux",
+      "element": "Rapport intégré Givaudan 2025",
+      "nature": "reel",
+      "fichiers": [
+        "data/demo_v2/signals.json"
+      ],
+      "origine": "Rapport public de Givaudan, pp. 49-50. Signal S-09 (transparence, clean label, durable).",
+      "pourquoi": "Ancre la démo dans les priorités publiques de Givaudan, sans donnée confidentielle.",
+      "alternatives_ecartees": [
+        {
+          "option": "Documents internes de Givaudan",
+          "raison": "Pas d'accès, et confidentiels"
+        }
+      ],
+      "preuves": [
+        "data/demo_v2/README.md"
+      ],
+      "limites": "Texte de communication de l'entreprise : une orientation, pas une mesure.",
+      "statut": "en place"
+    },
+    {
+      "id": "D-09",
+      "theme": "Signaux",
+      "element": "Comptes rendus de rendez-vous fictifs (30 cas, graine 42)",
+      "nature": "fictif",
+      "fichiers": [
+        "data/cas_test/sorties/interactions.csv",
+        "data/cas_test/sorties/verite_terrain.json"
+      ],
+      "origine": "Générés par data/cas_test/generer_cas_test.py : 10 complets, 10 partiels, 5 contradictoires, 5 hors sujet ; français et anglais.",
+      "pourquoi": "Aucun corpus ouvert ne couvre des rendez-vous commerciaux dans l'alimentaire avec une licence réutilisable.",
+      "alternatives_ecartees": [
+        {
+          "option": "MeetingBank, DialogSum",
+          "raison": "Licence non commerciale (CC BY-NC-SA) ; MeetingBank nomme des élus"
+        },
+        {
+          "option": "AMI Meeting Corpus, QMSum",
+          "raison": "Réunions de conception produit en anglais, pas de vente ; mis de côté"
+        },
+        {
+          "option": "saas-sales-conversations",
+          "raison": "Logiciel, pas alimentaire ; mis de côté"
+        }
+      ],
+      "preuves": [
+        "data/cas_test/README.md",
+        "data/sources/README_sources.md"
+      ],
+      "limites": "Textes plus réguliers que de vraies notes : les scores sont probablement optimistes.",
+      "statut": "en place"
+    },
+    {
+      "id": "D-10",
+      "theme": "Détection",
+      "element": "Détection des opportunités par règles, sans IA",
+      "nature": "choix",
+      "fichiers": [
+        "data/demo_v2/regles_detection.json"
+      ],
+      "origine": "6 règles écrites en clair (DATA-US07), appliquées par data/demo_v2/detection.py.",
+      "pourquoi": "Chaque opportunité cite la règle et les signaux qui l'ont créée : explicable au commercial, même résultat à chaque lancement.",
+      "alternatives_ecartees": [
+        {
+          "option": "Détection par un LLM local",
+          "raison": "Résultat qui varie d'un lancement à l'autre, difficile à justifier, lent sur un PC sans carte graphique"
+        }
+      ],
+      "preuves": [
+        "data/tests/test_detection.py",
+        "data/eval_detection/resultats_detection.md"
+      ],
+      "limites": "Mesuré sur 4 spécialités : précision 72 %, rappel 50 %. Rate les tournures différentes et le vocabulaire du métier, et ne repère pas les phrases négatives.",
+      "statut": "en place"
+    },
+    {
+      "id": "D-11",
+      "theme": "Détection",
+      "element": "Un signal qui remplit 2 règles va à la première",
+      "nature": "choix",
+      "fichiers": [
+        "data/demo_v2/regles_detection.json"
+      ],
+      "origine": "Correction du 30/11/2026, après l'évaluation par spécialité.",
+      "pourquoi": "Le modèle de données ne prévoit qu'une opportunité par signal ; avant, le moteur plantait.",
+      "alternatives_ecartees": [
+        {
+          "option": "Lever une erreur",
+          "raison": "Toute la détection plantait dès qu'une phrase touchait 2 règles"
+        },
+        {
+          "option": "Rattacher un signal à plusieurs opportunités",
+          "raison": "Change le modèle de données partagé avec Tech"
+        }
+      ],
+      "preuves": [
+        "data/tests/test_detection.py"
+      ],
+      "limites": "La 2e opportunité n'est pas créée : le commercial doit la repérer lui-même.",
+      "statut": "en place"
+    },
+    {
+      "id": "D-12",
+      "theme": "Détection",
+      "element": "Grille de qualification et priorité",
+      "nature": "choix",
+      "fichiers": [
+        "data/demo_v2/grille_qualification.json"
+      ],
+      "origine": "Ticket DATA-US09 : niveaux, définitions, origine de l'information et points par critère.",
+      "pourquoi": "Priorité calculée et détaillée (reasoning) au lieu d'une note donnée à la main.",
+      "alternatives_ecartees": [
+        {
+          "option": "Priorité saisie à la main",
+          "raison": "Pas justifiable devant le jury ni le commercial"
+        }
+      ],
+      "preuves": [
+        "data/tests/test_grille_qualification.py"
+      ],
+      "limites": "Points fixés par l'équipe, non validés par des commerciaux de Givaudan.",
+      "statut": "en place"
+    },
+    {
+      "id": "D-13",
+      "theme": "Questions",
+      "element": "Banque de 36 questions (12 opportunités)",
+      "nature": "fictif",
+      "fichiers": [
+        "data/questions/questions_source.csv",
+        "data/questions/questions.json",
+        "data/questions/exemples/brief_exemple.json"
+      ],
+      "origine": "Banque tenue par l'équipe G03 ; colonne Origine : PDF du sujet, proposition d'Amir, ou nouvelle question.",
+      "pourquoi": "Chaque question est liée à un champ du brief : on sait quelle information elle cherche.",
+      "alternatives_ecartees": [
+        {
+          "option": "Questions générées en direct par l'IA uniquement",
+          "raison": "Lent sur CPU et format pas toujours respecté (docs/TESTS_MODELES.md)"
+        }
+      ],
+      "preuves": [
+        "data/questions/README.md",
+        "data/tests/test_questions.py"
+      ],
+      "limites": "Aucune question n'est encore validée par un senior (toutes « Suggérée »).",
+      "statut": "en place"
+    },
+    {
+      "id": "D-14",
+      "theme": "Modèles",
+      "element": "IA en local avec Ollama, sans API externe",
+      "nature": "choix",
+      "fichiers": [],
+      "origine": "Ollama sur le PC de l'équipe.",
+      "pourquoi": "Gratuit (contrainte du projet) et aucune donnée ne sort du poste (RGPD).",
+      "alternatives_ecartees": [
+        {
+          "option": "API payantes (OpenAI, Anthropic…)",
+          "raison": "Payantes, et les données sortent du poste"
+        },
+        {
+          "option": "Hébergement gratuit en ligne (Hugging Face Spaces, Render)",
+          "raison": "Trop peu de mémoire, ou payant pour Docker"
+        }
+      ],
+      "preuves": [
+        "docs/INTEGRATION_TECH.md"
+      ],
+      "limites": "Lent sur un PC sans carte graphique : 30 à 100 s par réponse.",
+      "statut": "en place"
+    },
+    {
+      "id": "D-15",
+      "theme": "Modèles",
+      "element": "Recherche par embeddings nomic-embed-text plutôt que TF-IDF",
+      "nature": "choix",
+      "fichiers": [],
+      "origine": "Comparaison V1 / V2 du 13/11/2026.",
+      "pourquoi": "La bonne question est dans les 3 proposées 60 % du temps, contre 47 % en TF-IDF.",
+      "alternatives_ecartees": [
+        {
+          "option": "TF-IDF seul",
+          "raison": "Moins bon (47 %) ; gardé en repli si Ollama ne répond pas"
+        },
+        {
+          "option": "bge-m3",
+          "raison": "Mesuré plus tard sur un autre poste, voir la branche feature/data-benchmark d'example-rag"
+        }
+      ],
+      "preuves": [
+        "docs/COMPARAISON_V1_V2.md"
+      ],
+      "limites": "Mesure sur peu de cas, données fictives.",
+      "statut": "en place"
+    },
+    {
+      "id": "D-16",
+      "theme": "Modèles",
+      "element": "Génération qwen2.5:1.5b dans l'API RAG",
+      "nature": "choix",
+      "fichiers": [],
+      "origine": "Dépôt Gr03-Marvels-MD4 ; évaluation du 12/11/2026 (29/30 cas).",
+      "pourquoi": "Petit modèle assez rapide sur CPU, qui respecte le format avec le schéma JSON imposé.",
+      "alternatives_ecartees": [
+        {
+          "option": "llama3.2:1b",
+          "raison": "Format non respecté au test du 12/11"
+        },
+        {
+          "option": "gemma2:2b",
+          "raison": "Format respecté mais 69 s, questions générales"
+        },
+        {
+          "option": "llama3.2:3b",
+          "raison": "98 s, bascule sur le plan B"
+        }
+      ],
+      "preuves": [
+        "docs/TESTS_MODELES.md",
+        "docs/evaluation.md"
+      ],
+      "limites": "Le test des modèles a été fait avant le schéma JSON imposé : à refaire avec la version actuelle (benchmark E4).",
+      "statut": "en place"
+    },
+    {
+      "id": "D-17",
+      "theme": "Modèles",
+      "element": "Compte rendu par règles par défaut, qwen2.5:3b en option",
+      "nature": "choix",
+      "fichiers": [
+        "data/cas_test/resultats_v1_v2.json",
+        "data/cas_test/sorties/predictions_v1.json",
+        "data/cas_test/sorties/scores_v1.json"
+      ],
+      "origine": "Banc DATA-US11 sur 30 comptes rendus fictifs.",
+      "pourquoi": "Règles : précision 1,00 et rappel 1,00 sur ces cas ; qwen2.5:3b : 0,77 et 0,87.",
+      "alternatives_ecartees": [
+        {
+          "option": "LLM par défaut",
+          "raison": "Moins précis sur les mêmes cas et plus lent"
+        }
+      ],
+      "preuves": [
+        "docs/COMPARAISON_V1_V2.md",
+        "data/cas_test/README.md"
+      ],
+      "limites": "Les règles cherchent des mots-clés, elles ne comprennent pas le sens : le score parfait vient de cas réguliers.",
+      "statut": "en place"
+    },
+    {
+      "id": "D-18",
+      "theme": "Modèles",
+      "element": "Plan B : questions préparées et relues",
+      "nature": "choix",
+      "fichiers": [],
+      "origine": "Décision pour la démo (docs/TESTS_MODELES.md).",
+      "pourquoi": "Réponse immédiate si l'IA est lente ou ne répond pas ; le champ source dit « simule ».",
+      "alternatives_ecartees": [
+        {
+          "option": "Toujours attendre l'IA",
+          "raison": "30 à 100 s d'attente devant le jury, risque d'échec"
+        }
+      ],
+      "preuves": [
+        "docs/TESTS_MODELES.md",
+        "ia/README.md"
+      ],
+      "limites": "Questions écrites à l'avance : moins adaptées au dernier échange.",
+      "statut": "en place"
+    },
+    {
+      "id": "D-19",
+      "theme": "Évaluation",
+      "element": "Évaluation de la détection sur 4 spécialités (24 clients)",
+      "nature": "fictif",
+      "fichiers": [
+        "data/eval_detection/clients.json",
+        "data/eval_detection/projects.json",
+        "data/eval_detection/signals.json",
+        "data/eval_detection/attendu.json",
+        "data/eval_detection/resultats_detection.json"
+      ],
+      "origine": "Écrit le 30/11/2026 ; catégories reprises du rapport intégré Givaudan 2025. Seul le règlement (UE) 2023/1545 est réel.",
+      "pourquoi": "Au moins 3 spécialités étaient demandées : 4 permettent de comparer les 2 divisions (Boissons, Produits laitiers, Plats préparés et sauces pour Taste & Wellbeing ; Hygiène et soins pour Fragrance & Beauty).",
+      "alternatives_ecartees": [
+        {
+          "option": "3 spécialités, toutes Taste & Wellbeing",
+          "raison": "Ne teste pas la parfumerie, où le vocabulaire diffère (« collection », allergènes)"
+        },
+        {
+          "option": "Produits sucrés, snacks, parfumerie fine",
+          "raison": "Non retenus pour garder 6 clients par spécialité ; à ajouter si le temps le permet"
+        },
+        {
+          "option": "Tester sur les seuls clients de la démo",
+          "raison": "Les règles ont été écrites pour eux : le score serait trompeur"
+        }
+      ],
+      "preuves": [
+        "data/eval_detection/README.md",
+        "data/tests/test_eval_detection.py"
+      ],
+      "limites": "Les réponses attendues ont été écrites par la même personne que l'évaluation : à faire relire, et à compléter par des clients écrits par quelqu'un d'autre.",
+      "statut": "en place"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Pourquoi des données fictives ?",
+      "choix": [
+        "D-01",
+        "D-09"
+      ]
+    },
+    {
+      "question": "D'où viennent les chiffres de marché, et pourquoi 2020→2022 ?",
+      "choix": [
+        "D-05"
+      ]
+    },
+    {
+      "question": "Pourquoi l'INSEE et pas Eurostat ?",
+      "choix": [
+        "D-06"
+      ]
+    },
+    {
+      "question": "Pourquoi des règles et pas une IA pour détecter les opportunités ?",
+      "choix": [
+        "D-10",
+        "D-11"
+      ]
+    },
+    {
+      "question": "Pourquoi ce modèle d'IA, et pourquoi en local ?",
+      "choix": [
+        "D-14",
+        "D-16"
+      ]
+    },
+    {
+      "question": "Pourquoi les embeddings et pas une simple recherche par mots ?",
+      "choix": [
+        "D-15"
+      ]
+    },
+    {
+      "question": "Pourquoi le compte rendu n'utilise pas l'IA par défaut ?",
+      "choix": [
+        "D-17"
+      ]
+    },
+    {
+      "question": "Que se passe-t-il si l'IA ne répond pas ?",
+      "choix": [
+        "D-18"
+      ]
+    },
+    {
+      "question": "Comment savez-vous que la détection est pertinente ?",
+      "choix": [
+        "D-19",
+        "D-10"
+      ]
+    },
+    {
+      "question": "Qu'est-ce qui reste à corriger ?",
+      "choix": [
+        "D-04",
+        "D-10",
+        "D-16",
+        "D-19"
+      ]
+    }
+  ]
+}
