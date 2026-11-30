@@ -4,6 +4,8 @@ Mission O1 · Ossama · Relecture : Evrad (à faire)
 
 Toutes les données du prototype sont fictives. Cette fiche décrit ce que l'outil traiterait **en vrai**, chez Givaudan, puis compare avec ce que fait le prototype aujourd'hui (vérifié dans le code le 17/11/2026).
 
+> **Mise à jour du 30/11/2026.** L'architecture a changé (Vercel, back en ligne, PostgreSQL, réponses du LLM pré-générées). Ce qu'elle change pour le RGPD (hébergeurs, régions, nouvelle copie à effacer), les licences des sources et le règlement sur l'IA sont dans `CONFORMITE.md`.
+
 ## 1. Les données que l'outil utiliserait
 
 | Donnée | Exemple (fictif) | Pourquoi on en a besoin | Donnée personnelle ? | Durée de conservation | Qui y accède |
