@@ -14,6 +14,7 @@ Dépôt de l'équipe Data/IA du produit **Opportunity Radar** : un outil qui aid
 | Comment **reproduire** le travail pas à pas | [`FICHE_DE_TRAVAIL.md`](FICHE_DE_TRAVAIL.md) |
 | Les **résultats de l'évaluation** sur 30 cas (29/30) | [`docs/evaluation.md`](docs/evaluation.md) |
 | La **comparaison V1 / V2** et les métriques, brique par brique (livrable du 13/11) | [`docs/COMPARAISON_V1_V2.md`](docs/COMPARAISON_V1_V2.md) |
+| **Pourquoi chaque donnée** (d'où elle vient, pourquoi elle, ce qui a été écarté) | [`docs/REGISTRE_CHOIX_DONNEES.md`](docs/REGISTRE_CHOIX_DONNEES.md) |
 | La présentation de la partie Data et le lien avec les tickets | [`README_DATA.md`](README_DATA.md) |
 
 ## Contenu du dépôt
