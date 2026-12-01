@@ -1,0 +1,282 @@
+[
+  {
+    "id": "SC-0101",
+    "client_id": "EC-01",
+    "category": null,
+    "description": "Lors du rendez-vous du 12/11/2026, l'acheteur a annoncé le développement d'une famille de sirops à diluer pour 2027.",
+    "source_type": "meeting_report",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "EC-01"
+  },
+  {
+    "id": "SC-0102",
+    "client_id": "EC-01",
+    "category": null,
+    "description": "Après la livraison du projet PC-0101, le client signale que l'arôme fraise perd en intensité au bout de deux mois.",
+    "source_type": "project_history",
+    "evidence_type": "fact",
+    "source_ref": "data/eval_detection/controle/projects.json#PC-0101",
+    "pour_client": "EC-01"
+  },
+  {
+    "id": "SC-0201",
+    "client_id": "EC-02",
+    "category": null,
+    "description": "Le client souhaite diminuer de 30 % la teneur en sucre de sa boisson au thé.",
+    "source_type": "client_request",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "EC-02"
+  },
+  {
+    "id": "SC-0202",
+    "client_id": "EC-02",
+    "category": null,
+    "description": "Le client a précisé qu'il ne cherche pas de nouvelle gamme cette année.",
+    "source_type": "meeting_report",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "EC-02"
+  },
+  {
+    "id": "SC-0203",
+    "client_id": null,
+    "category": "Nouvelle formulation",
+    "description": "Tendance marché (fictive) : progression des thés glacés peu sucrés en Europe du Sud.",
+    "source_type": "market_trend",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "EC-02"
+  },
+  {
+    "id": "SC-0301",
+    "client_id": "EC-03",
+    "category": null,
+    "description": "Les tarifs de la vanille ont doublé ; le client demande des pistes pour contenir le prix de revient de ses boissons lactées.",
+    "source_type": "meeting_report",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "EC-03"
+  },
+  {
+    "id": "SC-0302",
+    "client_id": "EC-03",
+    "category": null,
+    "description": "Selon le KAM, sans confirmation, le client envisagerait peut-être une nouvelle gamme de kombuchas.",
+    "source_type": "meeting_report",
+    "evidence_type": "hypothesis",
+    "source_ref": null,
+    "pour_client": "EC-03"
+  },
+  {
+    "id": "SC-0303",
+    "client_id": "EC-03",
+    "category": null,
+    "description": "Suivi du projet PC-0301 : panel consommateurs prévu en janvier.",
+    "source_type": "project_history",
+    "evidence_type": "fact",
+    "source_ref": "data/eval_detection/controle/projects.json#PC-0301",
+    "pour_client": "EC-03"
+  },
+  {
+    "id": "SC-0401",
+    "client_id": "EC-04",
+    "category": null,
+    "description": "Le client veut élargir son offre avec une collection de crèmes desserts au caramel.",
+    "source_type": "meeting_report",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "EC-04"
+  },
+  {
+    "id": "SC-0402",
+    "client_id": "EC-04",
+    "category": null,
+    "description": "Projet PC-0401 en cours sur la gamme existante de yaourts brassés.",
+    "source_type": "project_history",
+    "evidence_type": "fact",
+    "source_ref": "data/eval_detection/controle/projects.json#PC-0401",
+    "pour_client": "EC-04"
+  },
+  {
+    "id": "SC-0501",
+    "client_id": "EC-05",
+    "category": null,
+    "description": "Le client demande de retirer les arômes artificiels de ses fromages frais pour passer en clean label.",
+    "source_type": "client_request",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "EC-05"
+  },
+  {
+    "id": "SC-0502",
+    "client_id": "EC-05",
+    "category": null,
+    "description": "Le client veut réduire le coût de son arôme beurre.",
+    "source_type": "meeting_report",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "EC-05"
+  },
+  {
+    "id": "SC-0601",
+    "client_id": "EC-06",
+    "category": null,
+    "description": "Projet PC-0601 : fabrication de yaourts sous marque de distributeur pour une enseigne nationale.",
+    "source_type": "project_history",
+    "evidence_type": "fact",
+    "source_ref": "data/eval_detection/controle/projects.json#PC-0601",
+    "pour_client": "EC-06"
+  },
+  {
+    "id": "SC-0602",
+    "client_id": "EC-06",
+    "category": null,
+    "description": "Aucune contrainte de coût n'a été évoquée par le client.",
+    "source_type": "meeting_report",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "EC-06"
+  },
+  {
+    "id": "SC-0701",
+    "client_id": "EC-07",
+    "category": null,
+    "description": "Le client cherche à réduire le sel de ses soupes sans perdre en goût.",
+    "source_type": "meeting_report",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "EC-07"
+  },
+  {
+    "id": "SC-0702",
+    "client_id": "EC-07",
+    "category": null,
+    "description": "Retour technique sur le projet terminé PC-0701 : la sauce tomate manque de rondeur.",
+    "source_type": "project_history",
+    "evidence_type": "fact",
+    "source_ref": "data/eval_detection/controle/projects.json#PC-0701",
+    "pour_client": "EC-07"
+  },
+  {
+    "id": "SC-0801",
+    "client_id": "EC-08",
+    "category": null,
+    "description": "Le client prépare une nouvelle gamme de plats asiatiques, avec un budget arômes très serré.",
+    "source_type": "meeting_report",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "EC-08"
+  },
+  {
+    "id": "SC-0802",
+    "client_id": null,
+    "category": "Nouvelle formulation",
+    "description": "Règlement (UE) 2023/1545 : nouvelles obligations d'étiquetage des allergènes de parfum.",
+    "source_type": "regulation",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "EC-08"
+  },
+  {
+    "id": "SC-0901",
+    "client_id": "EC-09",
+    "category": null,
+    "description": "Le client nous interroge sur des alternatives moins onéreuses pour l'arôme fumé de ses sauces barbecue.",
+    "source_type": "meeting_report",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "EC-09"
+  },
+  {
+    "id": "SC-0902",
+    "client_id": "EC-09",
+    "category": null,
+    "description": "Le client n'envisage pas de nouvelle formulation pour ses sauces en 2027.",
+    "source_type": "meeting_report",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "EC-09"
+  },
+  {
+    "id": "SC-0903",
+    "client_id": "EC-09",
+    "category": null,
+    "description": "Hypothèse du KAM : le client pourrait vouloir des sauces végétales.",
+    "source_type": "meeting_report",
+    "evidence_type": "hypothesis",
+    "source_ref": null,
+    "pour_client": "EC-09"
+  },
+  {
+    "id": "SC-1001",
+    "client_id": "EC-10",
+    "category": null,
+    "description": "Le client souhaite un parfum pour un déodorant sans sels d'aluminium.",
+    "source_type": "client_request",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "EC-10"
+  },
+  {
+    "id": "SC-1002",
+    "client_id": "EC-10",
+    "category": null,
+    "description": "Le client prépare le lancement d'une ligne de soins solaires pour l'été 2027.",
+    "source_type": "meeting_report",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "EC-10"
+  },
+  {
+    "id": "SC-1101",
+    "client_id": "EC-11",
+    "category": null,
+    "description": "Après la livraison du projet PC-1101, le client remonte une tenue du parfum insuffisante sur le linge sec.",
+    "source_type": "project_history",
+    "evidence_type": "fact",
+    "source_ref": "data/eval_detection/controle/projects.json#PC-1101",
+    "pour_client": "EC-11"
+  },
+  {
+    "id": "SC-1102",
+    "client_id": "EC-11",
+    "category": null,
+    "description": "Le client demande une nouvelle formulation de son gel douche.",
+    "source_type": "client_request",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "EC-11"
+  },
+  {
+    "id": "SC-1201",
+    "client_id": "EC-12",
+    "category": null,
+    "description": "Le client a indiqué que le prix n'est pas un frein pour son nouveau parfum d'ambiance.",
+    "source_type": "meeting_report",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "EC-12"
+  },
+  {
+    "id": "SC-1202",
+    "client_id": "EC-12",
+    "category": null,
+    "description": "Projet PC-1201 en cours sur la gamme existante de bougies parfumées.",
+    "source_type": "project_history",
+    "evidence_type": "fact",
+    "source_ref": "data/eval_detection/controle/projects.json#PC-1201",
+    "pour_client": "EC-12"
+  },
+  {
+    "id": "SC-1203",
+    "client_id": null,
+    "category": "Nouvelle gamme",
+    "description": "Tendance marché (fictive) : essor des parfums d'ambiance naturels.",
+    "source_type": "market_trend",
+    "evidence_type": "fact",
+    "source_ref": null,
+    "pour_client": "EC-12"
+  }
+]

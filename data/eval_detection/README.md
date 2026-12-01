@@ -48,11 +48,43 @@ des règles**.
 ```bash
 python data/eval_detection/generer_jeu.py
 python data/eval_detection/evaluer_detection.py
+python data/eval_detection/generer_controle.py
+python data/eval_detection/evaluer_detection.py --controle
 python -m pytest -q data/tests/test_eval_detection.py
 ```
 
 Si une règle change, relancer `evaluer_detection.py` puis commiter les résultats : le test
 `test_resultats_a_jour_avec_le_moteur` le rappelle.
+
+## Constats (01/12/2026, synonymes, négation, déjà engagé)
+
+**Méthode, pour ne pas se tromper soi-même.** Les règles ont été corrigées en regardant les erreurs
+du jeu principal : son score ne prouve donc plus rien seul. Avant toute modification, un **jeu de
+contrôle** de 12 clients (`generer_controle.py`, dossier `controle/`) a été écrit avec d'autres
+formulations, puis figé (empreinte SHA-256 relevée). C'est lui qui mesure le vrai progrès.
+
+| Jeu | Avant (30/11) | Après (01/12) |
+|---|---|---|
+| Principal, 24 clients (sert à régler) | P 72 %, R 50 %, F1 0,59, pièges 11/18 | P 100 %, R 100 %, F1 1,00, pièges 18/18 |
+| **Contrôle, 12 clients (jamais réglé dessus)** | P 50 %, R 24 %, F1 0,32, pièges 6/11 | **P 100 %, R 94 %, F1 0,97, pièges 11/11** |
+
+| Changement | Pourquoi |
+|---|---|
+| Mots entiers (`prix` ne trouve plus `priximité`, `cher` ne trouve plus `chercher`) ; `*` pour un début de mot | Plus de synonymes sans fausses alertes |
+| Synonymes métier : ligne, collection, élargir son offre ; reformuler, sans lactose…, retirer, remplacer, réduire + sucre/sel ; signale, remonte, manque ; trop cher, onéreux, marges | `paraphrase` et `vocabulaire_metier` |
+| Négation : « pas », « aucun », « jamais », « ni » à 4 mots ou moins, même proposition (« sans » exclu) | `negation` |
+| Déjà engagé sans thème : un projet actif qui fait le même travail sur le même produit | `deja_engage` |
+| Un signal peut donner un besoin produit **et** une contrainte de budget | `double_signal` |
+| R-06 ouverte à tout secteur (fabricant sous marque de distributeur) | `marque_distributeur` |
+| R-05 : un mot de prix ou de budget seul ne suffit plus, il faut un mot de pression (serré, hausse, trop, moins…) | 3 fausses alertes sur 14 phrases neutres → 1 |
+
+**Limites, à dire au jury.**
+
+- Les deux jeux et les règles sont écrits par la même personne.
+- Une correction (déjà engagé) a été trouvée sur le jeu principal (E-05) mais corrige aussi un cas du contrôle (EC-05) : le contrôle n'est plus totalement « aveugle » pour celle-là.
+- Cas encore raté : « une famille de sirops » (EC-01).
+- Fausse alerte restante : « le client a augmenté le prix de ses boissons en magasin ».
+- Prochaine étape : un 3e jeu écrit par Ossama ou Evrad, sans voir les règles.
 
 ## Constats (30/11/2026, après correction du plantage)
 

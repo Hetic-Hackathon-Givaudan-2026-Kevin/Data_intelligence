@@ -1,0 +1,414 @@
+{
+  "moteur": "data/demo_v2/detection.py + regles_detection.json",
+  "global": {
+    "attendues": 17,
+    "detectees": 16,
+    "justes": 16,
+    "manquees": 1,
+    "en_trop": 0,
+    "precision": 1.0,
+    "rappel": 0.941,
+    "f1": 0.97,
+    "statut_juste": 16,
+    "pieges": 11,
+    "pieges_respectes": 11,
+    "clients_plantes": 0
+  },
+  "par_specialite": {
+    "Boissons": {
+      "attendues": 4,
+      "detectees": 3,
+      "justes": 3,
+      "manquees": 1,
+      "en_trop": 0,
+      "precision": 1.0,
+      "rappel": 0.75,
+      "f1": 0.857,
+      "statut_juste": 3,
+      "pieges": 3,
+      "pieges_respectes": 3,
+      "clients_plantes": 0
+    },
+    "Produits laitiers": {
+      "attendues": 4,
+      "detectees": 4,
+      "justes": 4,
+      "manquees": 0,
+      "en_trop": 0,
+      "precision": 1.0,
+      "rappel": 1.0,
+      "f1": 1.0,
+      "statut_juste": 4,
+      "pieges": 2,
+      "pieges_respectes": 2,
+      "clients_plantes": 0
+    },
+    "Plats préparés et sauces": {
+      "attendues": 5,
+      "detectees": 5,
+      "justes": 5,
+      "manquees": 0,
+      "en_trop": 0,
+      "precision": 1.0,
+      "rappel": 1.0,
+      "f1": 1.0,
+      "statut_juste": 5,
+      "pieges": 3,
+      "pieges_respectes": 3,
+      "clients_plantes": 0
+    },
+    "Hygiène et soins": {
+      "attendues": 4,
+      "detectees": 4,
+      "justes": 4,
+      "manquees": 0,
+      "en_trop": 0,
+      "precision": 1.0,
+      "rappel": 1.0,
+      "f1": 1.0,
+      "statut_juste": 4,
+      "pieges": 3,
+      "pieges_respectes": 3,
+      "clients_plantes": 0
+    }
+  },
+  "par_type_de_cas": {
+    "paraphrase": {
+      "total": 7,
+      "ok": 6
+    },
+    "vocabulaire_metier": {
+      "total": 4,
+      "ok": 4
+    },
+    "negation": {
+      "total": 4,
+      "ok": 4
+    },
+    "hypothese": {
+      "total": 2,
+      "ok": 2
+    },
+    "suivi_projet": {
+      "total": 1,
+      "ok": 1
+    },
+    "explicite": {
+      "total": 3,
+      "ok": 3
+    },
+    "deja_engage": {
+      "total": 2,
+      "ok": 2
+    },
+    "marque_distributeur": {
+      "total": 1,
+      "ok": 1
+    },
+    "double_signal": {
+      "total": 2,
+      "ok": 2
+    },
+    "marche_seul": {
+      "total": 2,
+      "ok": 2
+    }
+  },
+  "lancement_global": {
+    "plante": false,
+    "opportunites": 16,
+    "erreur": null
+  },
+  "detail": [
+    {
+      "client_id": "EC-01",
+      "client": "Vallon Sirops",
+      "specialite": "Boissons",
+      "plantage": null,
+      "lignes": [
+        {
+          "resultat": "manquee",
+          "category": "Nouvelle gamme",
+          "type_cas": "paraphrase",
+          "statut_juste": null,
+          "rule_id": null
+        },
+        {
+          "resultat": "juste",
+          "category": "Amélioration produit",
+          "type_cas": "paraphrase",
+          "statut_juste": true,
+          "rule_id": "R-04"
+        }
+      ],
+      "pieges": []
+    },
+    {
+      "client_id": "EC-02",
+      "client": "Mistral Tea",
+      "specialite": "Boissons",
+      "plantage": null,
+      "lignes": [
+        {
+          "resultat": "juste",
+          "category": "Nouvelle formulation",
+          "type_cas": "vocabulaire_metier",
+          "statut_juste": true,
+          "rule_id": "R-03"
+        }
+      ],
+      "pieges": [
+        {
+          "signal_id": "SC-0202",
+          "type_cas": "negation",
+          "respecte": true
+        }
+      ]
+    },
+    {
+      "client_id": "EC-03",
+      "client": "Lactea Drinks",
+      "specialite": "Boissons",
+      "plantage": null,
+      "lignes": [
+        {
+          "resultat": "juste",
+          "category": "Optimisation",
+          "type_cas": "paraphrase",
+          "statut_juste": true,
+          "rule_id": "R-05"
+        }
+      ],
+      "pieges": [
+        {
+          "signal_id": "SC-0302",
+          "type_cas": "hypothese",
+          "respecte": true
+        },
+        {
+          "signal_id": "SC-0303",
+          "type_cas": "suivi_projet",
+          "respecte": true
+        }
+      ]
+    },
+    {
+      "client_id": "EC-04",
+      "client": "Prairie d'Ouche",
+      "specialite": "Produits laitiers",
+      "plantage": null,
+      "lignes": [
+        {
+          "resultat": "juste",
+          "category": "Nouvelle gamme",
+          "type_cas": "paraphrase",
+          "statut_juste": true,
+          "rule_id": "R-01"
+        },
+        {
+          "resultat": "juste",
+          "category": "Extension de gamme",
+          "type_cas": "explicite",
+          "statut_juste": true,
+          "rule_id": "R-02"
+        }
+      ],
+      "pieges": []
+    },
+    {
+      "client_id": "EC-05",
+      "client": "Fromagerie Alba",
+      "specialite": "Produits laitiers",
+      "plantage": null,
+      "lignes": [
+        {
+          "resultat": "juste",
+          "category": "Nouvelle formulation",
+          "type_cas": "vocabulaire_metier",
+          "statut_juste": true,
+          "rule_id": "R-03"
+        }
+      ],
+      "pieges": [
+        {
+          "signal_id": "SC-0502",
+          "type_cas": "deja_engage",
+          "respecte": true
+        }
+      ]
+    },
+    {
+      "client_id": "EC-06",
+      "client": "Laiterie du Bocage",
+      "specialite": "Produits laitiers",
+      "plantage": null,
+      "lignes": [
+        {
+          "resultat": "juste",
+          "category": "Nouvelle référence",
+          "type_cas": "marque_distributeur",
+          "statut_juste": true,
+          "rule_id": "R-06"
+        }
+      ],
+      "pieges": [
+        {
+          "signal_id": "SC-0602",
+          "type_cas": "negation",
+          "respecte": true
+        }
+      ]
+    },
+    {
+      "client_id": "EC-07",
+      "client": "Cuisines Solène",
+      "specialite": "Plats préparés et sauces",
+      "plantage": null,
+      "lignes": [
+        {
+          "resultat": "juste",
+          "category": "Nouvelle formulation",
+          "type_cas": "vocabulaire_metier",
+          "statut_juste": true,
+          "rule_id": "R-03"
+        },
+        {
+          "resultat": "juste",
+          "category": "Amélioration produit",
+          "type_cas": "explicite",
+          "statut_juste": true,
+          "rule_id": "R-04"
+        }
+      ],
+      "pieges": []
+    },
+    {
+      "client_id": "EC-08",
+      "client": "Wok & Co",
+      "specialite": "Plats préparés et sauces",
+      "plantage": null,
+      "lignes": [
+        {
+          "resultat": "juste",
+          "category": "Nouvelle gamme",
+          "type_cas": "double_signal",
+          "statut_juste": true,
+          "rule_id": "R-01"
+        },
+        {
+          "resultat": "juste",
+          "category": "Optimisation",
+          "type_cas": "double_signal",
+          "statut_juste": true,
+          "rule_id": "R-05"
+        }
+      ],
+      "pieges": [
+        {
+          "signal_id": "SC-0802",
+          "type_cas": "marche_seul",
+          "respecte": true
+        }
+      ]
+    },
+    {
+      "client_id": "EC-09",
+      "client": "Brasa Sauces",
+      "specialite": "Plats préparés et sauces",
+      "plantage": null,
+      "lignes": [
+        {
+          "resultat": "juste",
+          "category": "Optimisation",
+          "type_cas": "paraphrase",
+          "statut_juste": true,
+          "rule_id": "R-05"
+        }
+      ],
+      "pieges": [
+        {
+          "signal_id": "SC-0902",
+          "type_cas": "negation",
+          "respecte": true
+        },
+        {
+          "signal_id": "SC-0903",
+          "type_cas": "hypothese",
+          "respecte": true
+        }
+      ]
+    },
+    {
+      "client_id": "EC-10",
+      "client": "Sève Cosmétiques",
+      "specialite": "Hygiène et soins",
+      "plantage": null,
+      "lignes": [
+        {
+          "resultat": "juste",
+          "category": "Nouvelle formulation",
+          "type_cas": "vocabulaire_metier",
+          "statut_juste": true,
+          "rule_id": "R-03"
+        },
+        {
+          "resultat": "juste",
+          "category": "Nouvelle gamme",
+          "type_cas": "paraphrase",
+          "statut_juste": true,
+          "rule_id": "R-01"
+        }
+      ],
+      "pieges": []
+    },
+    {
+      "client_id": "EC-11",
+      "client": "Lavanda Home",
+      "specialite": "Hygiène et soins",
+      "plantage": null,
+      "lignes": [
+        {
+          "resultat": "juste",
+          "category": "Amélioration produit",
+          "type_cas": "paraphrase",
+          "statut_juste": true,
+          "rule_id": "R-04"
+        }
+      ],
+      "pieges": [
+        {
+          "signal_id": "SC-1102",
+          "type_cas": "deja_engage",
+          "respecte": true
+        }
+      ]
+    },
+    {
+      "client_id": "EC-12",
+      "client": "Lumen Maison",
+      "specialite": "Hygiène et soins",
+      "plantage": null,
+      "lignes": [
+        {
+          "resultat": "juste",
+          "category": "Extension de gamme",
+          "type_cas": "explicite",
+          "statut_juste": true,
+          "rule_id": "R-02"
+        }
+      ],
+      "pieges": [
+        {
+          "signal_id": "SC-1201",
+          "type_cas": "negation",
+          "respecte": true
+        },
+        {
+          "signal_id": "SC-1203",
+          "type_cas": "marche_seul",
+          "respecte": true
+        }
+      ]
+    }
+  ]
+}

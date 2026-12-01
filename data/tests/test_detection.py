@@ -185,12 +185,13 @@ def test_signal_de_marche_rattache_par_categorie():
     assert {s["id"]: s["opportunity_id"] for s in sortie} == {"S-90": "O-01", "S-91": "O-01", "S-92": None}
 
 
-def test_secteur_du_client_respecte():
+def test_marque_de_distributeur_tous_secteurs():
+    """Un fabricant qui produit pour une marque de distributeur a aussi besoin de références (01/12)."""
     signaux = [signal("S-90", description="Projet en cours pour sa marque de distributeur.",
                       source_type="project_history")]
-    assert detection.detecter([client(sector="Boissons")], [], signaux, REGLES)[0] == []
-    trouvees = detection.detecter([client(sector="Distribution alimentaire")], [], signaux, REGLES)[0]
-    assert [o["category"] for o in trouvees] == ["Nouvelle référence"]
+    for secteur in ("Boissons", "Distribution alimentaire"):
+        trouvees = detection.detecter([client(sector=secteur)], [], signaux, REGLES)[0]
+        assert [o["category"] for o in trouvees] == ["Nouvelle référence"]
 
 
 def test_statut_du_projet_cite_respecte():
@@ -213,9 +214,50 @@ def test_signal_de_marche_ambigu_non_rattache():
     assert {s["id"]: s["opportunity_id"] for s in sortie}["S-92"] is None
 
 
-def test_signal_qui_remplit_deux_regles_ne_plante_pas():
-    """« Nouvelle gamme… budget serré » remplit R-01 et R-05 : la première règle garde le signal."""
+def test_besoin_et_contrainte_de_budget_dans_le_meme_signal():
+    """« Nouvelle gamme… budget serré » : un besoin (R-01) et une contrainte (R-05), sans plantage."""
     signaux = [signal("S-90", description="Le client veut une nouvelle gamme de soupes, avec un budget serré.")]
     opportunites, sortie = detection.detecter([client()], [], signaux, REGLES)
-    assert [(o["rule_id"], o["signal_ids"]) for o in opportunites] == [("R-01", ["S-90"])]
+    assert [(o["rule_id"], o["signal_ids"]) for o in opportunites] == [("R-01", ["S-90"]), ("R-05", ["S-90"])]
     assert sortie[0]["opportunity_id"] == "O-01"
+
+
+def test_deux_besoins_dans_le_meme_signal_un_seul_garde():
+    """« Nouvelle gamme… végétale » remplit R-01 et R-03 (même famille) : la première règle garde le signal."""
+    signaux = [signal("S-90", description="Le client veut une nouvelle gamme de desserts végétaux.")]
+    assert [o["rule_id"] for o in detection.detecter([client()], [], signaux, REGLES)[0]] == ["R-01"]
+
+
+@pytest.mark.parametrize("texte", [
+    "Pas de contrainte budgétaire pour 2027.",
+    "Le budget n'est pas un frein selon le client.",
+    "Le client n'a aucune contrainte de coût.",
+    "Le client ne cherche pas de nouvelle gamme cette année.",
+])
+def test_negation_ne_declenche_rien(texte):
+    assert detection.detecter([client()], [], [signal("S-90", description=texte)], REGLES)[0] == []
+
+
+@pytest.mark.parametrize("texte,regle", [
+    ("Le client demande une version sans lactose de sa crème.", "R-03"),
+    ("Le client veut réduire le sel de ses soupes.", "R-03"),
+    ("Le client trouve nos arômes trop chers.", "R-05"),
+    ("Le client veut élargir son offre avec des desserts.", "R-01"),
+])
+def test_synonymes(texte, regle):
+    assert [o["rule_id"] for o in detection.detecter([client()], [], [signal("S-90", description=texte)], REGLES)[0]] == [regle]
+
+
+def test_mots_entiers_cher_ne_trouve_pas_chercher():
+    signaux = [signal("S-90", description="Le client cherche un partenaire.")]
+    assert detection.detecter([client()], [], signaux, REGLES)[0] == []
+
+
+def test_meme_produit_mais_autre_travail_n_est_pas_deja_engage():
+    """Un projet actif sur les nectars (renforcer la mangue) n'empêche pas une demande de baisse du sucre."""
+    signaux = [signal("S-90", description="Le client demande de baisser le sucre de ses nectars.",
+                      source_type="client_request")]
+    autre = [projet("P-90", "Nectar mangue", description="Renforcer la note mangue des nectars.")]
+    meme = [projet("P-90", "Nouvelle formulation des nectars", description="Moins de sucre dans les nectars.")]
+    assert [o["rule_id"] for o in detection.detecter([client()], autre, signaux, REGLES)[0]] == ["R-03"]
+    assert detection.detecter([client()], meme, signaux, REGLES)[0] == []

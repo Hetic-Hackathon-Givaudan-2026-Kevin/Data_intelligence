@@ -1,12 +1,14 @@
 {
   "description": "Règles de détection des opportunités (ticket DATA-US07). Chaque règle dit quels signaux d'un client font naître quel type d'opportunité. Appliquées par data/demo_v2/detection.py.",
   "regles_communes": [
-    "Seuls les signaux propres à un client (client_id renseigné) déclenchent une règle. Les mots-clés sont cherchés dans la description du signal, sans tenir compte des majuscules ni des accents.",
+    "Seuls les signaux propres à un client (client_id renseigné) déclenchent une règle. Les mots-clés sont cherchés dans la description du signal, sans tenir compte des majuscules ni des accents, en mots entiers : « prix » ne trouve pas « priximité ». Un mot-clé qui finit par * trouve aussi les mots qui commencent ainsi (« budget* » : budget, budgétaire). « a|b » veut dire a ou b. Une liste [« réduire… », « sucre|sel… »] veut dire : tous ces mots dans la même proposition.",
+    "Négation : un mot-clé ne compte pas s'il a « pas », « aucun(e) », « jamais », « ni » ou « nullement » à moins de 4 mots avant ou après, dans la même proposition (« pas de contrainte budgétaire », « le budget n'est pas un frein »). « sans » n'est pas une négation : « sans benzoate » est une demande.",
+    "« sauf_si » : si le signal contient un de ces mots, la règle ne se déclenche pas (« ligne de production » n'est pas une nouvelle ligne de produits).",
     "Une règle se déclenche pour un client quand il a au moins « nombre_min_signaux » signaux qui remplissent la condition.",
     "Une hypothèse seule ne suffit pas : parmi les signaux qui déclenchent la règle, au moins un ne doit pas être de type « hypothesis ».",
     "Anti-doublon : une règle produit au plus une opportunité par client ; tous les signaux qui la déclenchent sont rattachés à cette opportunité.",
-    "Un signal n'a qu'une opportunité : s'il remplit plusieurs règles, il va à la première dans l'ordre R-01, R-02… et n'est plus disponible pour les suivantes.",
-    "Travail déjà engagé : si un projet actif du client contient un des mots de « deja_engage_si_un_projet_actif_contient » (dans son nom ou sa description), aucune opportunité n'est créée. {theme} y désigne le mot-clé du thème trouvé.",
+    "Un signal sert une fois par famille. Famille « besoin » (R-01 à R-04, R-06) : s'il remplit plusieurs règles, il va à la première dans l'ordre R-01, R-02… Famille « contrainte » (R-05) : le même signal peut en plus faire naître une optimisation (« nouvelle gamme… avec un budget serré »). Son opportunity_id est celui de la première opportunité.",
+    "Travail déjà engagé : si un projet actif du client contient un des mots de « deja_engage_si_un_projet_actif_contient » (dans son nom ou sa description), aucune opportunité n'est créée. {theme} y désigne le mot-clé du thème trouvé. Si aucun thème n’est trouvé, {theme} veut dire : un projet actif fait le même travail (il contient lui-même un mot-clé de la règle) sur le même produit que le signal (au moins un mot en commun, hors mots généraux comme « gamme », « arôme », « client »).",
     "Signaux de marché (Open Food Facts, INSEE, rapport Givaudan, règlement UE) : ils ne sont propres à aucun client et ne créent jamais d'opportunité. Chacun se rattache à l'opportunité détectée de sa catégorie ; si l'opportunité a un thème, le signal doit aussi le mentionner. S'il peut se rattacher à plusieurs opportunités, il n'est rattaché à aucune.",
     "Les opportunités sont numérotées O-01, O-02… dans l'ordre des clients, puis des règles."
   ],
@@ -15,18 +17,45 @@
       "id": "R-01",
       "nom": "Intérêt du client pour une nouvelle catégorie",
       "condition": {
-        "types_de_signaux": ["meeting_report", "client_request"],
-        "mots_cles": ["nouvelle catégorie", "nouvelle gamme"],
+        "types_de_signaux": [
+          "meeting_report",
+          "client_request"
+        ],
+        "mots_cles": [
+          "nouvelle catégorie",
+          "nouvelle gamme",
+          "nouvelle ligne",
+          "une ligne de",
+          "nouvelle collection",
+          "une collection de",
+          "nouvelle offre",
+          "nouveaux produits",
+          "nouveau segment",
+          "élargir son offre",
+          "élargir sa gamme",
+          "diversifier",
+          "se lancer sur",
+          "se lancer dans"
+        ],
         "nombre_min_signaux": 1,
         "secteurs_client": null,
-        "statut_du_projet_cite": null
+        "statut_du_projet_cite": null,
+        "sauf_si": [
+          "ligne de production",
+          "ligne de conditionnement"
+        ]
       },
-      "deja_engage_si_un_projet_actif_contient": ["{theme}"],
+      "deja_engage_si_un_projet_actif_contient": [
+        "{theme}"
+      ],
       "opportunite": {
         "categorie": "Nouvelle gamme",
         "titre_type": "Nouvelle gamme de {theme}",
         "themes": [
-          {"si_le_signal_contient": "boissons fonctionnelles", "dans_le_titre": "boissons fonctionnelles"}
+          {
+            "si_le_signal_contient": "boissons fonctionnelles",
+            "dans_le_titre": "boissons fonctionnelles"
+          }
         ],
         "theme_par_defaut": "produits"
       },
@@ -38,13 +67,23 @@
       "id": "R-02",
       "nom": "Travail en cours sur une gamme existante",
       "condition": {
-        "types_de_signaux": ["project_history"],
-        "mots_cles": ["gamme existante"],
+        "types_de_signaux": [
+          "project_history"
+        ],
+        "mots_cles": [
+          "gamme existante",
+          "gamme actuelle",
+          "décliner",
+          "déclinaison*"
+        ],
         "nombre_min_signaux": 1,
         "secteurs_client": null,
         "statut_du_projet_cite": "active"
       },
-      "deja_engage_si_un_projet_actif_contient": ["extension de gamme", "extension de la gamme"],
+      "deja_engage_si_un_projet_actif_contient": [
+        "extension de gamme",
+        "extension de la gamme"
+      ],
       "opportunite": {
         "categorie": "Extension de gamme",
         "titre_type": "Extension d'une gamme aromatique",
@@ -59,18 +98,45 @@
       "id": "R-03",
       "nom": "Demande du client pour une nouvelle formulation",
       "condition": {
-        "types_de_signaux": ["meeting_report", "client_request"],
-        "mots_cles": ["végétal", "nouvelle formulation"],
+        "types_de_signaux": [
+          "meeting_report",
+          "client_request"
+        ],
+        "mots_cles": [
+          "végétal*",
+          "nouvelle formulation",
+          "reformul*",
+          "clean label",
+          "sans lactose|sans gluten|sans allergène*|sans conservateur*|sans colorant*|sans benzoate|sans microplastique*|sans sels|sans alcool|sans additif*",
+          "retirer|supprimer|remplacer|substituer|éliminer",
+          [
+            "réduire|réduction|diminuer|diminution|baisser|baisse|alléger|allègement|moins de",
+            "sucre*|sel|sels|sodium|gras|matières grasses|calorie*|alcool|amertume"
+          ],
+          [
+            "version",
+            "sans"
+          ],
+          [
+            "naturel*",
+            "remplacer|passer|au lieu"
+          ]
+        ],
         "nombre_min_signaux": 1,
         "secteurs_client": null,
         "statut_du_projet_cite": null
       },
-      "deja_engage_si_un_projet_actif_contient": ["{theme}"],
+      "deja_engage_si_un_projet_actif_contient": [
+        "{theme}"
+      ],
       "opportunite": {
         "categorie": "Nouvelle formulation",
         "titre_type": "Développement d'une formulation {theme}",
         "themes": [
-          {"si_le_signal_contient": "végétal", "dans_le_titre": "végétale"}
+          {
+            "si_le_signal_contient": "végétal",
+            "dans_le_titre": "végétale"
+          }
         ],
         "theme_par_defaut": "dédiée"
       },
@@ -82,18 +148,38 @@
       "id": "R-04",
       "nom": "Retour technique sur un projet terminé",
       "condition": {
-        "types_de_signaux": ["project_history"],
-        "mots_cles": ["retour technique"],
+        "types_de_signaux": [
+          "project_history"
+        ],
+        "mots_cles": [
+          "retour technique",
+          "retour client",
+          "signale",
+          "remonte",
+          "réclamation*",
+          "plainte*",
+          "défaut*",
+          "problème*",
+          "insuffisant*",
+          "manque de|manque d'|manque",
+          "trop",
+          "perd|perte de"
+        ],
         "nombre_min_signaux": 1,
         "secteurs_client": null,
         "statut_du_projet_cite": "completed"
       },
-      "deja_engage_si_un_projet_actif_contient": ["{theme}"],
+      "deja_engage_si_un_projet_actif_contient": [
+        "{theme}"
+      ],
       "opportunite": {
         "categorie": "Amélioration produit",
         "titre_type": "Amélioration de {theme} d'un produit",
         "themes": [
-          {"si_le_signal_contient": "texture", "dans_le_titre": "la texture"}
+          {
+            "si_le_signal_contient": "texture",
+            "dans_le_titre": "la texture"
+          }
         ],
         "theme_par_defaut": "la qualité"
       },
@@ -105,13 +191,30 @@
       "id": "R-05",
       "nom": "Contrainte budgétaire communiquée",
       "condition": {
-        "types_de_signaux": ["meeting_report", "client_request"],
-        "mots_cles": ["contrainte budgétaire", "budget", "coût"],
+        "types_de_signaux": [
+          "meeting_report",
+          "client_request"
+        ],
+        "mots_cles": [
+          "contrainte budgétaire",
+          "prix de revient",
+          "onéreu*",
+          "trop cher|trop chers|trop chère|trop chères",
+          "rentabilité",
+          [
+            "budget*|coût*|prix|tarif*|marge|marges",
+            "serré*|limité*|contrainte*|contraint|trop|hausse|augment*|doublé|pèse|peser|réduire|réduction|baisser|baisse|diminuer|contenir|maîtriser|optimiser|alternative*|frein|moins|serrer|tendu*|économi*|compress*|plafonn*"
+          ]
+        ],
         "nombre_min_signaux": 1,
         "secteurs_client": null,
         "statut_du_projet_cite": null
       },
-      "deja_engage_si_un_projet_actif_contient": ["optimisation", "réduction de coût", "réduction des coûts"],
+      "deja_engage_si_un_projet_actif_contient": [
+        "optimisation",
+        "réduction de coût",
+        "réduction des coûts"
+      ],
       "opportunite": {
         "categorie": "Optimisation",
         "titre_type": "Optimisation d'une formulation existante",
@@ -120,19 +223,29 @@
       },
       "statut_initial": "detected",
       "pourquoi_ce_statut": "Le client a parlé de son budget, pas d'une optimisation : l'opportunité est une déduction, pas un besoin qu'il a exprimé.",
-      "justification_type": "Le client a communiqué une contrainte budgétaire : possibilité d'optimiser le coût d'une formulation existante."
+      "justification_type": "Le client a communiqué une contrainte budgétaire : possibilité d'optimiser le coût d'une formulation existante.",
+      "famille": "contrainte"
     },
     {
       "id": "R-06",
       "nom": "Projet de marque de distributeur",
       "condition": {
-        "types_de_signaux": ["project_history"],
-        "mots_cles": ["marque de distributeur"],
+        "types_de_signaux": [
+          "project_history"
+        ],
+        "mots_cles": [
+          "marque de distributeur",
+          "marques de distributeur",
+          "mdd",
+          "marque propre"
+        ],
         "nombre_min_signaux": 1,
-        "secteurs_client": ["Distribution alimentaire"],
+        "secteurs_client": null,
         "statut_du_projet_cite": null
       },
-      "deja_engage_si_un_projet_actif_contient": ["nouvelle référence"],
+      "deja_engage_si_un_projet_actif_contient": [
+        "nouvelle référence"
+      ],
       "opportunite": {
         "categorie": "Nouvelle référence",
         "titre_type": "Nouvelle référence aromatique pour une marque de distributeur",
@@ -140,7 +253,7 @@
         "theme_par_defaut": null
       },
       "statut_initial": "detected",
-      "pourquoi_ce_statut": "Le client n'a pas demandé de nouvelle référence : l'opportunité est déduite de son projet et de son secteur.",
+      "pourquoi_ce_statut": "Le client n'a pas demandé de nouvelle référence : l'opportunité est déduite d'un projet pour une marque de distributeur (distributeur ou fabricant qui produit pour lui).",
       "justification_type": "Un distributeur qui travaille déjà sa marque propre peut avoir besoin de nouvelles références aromatiques."
     }
   ]
