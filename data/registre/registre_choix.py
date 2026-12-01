@@ -15,7 +15,7 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parents[2]
 SORTIE_JSON = RACINE / "data" / "registre" / "registre_choix.json"
 SORTIE_MD = RACINE / "docs" / "REGISTRE_CHOIX_DONNEES.md"
-DATE = "2026-11-30"
+DATE = "2026-12-01"
 
 NATURES = {"fictif": "Inventé par l'équipe", "reel": "Source publique réelle",
            "calcule": "Calculé à partir d'autres données", "choix": "Choix de méthode ou d'outil"}
@@ -190,6 +190,23 @@ REGISTRE = [
        ("Couper le jeu principal en deux", "12 clients pour régler, c'est trop peu ; et ses phrases avaient déjà été lues")],
       ["data/eval_detection/README.md", "data/tests/test_eval_detection.py"],
       "Écrit par la même personne que les règles. Une correction (déjà engagé, trouvée sur E-05) corrige aussi EC-05. Un 3e jeu écrit par un autre membre reste à faire."),
+    # --- Schéma et référentiels -------------------------------------------------------------
+    e("D-21", "Schéma", "Format commun des signaux (API V1 + demo_v2)", "calcule",
+      ["data/schema/signal.schema.json", "data/schema/vocabulaire_signaux.json", "data/schema/signaux_unifies.json"],
+      "Calculé par data/schema/normaliser_signaux.py à partir de ia/donnees/signals.json (18 signaux) et data/demo_v2/signals.json (11 signaux), avec la table de correspondance vocabulaire_signaux.json.",
+      "Les deux fichiers décrivent la même chose avec des valeurs différentes (français / anglais, avec ou sans client). Un format commun est nécessaire avant d'ajouter des sources externes, sinon chaque nouvelle source crée un 3e format.",
+      [("Réécrire les deux fichiers d'origine dans un seul format", "Casse l'API de Kevin (ia/main.py lit les valeurs françaises) et la détection (règles écrites en anglais)"),
+       ("Garder deux formats séparés", "Chaque nouveau traitement devrait gérer les deux ; les signaux de l'API V1 n'ont pas de client")],
+      ["data/schema/normaliser_signaux.py", "data/tests/test_schema_signaux.py"],
+      "Codes en anglais (ceux de la détection), libellés français conservés. Le client des signaux de l'API V1 est déduit de leur opportunité. Le type « projet » de l'API V1 n'a pas d'équivalent dans demo_v2 (code project_followup)."),
+    e("D-22", "Schéma", "Table thèmes de marché ↔ secteurs clients", "choix",
+      ["data/referentiels/themes_secteurs.json"],
+      "Écrite par l'équipe Data le 01/12/2026 à partir des 5 signaux de marché de demo_v2 et des 11 secteurs de ia/donnees/clients.json.",
+      "Un signal externe (article, tendance, prix) parle d'un thème, pas d'un client. Sans cette table, il ne peut être relié à aucun client et ne sert pas au copilote.",
+      [("Relier chaque signal externe à un client à la main", "Impossible à tenir dès qu'on collecte des dizaines d'articles"),
+       ("Demander à un modèle d'IA de deviner le client", "Pas vérifiable, et risque d'inventer un lien")],
+      ["data/referentiels/themes.py", "data/tests/test_schema_signaux.py"],
+      "Liens thème → secteur choisis par l'équipe, à faire valider par un commercial. Reconnaissance par mots-clés : simple et explicable, mais rate les formulations non prévues. Deux thèmes (réduction du sucre, parfums et cosmétique) n'ont encore aucun signal : c'est la cible de l'enrichissement."),
 ]
 
 FAQ = [

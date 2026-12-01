@@ -1,0 +1,48 @@
+{
+  "description": "Relie un thème de marché (ce dont parle un signal externe : article, tendance, prix) aux secteurs des clients, donc aux clients de ia/donnees/clients.json. Les mots-clés servent à reconnaître le thème dans un texte (français ou anglais, sans tenir compte des majuscules ni des accents).",
+  "date": "2026-12-01",
+  "themes": {
+    "boissons_fonctionnelles": {
+      "libelle": "Boissons fonctionnelles",
+      "mots_cles": ["boisson fonctionnelle", "boissons fonctionnelles", "boisson energisante", "boissons energisantes", "functional drink", "energy drink", "kombucha", "sports drink"],
+      "secteurs": ["Boissons", "Boissons & Snacks"],
+      "signaux": ["demo_v2:S-02"]
+    },
+    "alternatives_vegetales": {
+      "libelle": "Alternatives végétales (viande, laitiers)",
+      "mots_cles": ["alternative vegetale", "alternatives vegetales", "plant-based", "plant based", "vegan", "substitut de viande", "lait vegetal"],
+      "secteurs": ["Produits laitiers", "Agroalimentaire", "Nutrition"],
+      "signaux": ["demo_v2:S-05"]
+    },
+    "cout_matieres_premieres": {
+      "libelle": "Coût des matières premières (sucre)",
+      "mots_cles": ["prix du sucre", "cours du sucre", "sugar price", "matiere premiere", "commodity price"],
+      "secteurs": ["Boissons", "Boissons & Snacks", "Snacks", "Agroalimentaire", "Produits laitiers"],
+      "signaux": ["demo_v2:S-08"]
+    },
+    "reduction_sucre": {
+      "libelle": "Réduction du sucre",
+      "mots_cles": ["sans sucre", "reduction du sucre", "reduction sucre", "moins de sucre", "zero sucre", "sugar free", "sugar reduction", "low sugar"],
+      "secteurs": ["Boissons", "Boissons & Snacks", "Snacks", "Produits laitiers", "Nutrition"],
+      "signaux": []
+    },
+    "naturel_clean_label": {
+      "libelle": "Naturel, clean label, durable",
+      "mots_cles": ["clean label", "ingredient naturel", "ingredients naturels", "naturalite", "transparence", "durable", "natural ingredient", "sustainable"],
+      "secteurs": ["Agroalimentaire", "Distribution alimentaire", "Boissons", "Nutrition", "Cosmétique végétale"],
+      "signaux": ["demo_v2:S-09"]
+    },
+    "aromes_reglementation": {
+      "libelle": "Arômes et réglementation (UE)",
+      "mots_cles": ["substance aromatisante", "substances aromatisantes", "flavouring", "flavoring", "limonene", "reglement ue", "efsa"],
+      "secteurs": ["Boissons", "Boissons & Snacks", "Snacks", "Agroalimentaire", "Distribution alimentaire"],
+      "signaux": ["demo_v2:S-11"]
+    },
+    "parfums_cosmetique": {
+      "libelle": "Parfums et cosmétique",
+      "mots_cles": ["parfum", "fragrance", "cosmetique", "cosmetic", "beaute", "beauty", "soin de la peau", "skincare"],
+      "secteurs": ["Cosmétique", "Hygiène & Beauté", "Cosmétique & Parfums", "Cosmétique végétale"],
+      "signaux": []
+    }
+  }
+}

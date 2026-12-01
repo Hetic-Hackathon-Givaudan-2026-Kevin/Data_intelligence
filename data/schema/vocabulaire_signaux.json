@@ -1,0 +1,28 @@
+{
+  "description": "Vocabulaire commun des signaux. Chaque code commun a un libellé français (affichage) et la liste des valeurs d'origine qu'il remplace. Ne modifie pas les fichiers d'origine : sert à les lire ensemble.",
+  "source_type": {
+    "meeting_report":   {"libelle": "compte rendu",          "famille": "client",   "api_v1": ["compte_rendu"],   "demo_v2": ["meeting_report"]},
+    "client_request":   {"libelle": "demande du client",     "famille": "client",   "api_v1": ["demande_client"], "demo_v2": ["client_request"]},
+    "project_history":  {"libelle": "historique commercial", "famille": "client",   "api_v1": ["historique"],     "demo_v2": ["project_history"]},
+    "project_followup": {"libelle": "suivi de projet",       "famille": "client",   "api_v1": ["projet"],         "demo_v2": []},
+    "market_trend":     {"libelle": "veille marché",         "famille": "marche",   "api_v1": ["veille_marche"],  "demo_v2": ["market_trend"]},
+    "commodity_price":  {"libelle": "prix des matières",     "famille": "marche",   "api_v1": [],                 "demo_v2": ["commodity_price"]},
+    "company_report":   {"libelle": "rapport d'entreprise",  "famille": "marche",   "api_v1": [],                 "demo_v2": ["company_report"]},
+    "regulation":       {"libelle": "réglementation",        "famille": "marche",   "api_v1": [],                 "demo_v2": ["regulation"]}
+  },
+  "confidence": {
+    "low":    {"libelle": "faible",  "api_v1": ["faible"],  "demo_v2": ["low"]},
+    "medium": {"libelle": "moyenne", "api_v1": ["moyenne"], "demo_v2": ["medium"]},
+    "high":   {"libelle": "haute",   "api_v1": ["haute"],   "demo_v2": ["high"]}
+  },
+  "evidence_type": {
+    "fact":       {"libelle": "fait",      "api_v1": ["fait"],      "demo_v2": ["fact"]},
+    "hypothesis": {"libelle": "hypothèse", "api_v1": ["hypothese"], "demo_v2": ["hypothesis"]}
+  },
+  "client_id_demo_v2": {
+    "description": "Les 3 clients de demo_v2 sont les clients 1 à 3 de ia/donnees/clients.json (mêmes noms, mêmes secteurs).",
+    "C-01": "1",
+    "C-02": "2",
+    "C-03": "3"
+  }
+}
