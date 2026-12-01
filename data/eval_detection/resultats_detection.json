@@ -2,73 +2,73 @@
   "moteur": "data/demo_v2/detection.py + regles_detection.json",
   "global": {
     "attendues": 36,
-    "detectees": 25,
-    "justes": 18,
-    "manquees": 18,
-    "en_trop": 7,
-    "precision": 0.72,
-    "rappel": 0.5,
-    "f1": 0.59,
-    "statut_juste": 18,
+    "detectees": 36,
+    "justes": 36,
+    "manquees": 0,
+    "en_trop": 0,
+    "precision": 1.0,
+    "rappel": 1.0,
+    "f1": 1.0,
+    "statut_juste": 36,
     "pieges": 18,
-    "pieges_respectes": 11,
+    "pieges_respectes": 18,
     "clients_plantes": 0
   },
   "par_specialite": {
     "Boissons": {
       "attendues": 9,
-      "detectees": 6,
-      "justes": 4,
-      "manquees": 5,
-      "en_trop": 2,
-      "precision": 0.667,
-      "rappel": 0.444,
-      "f1": 0.533,
-      "statut_juste": 4,
+      "detectees": 9,
+      "justes": 9,
+      "manquees": 0,
+      "en_trop": 0,
+      "precision": 1.0,
+      "rappel": 1.0,
+      "f1": 1.0,
+      "statut_juste": 9,
       "pieges": 5,
-      "pieges_respectes": 3,
+      "pieges_respectes": 5,
       "clients_plantes": 0
     },
     "Produits laitiers": {
       "attendues": 9,
-      "detectees": 6,
-      "justes": 5,
-      "manquees": 4,
-      "en_trop": 1,
-      "precision": 0.833,
-      "rappel": 0.556,
-      "f1": 0.667,
-      "statut_juste": 5,
+      "detectees": 9,
+      "justes": 9,
+      "manquees": 0,
+      "en_trop": 0,
+      "precision": 1.0,
+      "rappel": 1.0,
+      "f1": 1.0,
+      "statut_juste": 9,
       "pieges": 4,
-      "pieges_respectes": 3,
+      "pieges_respectes": 4,
       "clients_plantes": 0
     },
     "Plats préparés et sauces": {
       "attendues": 9,
-      "detectees": 6,
-      "justes": 4,
-      "manquees": 5,
-      "en_trop": 2,
-      "precision": 0.667,
-      "rappel": 0.444,
-      "f1": 0.533,
-      "statut_juste": 4,
+      "detectees": 9,
+      "justes": 9,
+      "manquees": 0,
+      "en_trop": 0,
+      "precision": 1.0,
+      "rappel": 1.0,
+      "f1": 1.0,
+      "statut_juste": 9,
       "pieges": 4,
-      "pieges_respectes": 2,
+      "pieges_respectes": 4,
       "clients_plantes": 0
     },
     "Hygiène et soins": {
       "attendues": 9,
-      "detectees": 7,
-      "justes": 5,
-      "manquees": 4,
-      "en_trop": 2,
-      "precision": 0.714,
-      "rappel": 0.556,
-      "f1": 0.625,
-      "statut_juste": 5,
+      "detectees": 9,
+      "justes": 9,
+      "manquees": 0,
+      "en_trop": 0,
+      "precision": 1.0,
+      "rappel": 1.0,
+      "f1": 1.0,
+      "statut_juste": 9,
       "pieges": 5,
-      "pieges_respectes": 3,
+      "pieges_respectes": 5,
       "clients_plantes": 0
     }
   },
@@ -79,7 +79,7 @@
     },
     "paraphrase": {
       "total": 9,
-      "ok": 1
+      "ok": 9
     },
     "hypothese": {
       "total": 4,
@@ -87,11 +87,11 @@
     },
     "deja_engage": {
       "total": 4,
-      "ok": 1
+      "ok": 4
     },
     "negation": {
       "total": 4,
-      "ok": 0
+      "ok": 4
     },
     "marche_seul": {
       "total": 4,
@@ -103,20 +103,20 @@
     },
     "vocabulaire_metier": {
       "total": 6,
-      "ok": 0
+      "ok": 6
     },
     "double_signal": {
       "total": 6,
-      "ok": 3
+      "ok": 6
     },
     "marque_distributeur": {
       "total": 1,
-      "ok": 0
+      "ok": 1
     }
   },
   "lancement_global": {
     "plante": false,
-    "opportunites": 25,
+    "opportunites": 36,
     "erreur": null
   },
   "detail": [
@@ -150,25 +150,25 @@
       "plantage": null,
       "lignes": [
         {
-          "resultat": "manquee",
+          "resultat": "juste",
           "category": "Nouvelle gamme",
           "type_cas": "paraphrase",
-          "statut_juste": null,
-          "rule_id": null
+          "statut_juste": true,
+          "rule_id": "R-01"
         },
         {
-          "resultat": "manquee",
+          "resultat": "juste",
           "category": "Nouvelle formulation",
           "type_cas": "paraphrase",
-          "statut_juste": null,
-          "rule_id": null
+          "statut_juste": true,
+          "rule_id": "R-03"
         },
         {
-          "resultat": "manquee",
+          "resultat": "juste",
           "category": "Optimisation",
           "type_cas": "paraphrase",
-          "statut_juste": null,
-          "rule_id": null
+          "statut_juste": true,
+          "rule_id": "R-05"
         }
       ],
       "pieges": []
@@ -178,15 +178,7 @@
       "client": "Ondine Soft",
       "specialite": "Boissons",
       "plantage": null,
-      "lignes": [
-        {
-          "resultat": "en_trop",
-          "category": "Nouvelle formulation",
-          "type_cas": "deja_engage",
-          "statut_juste": null,
-          "rule_id": "R-03"
-        }
-      ],
+      "lignes": [],
       "pieges": [
         {
           "signal_id": "SE-0301",
@@ -196,7 +188,7 @@
         {
           "signal_id": "SE-0302",
           "type_cas": "deja_engage",
-          "respecte": false
+          "respecte": true
         }
       ]
     },
@@ -205,20 +197,12 @@
       "client": "Kilda Water",
       "specialite": "Boissons",
       "plantage": null,
-      "lignes": [
-        {
-          "resultat": "en_trop",
-          "category": "Optimisation",
-          "type_cas": "negation",
-          "statut_juste": null,
-          "rule_id": "R-05"
-        }
-      ],
+      "lignes": [],
       "pieges": [
         {
           "signal_id": "SE-0401",
           "type_cas": "negation",
-          "respecte": false
+          "respecte": true
         },
         {
           "signal_id": "SE-0402",
@@ -246,11 +230,11 @@
           "rule_id": "R-02"
         },
         {
-          "resultat": "manquee",
+          "resultat": "juste",
           "category": "Nouvelle formulation",
           "type_cas": "vocabulaire_metier",
-          "statut_juste": null,
-          "rule_id": null
+          "statut_juste": true,
+          "rule_id": "R-03"
         }
       ],
       "pieges": []
@@ -269,11 +253,11 @@
           "rule_id": "R-01"
         },
         {
-          "resultat": "manquee",
+          "resultat": "juste",
           "category": "Optimisation",
           "type_cas": "double_signal",
-          "statut_juste": null,
-          "rule_id": null
+          "statut_juste": true,
+          "rule_id": "R-05"
         }
       ],
       "pieges": []
@@ -308,18 +292,18 @@
       "plantage": null,
       "lignes": [
         {
-          "resultat": "manquee",
+          "resultat": "juste",
           "category": "Nouvelle gamme",
           "type_cas": "paraphrase",
-          "statut_juste": null,
-          "rule_id": null
+          "statut_juste": true,
+          "rule_id": "R-01"
         },
         {
-          "resultat": "manquee",
+          "resultat": "juste",
           "category": "Nouvelle formulation",
           "type_cas": "paraphrase",
-          "statut_juste": null,
-          "rule_id": null
+          "statut_juste": true,
+          "rule_id": "R-03"
         },
         {
           "resultat": "juste",
@@ -355,20 +339,12 @@
       "client": "Skyrdal Mejeri",
       "specialite": "Produits laitiers",
       "plantage": null,
-      "lignes": [
-        {
-          "resultat": "en_trop",
-          "category": "Optimisation",
-          "type_cas": "negation",
-          "statut_juste": null,
-          "rule_id": "R-05"
-        }
-      ],
+      "lignes": [],
       "pieges": [
         {
           "signal_id": "SE-1001",
           "type_cas": "negation",
-          "respecte": false
+          "respecte": true
         },
         {
           "signal_id": "SE-1002",
@@ -391,11 +367,11 @@
           "rule_id": "R-02"
         },
         {
-          "resultat": "manquee",
+          "resultat": "juste",
           "category": "Nouvelle formulation",
           "type_cas": "vocabulaire_metier",
-          "statut_juste": null,
-          "rule_id": null
+          "statut_juste": true,
+          "rule_id": "R-03"
         }
       ],
       "pieges": []
@@ -407,11 +383,11 @@
       "plantage": null,
       "lignes": [
         {
-          "resultat": "manquee",
+          "resultat": "juste",
           "category": "Nouvelle référence",
           "type_cas": "marque_distributeur",
-          "statut_juste": null,
-          "rule_id": null
+          "statut_juste": true,
+          "rule_id": "R-06"
         },
         {
           "resultat": "juste",
@@ -453,25 +429,25 @@
       "plantage": null,
       "lignes": [
         {
-          "resultat": "manquee",
+          "resultat": "juste",
           "category": "Nouvelle gamme",
           "type_cas": "paraphrase",
-          "statut_juste": null,
-          "rule_id": null
+          "statut_juste": true,
+          "rule_id": "R-01"
         },
         {
-          "resultat": "manquee",
+          "resultat": "juste",
           "category": "Nouvelle formulation",
           "type_cas": "paraphrase",
-          "statut_juste": null,
-          "rule_id": null
+          "statut_juste": true,
+          "rule_id": "R-03"
         },
         {
-          "resultat": "manquee",
+          "resultat": "juste",
           "category": "Optimisation",
           "type_cas": "paraphrase",
-          "statut_juste": null,
-          "rule_id": null
+          "statut_juste": true,
+          "rule_id": "R-05"
         }
       ],
       "pieges": []
@@ -481,20 +457,12 @@
       "client": "Saveurs du Rhin",
       "specialite": "Plats préparés et sauces",
       "plantage": null,
-      "lignes": [
-        {
-          "resultat": "en_trop",
-          "category": "Nouvelle formulation",
-          "type_cas": "deja_engage",
-          "statut_juste": null,
-          "rule_id": "R-03"
-        }
-      ],
+      "lignes": [],
       "pieges": [
         {
           "signal_id": "SE-1501",
           "type_cas": "deja_engage",
-          "respecte": false
+          "respecte": true
         },
         {
           "signal_id": "SE-1502",
@@ -508,20 +476,12 @@
       "client": "Atlas Épices",
       "specialite": "Plats préparés et sauces",
       "plantage": null,
-      "lignes": [
-        {
-          "resultat": "en_trop",
-          "category": "Optimisation",
-          "type_cas": "negation",
-          "statut_juste": null,
-          "rule_id": "R-05"
-        }
-      ],
+      "lignes": [],
       "pieges": [
         {
           "signal_id": "SE-1601",
           "type_cas": "negation",
-          "respecte": false
+          "respecte": true
         },
         {
           "signal_id": "SE-1602",
@@ -544,11 +504,11 @@
           "rule_id": "R-02"
         },
         {
-          "resultat": "manquee",
+          "resultat": "juste",
           "category": "Nouvelle formulation",
           "type_cas": "vocabulaire_metier",
-          "statut_juste": null,
-          "rule_id": null
+          "statut_juste": true,
+          "rule_id": "R-03"
         }
       ],
       "pieges": []
@@ -567,11 +527,11 @@
           "rule_id": "R-01"
         },
         {
-          "resultat": "manquee",
+          "resultat": "juste",
           "category": "Optimisation",
           "type_cas": "double_signal",
-          "statut_juste": null,
-          "rule_id": null
+          "statut_juste": true,
+          "rule_id": "R-05"
         }
       ],
       "pieges": []
@@ -583,11 +543,11 @@
       "plantage": null,
       "lignes": [
         {
-          "resultat": "manquee",
+          "resultat": "juste",
           "category": "Nouvelle gamme",
           "type_cas": "vocabulaire_metier",
-          "statut_juste": null,
-          "rule_id": null
+          "statut_juste": true,
+          "rule_id": "R-01"
         },
         {
           "resultat": "juste",
@@ -613,11 +573,11 @@
           "rule_id": "R-01"
         },
         {
-          "resultat": "manquee",
+          "resultat": "juste",
           "category": "Nouvelle formulation",
           "type_cas": "vocabulaire_metier",
-          "statut_juste": null,
-          "rule_id": null
+          "statut_juste": true,
+          "rule_id": "R-03"
         },
         {
           "resultat": "juste",
@@ -634,20 +594,12 @@
       "client": "Verdalis Beauty",
       "specialite": "Hygiène et soins",
       "plantage": null,
-      "lignes": [
-        {
-          "resultat": "en_trop",
-          "category": "Nouvelle formulation",
-          "type_cas": "deja_engage",
-          "statut_juste": null,
-          "rule_id": "R-03"
-        }
-      ],
+      "lignes": [],
       "pieges": [
         {
           "signal_id": "SE-2101",
           "type_cas": "deja_engage",
-          "respecte": false
+          "respecte": true
         },
         {
           "signal_id": "SE-2102",
@@ -661,20 +613,12 @@
       "client": "Sakuya Beauty",
       "specialite": "Hygiène et soins",
       "plantage": null,
-      "lignes": [
-        {
-          "resultat": "en_trop",
-          "category": "Optimisation",
-          "type_cas": "negation",
-          "statut_juste": null,
-          "rule_id": "R-05"
-        }
-      ],
+      "lignes": [],
       "pieges": [
         {
           "signal_id": "SE-2201",
           "type_cas": "negation",
-          "respecte": false
+          "respecte": true
         },
         {
           "signal_id": "SE-2202",
@@ -702,11 +646,11 @@
           "rule_id": "R-02"
         },
         {
-          "resultat": "manquee",
+          "resultat": "juste",
           "category": "Nouvelle formulation",
           "type_cas": "vocabulaire_metier",
-          "statut_juste": null,
-          "rule_id": null
+          "statut_juste": true,
+          "rule_id": "R-03"
         }
       ],
       "pieges": []
@@ -725,11 +669,11 @@
           "rule_id": "R-01"
         },
         {
-          "resultat": "manquee",
+          "resultat": "juste",
           "category": "Optimisation",
           "type_cas": "double_signal",
-          "statut_juste": null,
-          "rule_id": null
+          "statut_juste": true,
+          "rule_id": "R-05"
         }
       ],
       "pieges": []

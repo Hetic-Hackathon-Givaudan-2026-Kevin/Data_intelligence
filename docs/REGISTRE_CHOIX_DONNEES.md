@@ -33,7 +33,7 @@ Pour chaque donnée : d'où elle vient, pourquoi elle a été choisie, ce qui a 
 | [D-08](#d-08) | Signaux | Rapport intégré Givaudan 2025 | Source publique réelle | en place |
 | [D-09](#d-09) | Signaux | Comptes rendus de rendez-vous fictifs (30 cas, graine 42) | Inventé par l'équipe | en place |
 | [D-10](#d-10) | Détection | Détection des opportunités par règles, sans IA | Choix de méthode ou d'outil | en place |
-| [D-11](#d-11) | Détection | Un signal qui remplit 2 règles va à la première | Choix de méthode ou d'outil | en place |
+| [D-11](#d-11) | Détection | Un signal sert une fois par famille : un besoin produit et une contrainte de budget | Choix de méthode ou d'outil | en place |
 | [D-12](#d-12) | Détection | Grille de qualification et priorité | Choix de méthode ou d'outil | en place |
 | [D-13](#d-13) | Questions | Banque de 36 questions (12 opportunités) | Inventé par l'équipe | en place |
 | [D-14](#d-14) | Modèles | IA en local avec Ollama, sans API externe | Choix de méthode ou d'outil | en place |
@@ -42,6 +42,7 @@ Pour chaque donnée : d'où elle vient, pourquoi elle a été choisie, ce qui a 
 | [D-17](#d-17) | Modèles | Compte rendu par règles par défaut, qwen2.5:3b en option | Choix de méthode ou d'outil | en place |
 | [D-18](#d-18) | Modèles | Plan B : questions préparées et relues | Choix de méthode ou d'outil | en place |
 | [D-19](#d-19) | Évaluation | Évaluation de la détection sur 4 spécialités (24 clients) | Inventé par l'équipe | en place |
+| [D-20](#d-20) | Évaluation | Jeu de contrôle de la détection (12 clients) | Inventé par l'équipe | en place |
 
 ## D-01
 
@@ -202,7 +203,7 @@ Pour chaque donnée : d'où elle vient, pourquoi elle a été choisie, ce qui a 
 |---|---|
 | D'où | 6 règles écrites en clair (DATA-US07), appliquées par data/demo_v2/detection.py. |
 | Pourquoi | Chaque opportunité cite la règle et les signaux qui l'ont créée : explicable au commercial, même résultat à chaque lancement. |
-| Limites | Mesuré sur 4 spécialités : précision 72 %, rappel 50 %. Rate les tournures différentes et le vocabulaire du métier, et ne repère pas les phrases négatives. |
+| Limites | Mesuré le 01/12 sur un jeu de contrôle (12 clients, écrit avant de modifier les règles) : précision 100 %, rappel 94 %, F1 0,97. Le jeu principal (F1 1,00) a servi à régler les mots-clés : il ne prouve plus rien seul. Les deux jeux sont écrits par la même personne que les règles ; un mot-clé générique (« prix », « trop ») peut encore créer une fausse opportunité. |
 | Fichiers | `data/demo_v2/regles_detection.json` |
 | Preuves | `data/tests/test_detection.py`, `data/eval_detection/resultats_detection.md` |
 
@@ -212,13 +213,13 @@ Pour chaque donnée : d'où elle vient, pourquoi elle a été choisie, ce qui a 
 
 ## D-11
 
-**Un signal qui remplit 2 règles va à la première** · Choix de méthode ou d'outil · statut : en place
+**Un signal sert une fois par famille : un besoin produit et une contrainte de budget** · Choix de méthode ou d'outil · statut : en place
 
 | | |
 |---|---|
-| D'où | Correction du 30/11/2026, après l'évaluation par spécialité. |
-| Pourquoi | Le modèle de données ne prévoit qu'une opportunité par signal ; avant, le moteur plantait. |
-| Limites | La 2e opportunité n'est pas créée : le commercial doit la repérer lui-même. |
+| D'où | Correction du 30/11/2026 (plantage), puis du 01/12/2026 : « nouvelle gamme… avec un budget serré » donne les 2 opportunités. |
+| Pourquoi | Un besoin produit (R-01 à R-04, R-06) et une contrainte de budget (R-05) sont 2 informations distinctes ; deux besoins produit dans la même phrase restent à la 1re règle. Le champ opportunity_id du signal garde la 1re opportunité : le modèle de données ne change pas. |
+| Limites | La 2e opportunité liste le signal dans signal_ids, mais le signal ne pointe que vers la 1re (opportunity_id) : à savoir côté Tech. |
 | Fichiers | `data/demo_v2/regles_detection.json` |
 | Preuves | `data/tests/test_detection.py` |
 
@@ -356,3 +357,20 @@ Pour chaque donnée : d'où elle vient, pourquoi elle a été choisie, ce qui a 
 - **3 spécialités, toutes Taste & Wellbeing** : Ne teste pas la parfumerie, où le vocabulaire diffère (« collection », allergènes)
 - **Produits sucrés, snacks, parfumerie fine** : Non retenus pour garder 6 clients par spécialité ; à ajouter si le temps le permet
 - **Tester sur les seuls clients de la démo** : Les règles ont été écrites pour eux : le score serait trompeur
+
+## D-20
+
+**Jeu de contrôle de la détection (12 clients)** · Inventé par l'équipe · statut : en place
+
+| | |
+|---|---|
+| D'où | Écrit et figé le 01/12/2026 AVANT de modifier les règles (data/eval_detection/generer_controle.py), avec d'autres phrases que le jeu principal ; mêmes 4 spécialités, 3 clients chacune. |
+| Pourquoi | Les règles ont été corrigées en regardant les erreurs du jeu principal (D-19) : seul un jeu jamais utilisé pour les régler mesure le vrai progrès (F1 0,32 avant, 0,97 après). |
+| Limites | Écrit par la même personne que les règles. Une correction (déjà engagé, trouvée sur E-05) corrige aussi EC-05. Un 3e jeu écrit par un autre membre reste à faire. |
+| Fichiers | `data/eval_detection/controle/clients.json`, `data/eval_detection/controle/projects.json`, `data/eval_detection/controle/signals.json`, `data/eval_detection/controle/attendu.json`, `data/eval_detection/controle/resultats_detection.json` |
+| Preuves | `data/eval_detection/README.md`, `data/tests/test_eval_detection.py` |
+
+Écarté :
+
+- **Ne garder que le jeu principal** : Son score monte mécaniquement quand on ajoute ses propres phrases aux règles
+- **Couper le jeu principal en deux** : 12 clients pour régler, c'est trop peu ; et ses phrases avaient déjà été lues

@@ -4,6 +4,7 @@ annoté data/eval_detection (4 spécialités, 24 clients fictifs).
 Usage, depuis la racine du repo :
     python data/eval_detection/generer_jeu.py      # si le jeu a changé
     python data/eval_detection/evaluer_detection.py
+    python data/eval_detection/evaluer_detection.py --controle   # jeu de contrôle (controle/)
 
 Écrit resultats_detection.json et resultats_detection.md à côté de ce script.
 
@@ -34,8 +35,8 @@ def _module(chemin, nom):
 detection = _module(RACINE / "data" / "demo_v2" / "detection.py", "detection")
 
 
-def lire(nom):
-    return json.loads((DOSSIER / f"{nom}.json").read_text(encoding="utf-8"))
+def lire(nom, dossier=DOSSIER):
+    return json.loads((dossier / f"{nom}.json").read_text(encoding="utf-8"))
 
 
 def ratio(a, b):
@@ -120,9 +121,10 @@ def lancement_global(clients, projets, signaux, regles):
         return {"plante": True, "opportunites": 0, "erreur": str(e)}
 
 
-def evaluer():
-    clients, projets, signaux = lire("clients"), lire("projects"), lire("signals")
-    attendu = {a["client_id"]: a for a in lire("attendu")}
+def evaluer(dossier=DOSSIER):
+    """dossier : DOSSIER (jeu principal, 24 clients) ou DOSSIER / "controle" (jeu de contrôle, 12 clients)."""
+    clients, projets, signaux = (lire(n, dossier) for n in ("clients", "projects", "signals"))
+    attendu = {a["client_id"]: a for a in lire("attendu", dossier)}
     regles = detection.charger_regles()
     resultats = [evaluer_client(c, projets, signaux, attendu[c["id"]], regles) for c in clients]
     specialites = list(dict.fromkeys(c["sector"] for c in clients))
@@ -143,7 +145,7 @@ def pct(x):
 def rapport_md(res):
     g = res["global"]
     out = ["# Évaluation de la détection des opportunités, par spécialité", "",
-           "Jeu fictif : 24 clients, 4 spécialités Givaudan (3 Taste & Wellbeing, 1 Fragrance & Beauty), "
+           f"Jeu fictif : {len(res['detail'])} clients, 4 spécialités Givaudan (3 Taste & Wellbeing, 1 Fragrance & Beauty), "
            f"{g['attendues']} opportunités attendues et {g['pieges']} pièges. Moteur : {res['moteur']}.",
            "Généré par `data/eval_detection/evaluer_detection.py`.", "",
            "## Résultat par spécialité", "",
@@ -158,7 +160,7 @@ def rapport_md(res):
     for t, v in sorted(res["par_type_de_cas"].items(), key=lambda kv: (gen.TYPES_CAS[kv[0]], kv[0])):
         out.append(f"| {t} | {gen.TYPES_CAS[t]} | {v['ok']}/{v['total']} |")
     lg = res["lancement_global"]
-    out += ["", "## Lancement sur les 24 clients d'un coup", "",
+    out += ["", f"## Lancement sur les {len(res['detail'])} clients d'un coup", "",
             f"Plantage : {'oui' if lg['plante'] else 'non'}." + (f" Erreur : « {lg['erreur']} »" if lg["erreur"] else ""),
             "", "## Erreurs, client par client", "", "| Client | Spécialité | Erreur | Catégorie | Type de cas |",
             "|---|---|---|---|---|"]
@@ -172,10 +174,12 @@ def rapport_md(res):
 
 
 if __name__ == "__main__":
-    res = evaluer()
-    (DOSSIER / "resultats_detection.json").write_text(json.dumps(res, ensure_ascii=False, indent=2) + "\n",
+    import sys
+    cible = DOSSIER / "controle" if "--controle" in sys.argv else DOSSIER
+    res = evaluer(cible)
+    (cible / "resultats_detection.json").write_text(json.dumps(res, ensure_ascii=False, indent=2) + "\n",
                                                          encoding="utf-8", newline="\n")
-    (DOSSIER / "resultats_detection.md").write_text(rapport_md(res), encoding="utf-8", newline="\n")
+    (cible / "resultats_detection.md").write_text(rapport_md(res), encoding="utf-8", newline="\n")
     g = res["global"]
     print(f"Précision {pct(g['precision'])}, rappel {pct(g['rappel'])}, F1 {g['f1']:.2f}, "
           f"pièges {g['pieges_respectes']}/{g['pieges']}, clients plantés {g['clients_plantes']}")

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "EC-01",
+    "name": "Vallon Sirops",
+    "sector": "Boissons",
+    "division": "Taste & Wellbeing",
+    "country": "France",
+    "account_manager": "KAM Boissons (fictif)"
+  },
+  {
+    "id": "EC-02",
+    "name": "Mistral Tea",
+    "sector": "Boissons",
+    "division": "Taste & Wellbeing",
+    "country": "Italie",
+    "account_manager": "KAM Boissons (fictif)"
+  },
+  {
+    "id": "EC-03",
+    "name": "Lactea Drinks",
+    "sector": "Boissons",
+    "division": "Taste & Wellbeing",
+    "country": "Portugal",
+    "account_manager": "KAM Boissons (fictif)"
+  },
+  {
+    "id": "EC-04",
+    "name": "Prairie d'Ouche",
+    "sector": "Produits laitiers",
+    "division": "Taste & Wellbeing",
+    "country": "France",
+    "account_manager": "KAM Produits laitiers (fictif)"
+  },
+  {
+    "id": "EC-05",
+    "name": "Fromagerie Alba",
+    "sector": "Produits laitiers",
+    "division": "Taste & Wellbeing",
+    "country": "Suisse",
+    "account_manager": "KAM Produits laitiers (fictif)"
+  },
+  {
+    "id": "EC-06",
+    "name": "Laiterie du Bocage",
+    "sector": "Produits laitiers",
+    "division": "Taste & Wellbeing",
+    "country": "France",
+    "account_manager": "KAM Produits laitiers (fictif)"
+  },
+  {
+    "id": "EC-07",
+    "name": "Cuisines Solène",
+    "sector": "Plats préparés et sauces",
+    "division": "Taste & Wellbeing",
+    "country": "France",
+    "account_manager": "KAM Plats préparés et sauces (fictif)"
+  },
+  {
+    "id": "EC-08",
+    "name": "Wok & Co",
+    "sector": "Plats préparés et sauces",
+    "division": "Taste & Wellbeing",
+    "country": "Pays-Bas",
+    "account_manager": "KAM Plats préparés et sauces (fictif)"
+  },
+  {
+    "id": "EC-09",
+    "name": "Brasa Sauces",
+    "sector": "Plats préparés et sauces",
+    "division": "Taste & Wellbeing",
+    "country": "Espagne",
+    "account_manager": "KAM Plats préparés et sauces (fictif)"
+  },
+  {
+    "id": "EC-10",
+    "name": "Sève Cosmétiques",
+    "sector": "Hygiène et soins",
+    "division": "Fragrance & Beauty",
+    "country": "France",
+    "account_manager": "KAM Hygiène et soins (fictif)"
+  },
+  {
+    "id": "EC-11",
+    "name": "Lavanda Home",
+    "sector": "Hygiène et soins",
+    "division": "Fragrance & Beauty",
+    "country": "Italie",
+    "account_manager": "KAM Hygiène et soins (fictif)"
+  },
+  {
+    "id": "EC-12",
+    "name": "Lumen Maison",
+    "sector": "Hygiène et soins",
+    "division": "Fragrance & Beauty",
+    "country": "Belgique",
+    "account_manager": "KAM Hygiène et soins (fictif)"
+  }
+]

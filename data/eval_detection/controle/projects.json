@@ -1,0 +1,65 @@
+[
+  {
+    "id": "PC-0101",
+    "client_id": "EC-01",
+    "name": "Sirop fraise",
+    "description": "Arôme fraise d'un sirop à diluer, livré en mai 2026.",
+    "status": "completed"
+  },
+  {
+    "id": "PC-0301",
+    "client_id": "EC-03",
+    "name": "Boisson lactée vanille",
+    "description": "Arôme vanille d'une boisson lactée.",
+    "status": "active"
+  },
+  {
+    "id": "PC-0401",
+    "client_id": "EC-04",
+    "name": "Yaourts brassés",
+    "description": "Arômes fruits rouges des yaourts brassés.",
+    "status": "active"
+  },
+  {
+    "id": "PC-0501",
+    "client_id": "EC-05",
+    "name": "Réduction des coûts de l'arôme beurre",
+    "description": "Travail sur le coût de l'arôme beurre des fromages frais.",
+    "status": "active"
+  },
+  {
+    "id": "PC-0601",
+    "client_id": "EC-06",
+    "name": "Yaourts pour une enseigne",
+    "description": "Fabrication de yaourts nature et aromatisés.",
+    "status": "active"
+  },
+  {
+    "id": "PC-0701",
+    "client_id": "EC-07",
+    "name": "Sauce tomate basilic",
+    "description": "Arôme basilic d'une sauce tomate, livré en avril 2026.",
+    "status": "completed"
+  },
+  {
+    "id": "PC-1101",
+    "client_id": "EC-11",
+    "name": "Parfum lessive",
+    "description": "Parfum d'une lessive liquide, livré en février 2026.",
+    "status": "completed"
+  },
+  {
+    "id": "PC-1102",
+    "client_id": "EC-11",
+    "name": "Nouvelle formulation du gel douche",
+    "description": "Reformulation du parfum du gel douche.",
+    "status": "active"
+  },
+  {
+    "id": "PC-1201",
+    "client_id": "EC-12",
+    "name": "Bougies parfumées",
+    "description": "Parfums des bougies du client.",
+    "status": "active"
+  }
+]

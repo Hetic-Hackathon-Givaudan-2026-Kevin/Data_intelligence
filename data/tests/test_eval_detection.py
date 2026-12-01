@@ -83,3 +83,32 @@ def test_cas_explicites_toujours_detectes():
     """Plancher de non-régression : quand le mot-clé de la règle est là, l'opportunité sort."""
     t = ev.evaluer()["par_type_de_cas"]["explicite"]
     assert t["ok"] == t["total"]
+
+
+# --- Jeu de contrôle (écrit et figé avant de modifier les règles, 01/12) ---------------------------
+CONTROLE = DOSSIER / "controle"
+ctl = charger("generer_controle")
+
+
+def test_controle_a_jour_avec_son_generateur():
+    for nom, contenu in zip(("clients", "projects", "signals", "attendu"), ctl.construire()):
+        assert lire_controle(nom) == contenu
+
+
+def lire_controle(nom):
+    return json.loads((CONTROLE / f"{nom}.json").read_text(encoding="utf-8"))
+
+
+def test_controle_distinct_du_jeu_principal():
+    """Aucune phrase de signal en commun : sinon le contrôle ne contrôle rien."""
+    principal = {s["description"] for s in lire("signals")}
+    assert not principal & {s["description"] for s in lire_controle("signals")}
+
+
+def test_controle_aucune_vraie_marque():
+    texte = json.dumps([lire_controle(n) for n in ("clients", "projects", "signals")], ensure_ascii=False).lower()
+    assert not [m for m in VRAIES_MARQUES if m in texte]
+
+
+def test_resultats_controle_a_jour_avec_le_moteur():
+    assert lire_controle("resultats_detection")["global"] == ev.evaluer(CONTROLE)["global"]

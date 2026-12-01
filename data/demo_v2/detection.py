@@ -12,6 +12,7 @@ Les règles communes sont écrites en clair dans regles_detection.json.
 """
 
 import json
+import re
 import unicodedata
 from pathlib import Path
 
@@ -32,6 +33,45 @@ def contient(texte, mot):
     return normaliser(mot) in normaliser(texte)
 
 
+# Négation : un mot-clé précédé ou suivi de près par l'un de ces mots, dans la même proposition,
+# ne compte pas (« pas de contrainte budgétaire », « le budget n'est pas un frein »).
+# « sans » n'en fait pas partie : « sans benzoate » est une demande de reformulation.
+NEGATIONS = {"pas", "aucun", "aucune", "jamais", "ni", "nullement"}
+FENETRE_NEGATION = 4
+_PROPOSITION = re.compile(r"[.;:!?,]| mais ")
+
+
+def _motif(mot):
+    """« budget* » : mot entier ou début de mot ; « coût » : mot entier ; « a|b » : l'un ou l'autre."""
+    parties = []
+    for m in normaliser(mot).split("|"):
+        m = m.strip()
+        prefixe = m.endswith("*")
+        corps = r"\s+".join(re.escape(x) for x in m.rstrip("*").split())
+        parties.append(rf"(?<![a-z0-9]){corps}" + ("" if prefixe else r"(?![a-z0-9])"))
+    return re.compile("|".join(parties))
+
+
+def _nie(proposition, debut, fin):
+    avant = re.findall(r"[a-z]+", proposition[:debut])[-FENETRE_NEGATION:]
+    apres = re.findall(r"[a-z]+", proposition[fin:])[:FENETRE_NEGATION]
+    return bool(NEGATIONS & set(avant + apres))
+
+
+def mentionne(texte, mot_cle):
+    """Le texte contient-il le mot-clé, hors négation ?
+
+    mot_cle : « mot », « début* », « a|b », ou une liste dont chaque élément doit être présent dans la
+    même proposition (« réduire* » + « sucre|sel ») : la liste exprime une association de mots.
+    """
+    groupes = mot_cle if isinstance(mot_cle, list) else [mot_cle]
+    for proposition in _PROPOSITION.split(normaliser(texte)):
+        if all(any(not _nie(proposition, m.start(), m.end()) for m in _motif(g).finditer(proposition))
+               for g in groupes):
+            return True
+    return False
+
+
 def projet_cite(signal, projets):
     """Le projet cité par source_ref (« data/demo_v2/projects.json#P-01 »), ou None."""
     ref = signal.get("source_ref") or ""
@@ -46,7 +86,9 @@ def declenche(regle, signal, projets):
     condition = regle["condition"]
     if signal["source_type"] not in condition["types_de_signaux"]:
         return False
-    if not any(contient(signal["description"], m) for m in condition["mots_cles"]):
+    if not any(mentionne(signal["description"], m) for m in condition["mots_cles"]):
+        return False
+    if any(mentionne(signal["description"], m) for m in condition.get("sauf_si", [])):
         return False
     if condition["statut_du_projet_cite"]:
         projet = projet_cite(signal, projets)
@@ -63,8 +105,32 @@ def trouver_theme(regle, signaux):
     return None
 
 
-def deja_engage(regle, theme, projets_client):
-    """Un projet actif du client fait-il déjà ce que propose l'opportunité ?"""
+# Mots trop généraux pour dire que deux textes parlent du même produit.
+MOTS_GENERAUX = {"client", "clients", "projet", "projets", "demande", "nouvelle", "nouveau", "nouvelles",
+                 "formulation", "reformulation", "gamme", "arome", "aromes", "parfum", "parfums", "produit",
+                 "produits", "pour", "dans", "avec", "sans", "plus", "moins", "son", "ses", "leur", "leurs",
+                 "cette", "entre", "apres", "avant", "version", "travail", "sur", "les", "des", "une", "est"}
+
+
+def _mots_objet(texte):
+    return {m for m in re.findall(r"[a-z]+", normaliser(texte)) if len(m) >= 4 and m not in MOTS_GENERAUX}
+
+
+def deja_engage(regle, theme, projets_client, declencheurs=()):
+    """Un projet actif du client fait-il déjà ce que propose l'opportunité ?
+
+    Sans thème reconnu, « {theme} » devient : un projet actif fait le même travail (il contient lui-même
+    un mot-clé de la règle) sur le même produit que le signal (au moins un mot en commun hors mots
+    généraux, ex. « nouvelle formulation du tonic »).
+    """
+    actifs = [p for p in projets_client if p["status"] == "active"]
+    if theme is None and "{theme}" in regle["deja_engage_si_un_projet_actif_contient"]:
+        objets = set().union(*(_mots_objet(s["description"]) for s in declencheurs)) if declencheurs else set()
+        for p in actifs:
+            texte = f"{p['name']} {p['description']}"
+            meme_travail = any(mentionne(texte, m) for m in regle["condition"]["mots_cles"])
+            if meme_travail and objets & _mots_objet(texte):
+                return True
     mots = []
     for mot in regle["deja_engage_si_un_projet_actif_contient"]:
         if "{theme}" in mot:
@@ -72,13 +138,12 @@ def deja_engage(regle, theme, projets_client):
                 continue
             mot = mot.replace("{theme}", theme[0])
         mots.append(mot)
-    return any(contient(f"{p['name']} {p['description']}", m)
-               for p in projets_client if p["status"] == "active" for m in mots)
+    return any(contient(f"{p['name']} {p['description']}", m) for p in actifs for m in mots)
 
 
 def detecter(clients, projets, signaux, regles):
     """Renvoie (opportunités détectées, signaux avec opportunity_id rempli)."""
-    opportunites, rattachement = [], {}
+    opportunites, rattachement, pris = [], {}, set()
     for client in clients:
         propres = [s for s in signaux if s.get("client_id") == client["id"]]
         projets_client = [p for p in projets if p["client_id"] == client["id"]]
@@ -86,14 +151,16 @@ def detecter(clients, projets, signaux, regles):
             condition = regle["condition"]
             if condition["secteurs_client"] and client["sector"] not in condition["secteurs_client"]:
                 continue
-            # un signal déjà rattaché par une règle précédente (ordre R-01, R-02…) n'est plus disponible
-            declencheurs = [s for s in propres if s["id"] not in rattachement and declenche(regle, s, projets)]
+            # un signal sert une fois par famille : un besoin produit (R-01 à R-04, R-06) et une contrainte
+            # de budget (R-05) peuvent venir du même signal ; deux besoins produit, non (ordre R-01, R-02…)
+            famille = regle.get("famille", "besoin")
+            declencheurs = [s for s in propres if (s["id"], famille) not in pris and declenche(regle, s, projets)]
             if len(declencheurs) < condition["nombre_min_signaux"]:
                 continue
             if all(s["evidence_type"] == "hypothesis" for s in declencheurs):
                 continue  # une hypothèse seule ne suffit pas
             theme = trouver_theme(regle, declencheurs)
-            if deja_engage(regle, theme, projets_client):
+            if deja_engage(regle, theme, projets_client, declencheurs):
                 continue
             sortie = regle["opportunite"]
             libelle = theme[1] if theme else sortie["theme_par_defaut"]
@@ -109,7 +176,8 @@ def detecter(clients, projets, signaux, regles):
                 "signal_ids": [s["id"] for s in declencheurs],
             }
             for s in declencheurs:
-                rattachement[s["id"]] = opp["id"]
+                pris.add((s["id"], famille))
+                rattachement.setdefault(s["id"], opp["id"])  # opportunity_id : la première opportunité
             opportunites.append(opp)
 
     for s in signaux:
