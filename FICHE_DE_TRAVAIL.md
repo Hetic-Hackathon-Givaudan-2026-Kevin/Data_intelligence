@@ -1,130 +1,132 @@
-# Fiche de travail – API RAG « nom du client → 3 questions »
+# Fiche de travail – Équipe Data G03
 
-Équipe G03 · Data : Amir Meraka, Ossama Farhaoui, Evrad Marold Okoue Nfane · fiche rédigée par Amir Meraka · mise à jour le 12/11/2026 à 23 h 40.
+Équipe G03 « Marvel » · Défi 01 (copilote pour commerciaux juniors) · Data : Amir Meraka, Ossama Farhaoui, Evrad Marold Okoue Nfane · mise à jour le 01/12/2026.
 Cette fiche sert à **suivre, reproduire et expliquer** le travail. Toutes les données sont fictives.
 
-## 1. La demande et son état
+## 1. Les demandes et leur état
 
-| # | Demande du formateur | État | Preuve |
+| # | Demande | État | Preuve |
 |---|---|---|---|
-| 1 | Modifier l'API `hmicn/example-rag` : une route prend le nom d'un client et retourne 3 questions | ✅ Fait | `clients.py`, routes `POST /questions-client` et `GET /questions-client/{client}` |
-| 2 | Faire ingérer des fiches clients au modèle choisi | ✅ Fait | `ingest_clients.py` : 6 fiches, 36 morceaux dans ChromaDB |
-| 3 | Partager le nouveau dépôt | ✅ Fait | `Amir239278/Gr03-Marvels-MD4`, branche `Amir` |
-| 4 | Mettre temporairement en ligne avec ngrok | ✅ Fait | `https://vowel-paramount-lisp.ngrok-free.dev` (tant que le PC est allumé) |
-| 5 | Envoyer le lien ngrok et le dépôt à Tech | ✅ Fait | Message à Kevin (section 6) |
-| 6 | Livrable du jour avant 23 h 59 | ✅ Fait | `LIVRABLE_DATA_G03.md`, `docs/evaluation.md`, fusionnés dans `main` du dépôt de l'équipe (PR n° 2) |
+| 1 | API RAG : le nom d'un client donne 3 questions (12/11) | ✅ Fait | `Amir239278/Gr03-Marvels-MD4`, branche `Amir` ; `docs/evaluation.md` (29/30) |
+| 2 | Livrable Data du 12/11 | ✅ Fait | `LIVRABLE_DATA_G03.md` (PR #2) |
+| 3 | Comparaison V1/V2 et procédure de reproduction (13/11) | ✅ Fait | `docs/COMPARAISON_V1_V2.md` (PR #3) |
+| 4 | Évaluer la détection des opportunités sur **au moins 3 spécialités** | ✅ Fait | `data/eval_detection/` (PR #4) : 4 spécialités, 24 clients |
+| 5 | Corriger le plantage de la détection | ✅ Fait | `data/demo_v2/detection.py` (PR #4) : 0 plantage |
+| 6 | Tracer chaque donnée : d'où, pourquoi elle, pourquoi pas une autre | ✅ Fait | `docs/REGISTRE_CHOIX_DONNEES.md` (PR #5) : 19 choix |
+| 7 | Fichiers JSON pour Tech | ✅ Envoyés | `fichiers_json_tech.zip` (section 6) |
+| 8 | Compte rendu journalier du 30/11 | ✅ Fait | `docs/CR_JOURNALIER_G03_DATA_2026-11-30.md` (PR #6) |
+| 9 | RGPD, sécurité du LLM, traçabilité, dictionnaire de données (Ossama) | ⏳ Pas encore dans `main` | Branche `data/ossama-semaine2` |
+| 10 | Graphiques, KPI, tableau de bord, benchmark (Evrad) | ⏳ Pas encore dans `main` | Branche `data/evrad-semaine2` |
 
 ## 2. Comment ça marche, en 5 phrases
 
-1. Chaque fiche client est un texte découpé en 6 sections (identité, ce qu'il faut savoir, projets, opportunités et signaux, historique, à confirmer).
-2. Chaque section est transformée en vecteur par le modèle d'embeddings `nomic-embed-text` et rangée dans la base ChromaDB : c'est **l'ingestion**.
-3. Quand on donne un nom de client, l'API retrouve les sections de **sa** fiche dans la base : c'est la **recherche** (le « R » de RAG).
-4. Elle envoie ces sections au modèle de langage (`qwen2.5:1.5b`, via Ollama) avec un prompt et un **schéma JSON imposé** : le modèle doit rendre exactement 3 questions.
-5. L'API contrôle les questions. Une question mal formée, ou au vocabulaire interne (« opportunité », « signal »…), est remplacée par une question préparée par l'équipe.
+1. Le copilote lit la fiche d'un client, ses projets et des signaux (salon, appel d'offres, tendance de marché).
+2. La **détection** applique 6 règles écrites (`R-01` à `R-06`, `regles_detection.json`) : un signal qui contient un mot-clé d'une règle donne une opportunité, sauf s'il s'agit d'une hypothèse ou d'un projet déjà engagé.
+3. Un signal ne donne qu'une opportunité, celle de la première règle remplie ; un signal de marché n'est rattaché que s'il vise une seule opportunité.
+4. L'**évaluation** fait tourner la détection sur 24 clients fictifs, dont on connaît à l'avance la bonne réponse (`attendu.json`), et compte ce qui est juste, manqué ou en trop.
+5. Le **registre** documente chaque donnée utilisée : sa nature (fictive, réelle, calculée, choix), son origine, la raison du choix, les options écartées, les preuves et les limites.
 
 ## 3. Ce qui a été fait, fichier par fichier
 
 | Fichier | Rôle | Pourquoi |
 |---|---|---|
-| `fiches_clients/client_1.md` à `client_6.md` | Les 6 fiches ingérées | **Sans** les questions préparées, pour que le modèle écrive les siennes |
-| `fiches_clients/fiches_clients.json` | Les fiches complètes, avec 3 questions préparées par client | Plan B si le modèle échoue |
-| `fiches_clients/generer_fiches_md.py` | Fabrique les `.md` à partir du JSON | Reproductible |
-| `ingest_clients.py` | Ingestion dans la collection `clients` | Demande n° 2 |
-| `clients.py` | La route : recherche du client, prompt, schéma, contrôle, plan B | Demande n° 1 |
-| `api.py` | Branche la route dans l'API d'origine, autorise les appels depuis un navigateur (CORS) | Les routes d'origine (`/ask`, `/search`) restent en place |
-| `rag.py`, `config.py` | Délai maximal, choix du modèle par requête, schéma JSON | Réglages |
-| `test_clients.py` | 16 tests automatiques | Preuve que ça marche, sans Ollama |
-| `evaluer.py` | Évaluation sur 30 cas, comparaison V1/V2 | Métriques du livrable |
+| `data/eval_detection/generer_jeu.py` | Fabrique les 24 clients, projets, signaux et réponses attendues | Jeu reproductible à l'identique |
+| `data/eval_detection/evaluer_detection.py` | Lance la détection client par client et calcule les scores | Écrit `resultats_detection.json` et `.md` |
+| `data/eval_detection/README.md` | Méthode, types de cas, constats | Expliquer les chiffres |
+| `data/demo_v2/detection.py` | Moteur de détection corrigé | Ne plante plus sur un signal qui remplit 2 règles |
+| `data/demo_v2/regles_detection.json` | Les règles en clair | Le code et les règles disent la même chose |
+| `data/registre/registre_choix.py` | Source du registre (`D-01` à `D-19`, 10 questions du jury) | Écrit le JSON et le Markdown |
+| `docs/REGISTRE_CHOIX_DONNEES.md` | Registre lisible | Répondre au jury |
+| `data/tests/test_eval_detection.py`, `test_registre_choix.py`, `test_detection.py` | 15 nouveaux tests | Preuve que ça marche, résultats toujours à jour |
 
 ## 4. Reproduire de zéro (Git Bash, Windows)
 
-Prérequis : Python 3.10 ou plus, Ollama **ouvert**, ngrok 3.29 ou plus.
+Prérequis : Python 3.10 ou plus.
 
 ```bash
-git clone -b Amir https://github.com/Amir239278/Gr03-Marvels-MD4.git
-cd Gr03-Marvels-MD4
+git clone https://github.com/Hetic-Hackathon-Givaudan-2026-Kevin/Data_intelligence.git
+cd Data_intelligence
 python -m venv .venv
 source .venv/Scripts/activate
 pip install -r requirements.txt
-ollama pull nomic-embed-text
-ollama pull qwen2.5:1.5b
-python ingest_clients.py        # attendu : OK : 36 morceaux
-python -m pytest -q             # attendu : 16 passed
-uvicorn api:app --port 8001     # laisser tourner
-```
-Dans un 2e terminal : `ngrok http 8001`. Dans un 3e :
-```bash
-curl -s --max-time 180 http://127.0.0.1:8001/questions-client/PepsiCo
-python evaluer.py               # environ 10 minutes, écrit docs/evaluation.md
+python -m pytest -q                                   # attendu : 334 passed
+python data/eval_detection/generer_jeu.py             # régénère les 24 clients
+python data/eval_detection/evaluer_detection.py       # attendu : F1 0.59, 0 plantage
+python data/registre/registre_choix.py                # régénère le registre
+git status                                            # attendu : aucun fichier modifié
 ```
 
-## 5. Relancer la démo (après un redémarrage du PC)
+Si `git status` montre des fichiers modifiés après ces commandes, les résultats du dépôt ne correspondent plus au code : relancer les tests.
 
-| Ordre | Action | Vérification |
-|---|---|---|
-| 1 | Ouvrir l'application Ollama | – |
-| 2 | Terminal 1 : `cd ~/Desktop/Hackathon-GIVAUDON/Gr03-Marvels-MD4`, puis `source ../ia/.venv/Scripts/activate`, puis `uvicorn api:app --port 8001` | `Uvicorn running on http://127.0.0.1:8001` |
-| 3 | Terminal 2 : `ngrok http 8001` | `Session Status online` |
-| 4 | Terminal 3 : `curl -s https://vowel-paramount-lisp.ngrok-free.dev/health` | `"client_chunks":36` |
+## 5. Résultats de l'évaluation de la détection
 
-Pas besoin de refaire l'ingestion : la base `chroma_db/` reste sur le disque.
+| Spécialité | Précision | Rappel | F1 | Pièges évités |
+|---|---|---|---|---|
+| Boissons | 67 % | 44 % | 0,53 | 3/5 |
+| Produits laitiers | 83 % | 56 % | 0,67 | 3/4 |
+| Plats préparés et sauces | 67 % | 44 % | 0,53 | 2/4 |
+| Hygiène et soins | 71 % | 56 % | 0,62 | 3/5 |
+| **Total** | **72 %** | **50 %** | **0,59** | **11/18** |
+
+*Précision : part des opportunités proposées qui sont justes. Rappel : part des vraies opportunités trouvées.*
+
+| Ce qui marche | Ce qui ne marche pas |
+|---|---|
+| Besoin écrit en clair : 14/14 | Même besoin dit autrement : 1/9 |
+| Hypothèse écartée : 4/4 | Vocabulaire du métier : 0/6 |
+| Signal de marché seul écarté : 4/4 | Négation (« pas de projet de… ») : 0/4 évitée |
+| Statut juste : 18/18 | Projet déjà engagé : 1/4 évité |
+
+Avant la correction : F1 0,52 et 3 clients qui faisaient planter le moteur. Après : F1 0,59 et 0 plantage.
 
 ## 6. Pour Kevin (Tech)
 
-- **Dépôt** : `https://github.com/Amir239278/Gr03-Marvels-MD4/tree/Amir`. **API** : `https://vowel-paramount-lisp.ngrok-free.dev` (Swagger sur `/docs`).
-- **Pas de clé** sur cette API, comme dans le dépôt d'origine. Elle ne sert que des données fictives.
-- **Délai** : 30 secondes à 2 minutes par appel avec le modèle. Prévoir un indicateur de chargement, ou appeler à l'ouverture de la page.
-
-```ts
-const r = await fetch(`${DATA_AI_URL}/questions-client`, {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true' },
-  body: JSON.stringify({ client: 'PepsiCo' }),
-  signal: AbortSignal.timeout(150_000),
-});
-const { questions, source } = await r.json();
-```
-
-| Champ de la réponse | Sens |
+| Fichier envoyé | Contenu |
 |---|---|
-| `questions[]` | `question`, `objectif`, `information_recherchee`, `origine` (`modele` ou `prepare`) |
-| `source` | `modele` = 3 questions de l'IA ; `mixte` = IA complétée ; `simule` = 3 questions préparées |
-| `model`, `duree_s` | Modèle utilisé et temps de génération |
-| `extraits[]` | Les sections de la fiche données au modèle (traçabilité) |
+| `evaluation_detection_resume.json` | Scores globaux, par spécialité et par type de cas |
+| `evaluation_detection_detail.json` | Résultat client par client |
+| `fiches_clients_20.json` | 20 fiches clients fictives |
+| `questions_clients_20_plan_b.json` | Questions préparées, si l'IA ne répond pas |
+| `LISEZMOI.md` | Mode d'emploi |
 
-Clients disponibles : `GET /clients` (Maison Nova Drinks, Nordic Food Industries, Alimenta Distribution, PepsiCo, Danone, Nestlé). Un nom inconnu renvoie une erreur 404 avec la liste.
+À corriger côté Tech : `ia/donnees/clients.json` contient encore de vraies marques (PepsiCo, Danone, Nestlé). Elles doivent être remplacées par des noms inventés.
 
-## 7. Pour Frédéric (formateur) : questions probables
+## 7. Pour le jury : questions probables
 
 | Question | Réponse courte |
 |---|---|
-| Quel modèle avez-vous choisi, et pourquoi ? | `qwen2.5:1.5b` pour générer : c'est le modèle par défaut du dépôt d'origine, léger, et il a respecté le schéma en 48 s lors du test du 12/11. `nomic-embed-text` pour les embeddings. Les autres modèles (`gemma2:2b`…) se choisissent par requête ; ils n'ont pas encore été mesurés avec le schéma |
-| Qu'est-ce que le modèle a « ingéré » ? | 6 fiches clients, découpées en 36 sections, vectorisées dans ChromaDB. Pas d'entraînement : c'est du RAG |
-| Comment éviter que le modèle invente ? | Il ne reçoit que la fiche du client demandé (recherche filtrée), avec interdiction d'inventer, un schéma JSON imposé et un contrôle des questions |
-| Et si le modèle se trompe ? | Exemple réel du 12/11 : 2 questions sur 3 utilisables, la 3e employait du vocabulaire interne. Depuis, ce cas est détecté et remplacé par une question préparée (`source: mixte`) |
-| Comment mesurez-vous la qualité ? | 30 cas (`evaluer.py`) : 12 de recherche, 12 de reconnaissance du nom, 6 de génération. Résultat du 12/11 : **29/30**. Format respecté : 0/6 en V1, 5/6 en V2. Durée médiane : 34 s |
-| Les questions de l'IA sont-elles bonnes ? | La forme oui (17 sur 18 retenues), le fond pas toujours : à la lecture, environ la moitié sont utilisables telles quelles, les autres sont génériques ou maladroites. C'est la limite d'un petit modèle local ; les questions préparées restent la référence |
-| Quelles limites ? | Données fictives, petit modèle lent sur un PC sans carte graphique, questions non encore validées par un commercial senior |
-| Comment passer aux vraies données ? | Section 8 du livrable : connecteurs en lecture seule vers le CRM et l'outil de projets, veille de marché, tout converti en « signaux » |
+| Sur combien de cas avez-vous testé la détection ? | 24 clients fictifs, 4 spécialités, 36 opportunités attendues et 18 pièges |
+| Pourquoi des clients fictifs ? | Pas d'accès aux données de Givaudan ; on connaît ainsi la bonne réponse de chaque cas (registre `D-01`, `D-19`) |
+| Quelle qualité ? | Précision 72 % : quand le copilote propose, il a raison presque 3 fois sur 4. Rappel 50 % : il rate encore la moitié des opportunités |
+| Pourquoi des règles et pas une IA pour détecter ? | Explicable, rapide, testable ; chaque opportunité cite le signal et la règle qui la déclenchent (`D-10`) |
+| Qu'est-ce qui rate ? | Les reformulations, le vocabulaire du métier et les négations : le moteur cherche des mots exacts |
+| D'où vient telle donnée ? | Voir `docs/REGISTRE_CHOIX_DONNEES.md` : origine, raison, options écartées, preuves, limites |
+| Que ferez-vous ensuite ? | Ajouter des synonymes par spécialité et la lecture de la négation, puis relancer la même évaluation pour mesurer le gain |
 
 ## 8. Problèmes rencontrés et solutions
 
 | Problème | Cause | Solution |
 |---|---|---|
-| L'API répondait toujours `simule` | L'application Ollama n'était pas ouverte, puis le modèle `llama3.2:1b` n'était pas installé | Ouvrir Ollama ; `ollama pull` |
-| Le modèle répondait dans une forme inutilisable | JSON libre | Schéma JSON imposé + lecture tolérante |
-| `ngrok` refusait de démarrer | Version 3.3.1 trop ancienne | `ngrok update` |
-| `ngrok` restait en `reconnecting` | Vérification de certificat bloquée par le réseau | `crl_noverify: true` dans la configuration |
-| `curl` : « error parsing the body » | Accents mal envoyés par le terminal Windows | Passer le nom dans l'adresse (`/questions-client/PepsiCo`) |
-| Fichier Python cassé | Copier-coller depuis une conversation | Récupérer les fichiers par Git, jamais par copier-coller |
+| La détection plantait sur 3 clients | Un signal remplissait 2 règles | Règle d'ordre `R-01` → `R-06`, écrite et testée |
+| Signal de marché sans destinataire clair | Le moteur s'arrêtait | Rattaché seulement s'il vise une seule opportunité |
+| `git am` refusait le patch (« does not match index ») | Windows réécrivait les fins de ligne des fichiers générés | `git am --abort`, `git restore`, puis fichiers générés en fins de ligne Unix |
+| PR #5 créée sur la PR #4 | Branches empilées | Fusion de #5, GitHub a marqué #4 comme fusionnée |
+| Historique de `main` réécrit le 30/11 au soir | Correction des auteurs de commits | Les branches `semaine2` doivent être replacées sur le nouveau `main` (section 9) |
 
 ## 9. Reste à faire
 
-- [x] Push sur la branche `Amir`.
-- [x] `python evaluer.py` : 29/30, chiffres reportés dans le livrable.
-- [x] Pousser `docs/evaluation.md` et le livrable à jour.
-- [x] Déposer `LIVRABLE_DATA_G03.md` dans le dépôt de l'équipe.
-- [x] Envoyer le dépôt et le lien ngrok à Kevin.
-- [ ] Vérifier la liste du document `2.livrables.pdf` (canal « ressources ») : elle n'a pas été relue ici.
-- [ ] `benchmark_llm.pdf` à la racine du dépôt : absent pour l'instant.
-- [ ] Faire relire les questions par un commercial senior.
+- [x] Évaluation de la détection sur 4 spécialités, fusionnée.
+- [x] Correction du plantage, fusionnée.
+- [x] Registre des choix de données, fusionné.
+- [x] Compte rendu du 30/11, fusionné et partagé.
+- [ ] **Ossama, Evrad** : replacer vos branches sur le nouveau `main`, puis ouvrir vos PR (Ossama en premier : le registre renvoie à son `docs/TRACABILITE.md`).
+- [ ] **Evrad** : mesurer les 5 passages restants du benchmark (`benchmark_llm.md`) ; remplacer les vraies marques du graphique G3.
+- [ ] **Kevin** : remplacer les vraies marques dans `ia/donnees/clients.json`.
+- [ ] **Amir** : ajouter des synonymes et la lecture de la négation aux règles, puis relancer l'évaluation.
+- [ ] **Amir** : corriger l'écart `D-04` du registre (données de l'API V1).
+- [ ] Décider de la PR #1 (`data/schema-extraction-v1`, ancien travail « Sillage ») : fermer ou résoudre le conflit sur `.gitignore`.
+- [ ] Faire relire les questions préparées par un commercial senior.
+
+## 10. Archive : API RAG du 12/11
+
+L'API « nom du client → 3 questions » (RAG avec `nomic-embed-text`, `qwen2.5:1.5b`, ChromaDB, mise en ligne par ngrok) est documentée dans le dépôt `Amir239278/Gr03-Marvels-MD4`, branche `Amir`, et dans `LIVRABLE_DATA_G03.md`. Résultat : 29/30 cas réussis, format respecté 5/6 en V2, durée médiane 34 s.
