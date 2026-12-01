@@ -7,4 +7,5 @@ pydantic==2.14.3
 uvicorn==0.54.0
 httpx==0.28.1       # TestClient de FastAPI, pour les tests de l'API
 pytest==9.2.0
+jsonschema==4.26.0  # validation du schéma des signaux (data/tests/test_schema_signaux.py)
 duckdb==2.0.0       # scripts d'extraction de data/signaux (Open Food Facts)
