@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="900" viewBox="0 0 1480 900" font-family="DejaVu Sans, Arial, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker><marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fbf"/></marker><marker id="pl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a8a8a"/></marker></defs>
+<rect width="1480" height="900" fill="#fff"/>
+<text x="20" y="22.0" font-size="17" fill="#222" font-weight="bold" text-anchor="start" dominant-baseline="middle">Opportunity Radar (G03) : architecture Data / IA, état au 01/12/2026</text>
+<rect x="20" y="50" width="250" height="770" rx="10" fill="#fafafa" stroke="#e2e2e2"/>
+<text x="145.0" y="72.0" font-size="14" fill="#444" font-weight="bold" text-anchor="middle" dominant-baseline="middle">Interface</text>
+<rect x="300" y="50" width="250" height="770" rx="10" fill="#fafafa" stroke="#e2e2e2"/>
+<text x="425.0" y="72.0" font-size="14" fill="#444" font-weight="bold" text-anchor="middle" dominant-baseline="middle">API</text>
+<rect x="580" y="50" width="300" height="770" rx="10" fill="#fafafa" stroke="#e2e2e2"/>
+<text x="730.0" y="72.0" font-size="14" fill="#444" font-weight="bold" text-anchor="middle" dominant-baseline="middle">Traitement Data / IA</text>
+<rect x="910" y="50" width="250" height="770" rx="10" fill="#fafafa" stroke="#e2e2e2"/>
+<text x="1035.0" y="72.0" font-size="14" fill="#444" font-weight="bold" text-anchor="middle" dominant-baseline="middle">Stockage</text>
+<rect x="1190" y="50" width="270" height="770" rx="10" fill="#fafafa" stroke="#e2e2e2"/>
+<text x="1325.0" y="72.0" font-size="14" fill="#444" font-weight="bold" text-anchor="middle" dominant-baseline="middle">Services externes</text>
+<rect x="35.0" y="129.0" width="220" height="62" rx="8" fill="#eef4ff" stroke="#1f5fbf" stroke-width="1.6"/>
+<text x="145" y="152.2" font-size="13" fill="#222" font-weight="normal" text-anchor="middle" dominant-baseline="middle">Swagger de l'API v2</text>
+<text x="145" y="167.8" font-size="13" fill="#222" font-weight="normal" text-anchor="middle" dominant-baseline="middle">(tester les routes)</text>
+<rect x="35.0" y="399.0" width="220" height="62" rx="8" fill="#fff" stroke="#555" stroke-width="1.6"/>
+<text x="145" y="422.2" font-size="13" fill="#222" font-weight="normal" text-anchor="middle" dominant-baseline="middle">Application Next.js</text>
+<text x="145" y="437.8" font-size="13" fill="#222" font-weight="normal" text-anchor="middle" dominant-baseline="middle">Vercel (équipe Tech)</text>
+<rect x="35.0" y="529.0" width="220" height="62" rx="8" fill="#fff" stroke="#555" stroke-width="1.6"/>
+<text x="145" y="560.0" font-size="13" fill="#222" font-weight="normal" text-anchor="middle" dominant-baseline="middle">Swagger de l'API RAG</text>
+<rect x="35.0" y="669.0" width="220" height="62" rx="8" fill="#f6f6f6" stroke="#8a8a8a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="145" y="700.0" font-size="13" fill="#666" font-weight="normal" text-anchor="middle" dominant-baseline="middle">Widget Salesforce</text>
+<rect x="315.0" y="129.0" width="220" height="62" rx="8" fill="#eef4ff" stroke="#1f5fbf" stroke-width="1.6"/>
+<text x="425" y="152.2" font-size="13" fill="#222" font-weight="normal" text-anchor="middle" dominant-baseline="middle">API v2 (FastAPI)</text>
+<text x="425" y="167.8" font-size="13" fill="#222" font-weight="normal" text-anchor="middle" dominant-baseline="middle">data/api, port 8001</text>
+<rect x="315.0" y="529.0" width="220" height="62" rx="8" fill="#fff" stroke="#555" stroke-width="1.6"/>
+<text x="425" y="552.2" font-size="13" fill="#222" font-weight="normal" text-anchor="middle" dominant-baseline="middle">API RAG (FastAPI)</text>
+<text x="425" y="567.8" font-size="13" fill="#222" font-weight="normal" text-anchor="middle" dominant-baseline="middle">dépôt d'Amir</text>
+<rect x="315.0" y="729.0" width="220" height="62" rx="8" fill="#f6f6f6" stroke="#8a8a8a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="425" y="752.2" font-size="13" fill="#666" font-weight="normal" text-anchor="middle" dominant-baseline="middle">Back en ligne</text>
+<text x="425" y="767.8" font-size="13" fill="#666" font-weight="normal" text-anchor="middle" dominant-baseline="middle">Render</text>
+<rect x="595.0" y="129.0" width="270" height="62" rx="8" fill="#fff" stroke="#555" stroke-width="1.6"/>
+<text x="730" y="152.2" font-size="13" fill="#222" font-weight="normal" text-anchor="middle" dominant-baseline="middle">Compte rendu</text>
+<text x="730" y="167.8" font-size="13" fill="#222" font-weight="normal" text-anchor="middle" dominant-baseline="middle">rules_v1 (règles) ou llm_v2 (modèle)</text>
+<rect x="595.0" y="299.0" width="270" height="62" rx="8" fill="#fff" stroke="#555" stroke-width="1.6"/>
+<text x="730" y="322.2" font-size="13" fill="#222" font-weight="normal" text-anchor="middle" dominant-baseline="middle">generer_demo_v2.py + detection.py</text>
+<text x="730" y="337.8" font-size="13" fill="#222" font-weight="normal" text-anchor="middle" dominant-baseline="middle">6 règles, lancé AVANT les demandes</text>
+<rect x="595.0" y="529.0" width="270" height="62" rx="8" fill="#fff" stroke="#555" stroke-width="1.6"/>
+<text x="730" y="552.2" font-size="13" fill="#222" font-weight="normal" text-anchor="middle" dominant-baseline="middle">RAG : recherche des 6 sections</text>
+<text x="730" y="567.8" font-size="13" fill="#222" font-weight="normal" text-anchor="middle" dominant-baseline="middle">de la fiche, puis 3 questions</text>
+<rect x="595.0" y="649.0" width="270" height="62" rx="8" fill="#f6f6f6" stroke="#8a8a8a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="730" y="672.2" font-size="13" fill="#666" font-weight="normal" text-anchor="middle" dominant-baseline="middle">precalculer.py</text>
+<text x="730" y="687.8" font-size="13" fill="#666" font-weight="normal" text-anchor="middle" dominant-baseline="middle">pré-génération + relecture</text>
+<path d="M925.0,304.0 A110.0,9 0 0 1 1145.0,304.0 V356.0 A110.0,9 0 0 1 925.0,356.0 Z" fill="#eef4ff" stroke="#555" stroke-width="1.6"/>
+<path d="M925.0,304.0 A110.0,9 0 0 0 1145.0,304.0" fill="none" stroke="#555" stroke-width="1.6"/>
+<text x="1035" y="327.2" font-size="13" fill="#222" font-weight="normal" text-anchor="middle" dominant-baseline="middle">Fichiers JSON</text>
+<text x="1035" y="342.8" font-size="13" fill="#222" font-weight="normal" text-anchor="middle" dominant-baseline="middle">data/demo_v2</text>
+<path d="M925.0,534.0 A110.0,9 0 0 1 1145.0,534.0 V586.0 A110.0,9 0 0 1 925.0,586.0 Z" fill="#eef4ff" stroke="#555" stroke-width="1.6"/>
+<path d="M925.0,534.0 A110.0,9 0 0 0 1145.0,534.0" fill="none" stroke="#555" stroke-width="1.6"/>
+<text x="1035" y="557.2" font-size="13" fill="#222" font-weight="normal" text-anchor="middle" dominant-baseline="middle">ChromaDB</text>
+<text x="1035" y="572.8" font-size="13" fill="#222" font-weight="normal" text-anchor="middle" dominant-baseline="middle">fiches clients</text>
+<path d="M925.0,704.0 A110.0,9 0 0 1 1145.0,704.0 V756.0 A110.0,9 0 0 1 925.0,756.0 Z" fill="#f6f6f6" stroke="#8a8a8a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<path d="M925.0,704.0 A110.0,9 0 0 0 1145.0,704.0" fill="none" stroke="#8a8a8a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="1035" y="727.2" font-size="13" fill="#666" font-weight="normal" text-anchor="middle" dominant-baseline="middle">PostgreSQL</text>
+<text x="1035" y="742.8" font-size="13" fill="#666" font-weight="normal" text-anchor="middle" dominant-baseline="middle">réponses relues, journal</text>
+<rect x="1205.0" y="369.0" width="240" height="62" rx="8" fill="#fff" stroke="#555" stroke-width="1.6"/>
+<text x="1325" y="392.2" font-size="13" fill="#222" font-weight="normal" text-anchor="middle" dominant-baseline="middle">Ollama sur le PC</text>
+<text x="1325" y="407.8" font-size="13" fill="#222" font-weight="normal" text-anchor="middle" dominant-baseline="middle">qwen2.5:1.5b · qwen2.5:3b</text>
+<path d="M255,150 L314,150" fill="none" stroke="#1f5fbf" stroke-width="2.2" marker-end="url(#ac)"/>
+<text x="285" y="118.0" font-size="11.5" fill="#1f5fbf" font-weight="bold" text-anchor="middle" dominant-baseline="middle" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">1. GET /v2/opportunities/O-01/meeting</text>
+<path d="M535,168 L898,316" fill="none" stroke="#1f5fbf" stroke-width="2.2" marker-end="url(#ac)"/>
+<text x="700" y="228.0" font-size="12" fill="#1f5fbf" font-weight="bold" text-anchor="middle" dominant-baseline="middle" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">2. lit les données de O-01</text>
+<path d="M314,174 L257,174" fill="none" stroke="#1f5fbf" stroke-width="2.2" marker-end="url(#ac)"/>
+<text x="285" y="206.0" font-size="11.5" fill="#1f5fbf" font-weight="bold" text-anchor="middle" dominant-baseline="middle" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">3. réponse JSON</text>
+<path d="M535,150 L593,150" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="564" y="118.0" font-size="10.5" fill="#444" font-weight="normal" text-anchor="middle" dominant-baseline="middle" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">POST /report</text>
+<path d="M865,150 L1325,150 L1325,363" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="1100" y="133.0" font-size="12" fill="#444" font-weight="normal" text-anchor="middle" dominant-baseline="middle" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">si llm_v2 (sinon règles)</text>
+<path d="M865,330 L898,330" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="882" y="352.0" font-size="11.5" fill="#444" font-weight="normal" text-anchor="middle" dominant-baseline="middle" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">écrit</text>
+<path d="M1035,366 L1035,440 L258,440" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="640" y="425.0" font-size="12" fill="#444" font-weight="normal" text-anchor="middle" dominant-baseline="middle" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">fichiers JSON envoyés à Tech</text>
+<path d="M255,560 L311,560" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="283" y="540.0" font-size="11.5" fill="#444" font-weight="normal" text-anchor="middle" dominant-baseline="middle" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">nom du client</text>
+<path d="M535,560 L593,560" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#ar)"/>
+<path d="M865,572 L921,572" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="893" y="592.0" font-size="11.5" fill="#444" font-weight="normal" text-anchor="middle" dominant-baseline="middle" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">6 extraits</text>
+<path d="M865,540 L1268,433" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="1040" y="454.8" font-size="12" fill="#444" font-weight="normal" text-anchor="middle" dominant-baseline="middle" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">génère les 3 questions</text>
+<text x="1040" y="469.2" font-size="12" fill="#444" font-weight="normal" text-anchor="middle" dominant-baseline="middle" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">(34 s en moyenne)</text>
+<path d="M255,450 L285,450 L285,752 L312,752" fill="none" stroke="#8a8a8a" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#pl)"/>
+<text x="300" y="650.0" font-size="11" fill="#8a8a8a" font-weight="normal" text-anchor="start" dominant-baseline="middle" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">prévu</text>
+<path d="M255,700 L285,700" fill="none" stroke="#8a8a8a" stroke-width="1.6" stroke-dasharray="7 5"/>
+<path d="M535,762 L918,740" fill="none" stroke="#8a8a8a" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#pl)"/>
+<text x="735" y="765.0" font-size="11.5" fill="#8a8a8a" font-weight="normal" text-anchor="middle" dominant-baseline="middle" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">lit les réponses relues</text>
+<path d="M595,668 L537,585" fill="none" stroke="#8a8a8a" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#pl)"/>
+<text x="560" y="640.0" font-size="11.5" fill="#8a8a8a" font-weight="normal" text-anchor="middle" dominant-baseline="middle" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">appelle</text>
+<path d="M865,690 L918,715" fill="none" stroke="#8a8a8a" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#pl)"/>
+<text x="902" y="676.0" font-size="11" fill="#8a8a8a" font-weight="normal" text-anchor="middle" dominant-baseline="middle" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">enregistre</text>
+<line x1="30" y1="860" x2="80" y2="860" stroke="#1f5fbf" stroke-width="2.2" marker-end="url(#ac)"/>
+<text x="90" y="860.0" font-size="12.5" fill="#222" font-weight="normal" text-anchor="start" dominant-baseline="middle">1 → 3 : trajet d'une demande (préparer le rendez-vous O-01)</text>
+<line x1="520" y1="860" x2="570" y2="860" stroke="#444" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="580" y="860.0" font-size="12.5" fill="#222" font-weight="normal" text-anchor="start" dominant-baseline="middle">fonctionne aujourd'hui (vérifié)</text>
+<line x1="830" y1="860" x2="880" y2="860" stroke="#8a8a8a" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#pl)"/>
+<text x="890" y="860.0" font-size="12.5" fill="#222" font-weight="normal" text-anchor="start" dominant-baseline="middle">prévu, pas encore fait</text>
+</svg>
