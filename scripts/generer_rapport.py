@@ -127,7 +127,7 @@ s += [Paragraph("E5. Tableau de bord final", H1),
              ["Fichiers publiés", "docs/ et scripts/ uniquement, ajoutés un par un ; jamais .env, .venv, chroma_db, clé d'API ou token ngrok"],
              ["Fusion", "Pull request vers main, relue par Ossama avant « Merge », prévue le 27/11"]], [4, 13]),
       Paragraph("Limites", H1),
-      Paragraph("• Données fictives : les chiffres des KPI montrent la forme du tableau de bord, pas un résultat.<br/>• Petit nombre de cas (30) ; une seule mesure documentée pour le modèle de référence à ce jour.<br/>• Les questions de l'IA ne sont pas encore relues par un commercial senior ; environ la moitié sont utilisables telles quelles d'après la fiche de travail d'Amir.<br/>• PepsiCo, Danone et Nestlé sont des marques réelles : les contenus sont inventés.", P)]
+      Paragraph("• Données fictives : les chiffres des KPI montrent la forme du tableau de bord, pas un résultat.<br/>• Petit nombre de cas (30) ; une seule mesure documentée pour le modèle de référence à ce jour.<br/>• Les questions de l'IA ne sont pas encore relues par un commercial senior ; environ la moitié sont utilisables telles quelles d'après la fiche de travail d'Amir.<br/>• Tous les clients sont fictifs (Client A, B, C).", P)]
 
 def foot(c, d):
     c.saveState(); c.setFont(FONT, 7.5); c.setFillColor(G)

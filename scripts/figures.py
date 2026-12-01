@@ -46,7 +46,7 @@ fig.tight_layout(rect=(0, 0.04, 1, 0.92)); fig.savefig(OUT / "KPI_maquette_ficti
 
 # G3 – durée de génération par client (colonne « Durée » de docs/evaluation.md, « Détail : génération »)
 dur = [("Maison Nova Drinks", 50), ("Nordic Food Industries", 34), ("Alimenta Distribution", 32),
-       ("PepsiCo", 41), ("Danone", 34), ("Nestlé", 33)]
+       ("Client A (fictif)", 41), ("Client B (fictif)", 34), ("Client C (fictif)", 33)]
 fig, ax = plt.subplots(figsize=(8, 4))
 ax.barh([d[0] for d in dur][::-1], [d[1] for d in dur][::-1], color=B)
 for i, (_, v) in enumerate(dur[::-1]): ax.text(v + 0.7, i, f"{v} s", va="center", bbox=dict(facecolor="white", edgecolor="none", pad=1))
