@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "data/schema/signal.schema.json",
+  "title": "Signal unifié",
+  "description": "Format commun d'un signal, quelle que soit sa source (API V1, demo_v2, et plus tard les sources externes). Codes en anglais, libellés français dans vocabulaire_signaux.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "origine", "id_origine", "opportunity_id", "client_id", "description", "source_type",
+               "source_date", "confidence", "evidence_type", "category", "is_real_source", "source_ref", "collected_at"],
+  "properties": {
+    "id":             {"type": "string", "description": "Identifiant unique : <origine>:<id d'origine>"},
+    "origine":        {"enum": ["api_v1", "demo_v2"], "description": "Fichier d'où vient le signal"},
+    "id_origine":     {"type": "string"},
+    "opportunity_id": {"type": ["string", "null"]},
+    "client_id":      {"type": ["string", "null"], "description": "Id de ia/donnees/clients.json ; null pour un signal de marché (sans client)"},
+    "description":    {"type": "string", "minLength": 1},
+    "source_type":    {"enum": ["meeting_report", "client_request", "project_history", "project_followup",
+                                "market_trend", "commodity_price", "company_report", "regulation"]},
+    "source_date":    {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "confidence":     {"enum": ["low", "medium", "high"]},
+    "evidence_type":  {"enum": ["fact", "hypothesis"]},
+    "category":       {"type": ["string", "null"]},
+    "is_real_source": {"type": "boolean"},
+    "source_ref":     {"type": ["string", "null"]},
+    "collected_at":   {"type": ["string", "null"], "description": "Date de collecte (sources externes) ; null pour les données écrites par l'équipe"}
+  }
+}

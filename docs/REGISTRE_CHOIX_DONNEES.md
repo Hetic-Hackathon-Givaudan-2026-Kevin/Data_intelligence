@@ -1,6 +1,6 @@
 # Registre des choix de données – Opportunity Radar (G03)
 
-Mis à jour le 2026-11-30. Généré par `data/registre/registre_choix.py` : ne pas modifier à la main.
+Mis à jour le 2026-12-01. Généré par `data/registre/registre_choix.py` : ne pas modifier à la main.
 
 Pour chaque donnée : d'où elle vient, pourquoi elle a été choisie, ce qui a été écarté et pourquoi, la preuve dans le dépôt, et ses limites. Complète `docs/TRACABILITE.md`, qui dit d'où vient chaque résultat de l'outil.
 
@@ -43,6 +43,8 @@ Pour chaque donnée : d'où elle vient, pourquoi elle a été choisie, ce qui a 
 | [D-18](#d-18) | Modèles | Plan B : questions préparées et relues | Choix de méthode ou d'outil | en place |
 | [D-19](#d-19) | Évaluation | Évaluation de la détection sur 4 spécialités (24 clients) | Inventé par l'équipe | en place |
 | [D-20](#d-20) | Évaluation | Jeu de contrôle de la détection (12 clients) | Inventé par l'équipe | en place |
+| [D-21](#d-21) | Schéma | Format commun des signaux (API V1 + demo_v2) | Calculé à partir d'autres données | en place |
+| [D-22](#d-22) | Schéma | Table thèmes de marché ↔ secteurs clients | Choix de méthode ou d'outil | en place |
 
 ## D-01
 
@@ -374,3 +376,37 @@ Pour chaque donnée : d'où elle vient, pourquoi elle a été choisie, ce qui a 
 
 - **Ne garder que le jeu principal** : Son score monte mécaniquement quand on ajoute ses propres phrases aux règles
 - **Couper le jeu principal en deux** : 12 clients pour régler, c'est trop peu ; et ses phrases avaient déjà été lues
+
+## D-21
+
+**Format commun des signaux (API V1 + demo_v2)** · Calculé à partir d'autres données · statut : en place
+
+| | |
+|---|---|
+| D'où | Calculé par data/schema/normaliser_signaux.py à partir de ia/donnees/signals.json (18 signaux) et data/demo_v2/signals.json (11 signaux), avec la table de correspondance vocabulaire_signaux.json. |
+| Pourquoi | Les deux fichiers décrivent la même chose avec des valeurs différentes (français / anglais, avec ou sans client). Un format commun est nécessaire avant d'ajouter des sources externes, sinon chaque nouvelle source crée un 3e format. |
+| Limites | Codes en anglais (ceux de la détection), libellés français conservés. Le client des signaux de l'API V1 est déduit de leur opportunité. Le type « projet » de l'API V1 n'a pas d'équivalent dans demo_v2 (code project_followup). |
+| Fichiers | `data/schema/signal.schema.json`, `data/schema/vocabulaire_signaux.json`, `data/schema/signaux_unifies.json` |
+| Preuves | `data/schema/normaliser_signaux.py`, `data/tests/test_schema_signaux.py` |
+
+Écarté :
+
+- **Réécrire les deux fichiers d'origine dans un seul format** : Casse l'API de Kevin (ia/main.py lit les valeurs françaises) et la détection (règles écrites en anglais)
+- **Garder deux formats séparés** : Chaque nouveau traitement devrait gérer les deux ; les signaux de l'API V1 n'ont pas de client
+
+## D-22
+
+**Table thèmes de marché ↔ secteurs clients** · Choix de méthode ou d'outil · statut : en place
+
+| | |
+|---|---|
+| D'où | Écrite par l'équipe Data le 01/12/2026 à partir des 5 signaux de marché de demo_v2 et des 11 secteurs de ia/donnees/clients.json. |
+| Pourquoi | Un signal externe (article, tendance, prix) parle d'un thème, pas d'un client. Sans cette table, il ne peut être relié à aucun client et ne sert pas au copilote. |
+| Limites | Liens thème → secteur choisis par l'équipe, à faire valider par un commercial. Reconnaissance par mots-clés : simple et explicable, mais rate les formulations non prévues. Deux thèmes (réduction du sucre, parfums et cosmétique) n'ont encore aucun signal : c'est la cible de l'enrichissement. |
+| Fichiers | `data/referentiels/themes_secteurs.json` |
+| Preuves | `data/referentiels/themes.py`, `data/tests/test_schema_signaux.py` |
+
+Écarté :
+
+- **Relier chaque signal externe à un client à la main** : Impossible à tenir dès qu'on collecte des dizaines d'articles
+- **Demander à un modèle d'IA de deviner le client** : Pas vérifiable, et risque d'inventer un lien
