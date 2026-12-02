@@ -13,10 +13,9 @@ Données fictives. Les chiffres viennent de `docs/evaluation.md`.
 Sans schéma imposé, le format est respecté 0 fois sur 6 ; avec, 5 fois sur 6.
 
 ## E4. Comparaison des modèles
-<!-- À ajouter après les mesures de l'étape E4 (retirer ces balises) :
 ![Durée et cas réussis par modèle](figures/E4_benchmark_modeles.png)
-Une phrase : quel modèle est le meilleur, à quel prix en temps. -->
-*Mesures en cours : voir `benchmark_llm.md`.*
+
+Sur ces trois passages, qwen2.5:1.5b réussit 29/30 cas à chaque fois et sa médiane des durées par passage est de 31 s ; gemma2:2b réussit en moyenne 28/30 cas et sa médiane est de 65 s.
 
 ## E3. KPI du pilote (maquette fictive)
 ![Maquette fictive des 4 KPI](figures/KPI_maquette_fictif.png)
@@ -30,5 +29,5 @@ Environ 30 à 50 secondes par client (médiane 34 s) : on prépare la veille, pa
 
 ## Limites
 - Données fictives, aucune connexion aux systèmes réels.
-- Petit nombre de cas (30) et une seule mesure pour le modèle de référence à ce jour.
+- Petit échantillon : 30 cas et trois passages par modèle ; ces résultats ne sont pas généralisables.
 - Pas encore de relecture des questions par un commercial.
