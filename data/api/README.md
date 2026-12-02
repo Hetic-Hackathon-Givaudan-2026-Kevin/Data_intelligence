@@ -86,6 +86,36 @@ Règles V1 (sans LLM) :
   Un point de checklist inconnu, une date invalide ou un `mode` inconnu
   renvoie `422`.
 
+### Routes GOR V3 (`/gor/v1`, `data/api/gor_v1.py`)
+
+Elles **lisent** les données GOR d'Amir (DATA V3) dans le dépôt app-hackathon,
+`web/data/gor` (accounts, contacts, projects, signals, evidence, opportunities,
+opportunity_accounts, opportunity_evidence, preparations), sans les copier ni
+les modifier. Les fichiers sont lus au premier appel : relancer l'API après un
+`pnpm run gor:build`. Les identifiants sont exacts (`ACC-001`, `OPP-002`,
+`PREP-002`, `USER-002`).
+
+| Variable | Défaut | Rôle |
+| --- | --- | --- |
+| `GOR_DATA_DIR` | recherche automatique | Dossier `app-hackathon/web/data/gor`. Si elle est définie, seul ce dossier est essayé ; sinon l'API cherche `app-hackathon/web/data/gor` à côté du dépôt Data_intelligence (même logique que `data/gor/controle_data_v3.py`) |
+
+Si les fichiers sont introuvables, les routes `/gor/v1` répondent `503` avec
+un message clair ; le reste de l'API marche.
+
+| Méthode | Route | Rôle |
+| --- | --- | --- |
+| GET | `/gor/v1/sante` | Dossier lu (fin du chemin), nombre de comptes, pistes et briefs, `donnees_simulees` (toutes les lignes ont `is_simulated = true`) |
+| GET | `/gor/v1/accounts?account_type=` | Liste courte des comptes ; `account_type` = `CUSTOMER` ou `PROSPECT` (autre valeur : `422`) |
+| GET | `/gor/v1/accounts/{account_id}` | Le compte, ses projets, ses signaux et les identifiants de ses pistes ; `404` « compte inconnu » |
+| GET | `/gor/v1/accounts/{account_id}/contacts?user_id=` | Contacts actifs et autorisés, seulement pour le commercial du compte (`account_owner_id`), sinon `403` |
+| GET | `/gor/v1/opportunities?scenario_type=&user_id=` | Liste courte des pistes (`relevance_level`, `evidence_strength_level`, `account_ids`) ; `user_id` garde les pistes dont un compte visé appartient à ce commercial |
+| GET | `/gor/v1/opportunities/{opportunity_id}` | La piste, ses comptes et ses preuves détaillées (`opportunity_evidence` relié à `evidence.json`) ; `404` si inconnue |
+| GET | `/gor/v1/opportunities/{opportunity_id}/accounts` | Comptes de la piste avec leur nom et `match_reason` ; `404` si inconnue |
+| GET | `/gor/v1/preparations/{preparation_id}?user_id=` | Le brief, seulement pour son commercial (`403` « brief réservé au commercial du compte ») ; `404` si inconnu |
+| POST | `/gor/v1/opportunities/{opportunity_id}/decision` | Décision du commercial : `user_id`, `status` (`IN_PROGRESS`, `ON_HOLD`, `REJECTED`, `CONVERTED`, DATA V3 §6.8), `action_reference` (obligatoire pour `CONVERTED`, sinon `422`), `comment` (500 caractères au plus). `403` si `user_id` n'est pas le commercial du compte visé. Gardée **en mémoire** (`enregistrement` = « en mémoire, démo uniquement ») : rien sur le disque |
+
+Les messages d'erreur ne contiennent aucune donnée d'un autre compte.
+
 ### Ollama (mode `llm_v2`)
 
 | Variable | Défaut | Rôle |
@@ -110,7 +140,7 @@ curl -X POST http://localhost:8001/questions -H "Content-Type: application/json"
 ## Tests
 
 ```bash
-pytest data/tests/test_api.py data/tests/test_api_v2.py data/tests/test_compte_rendu.py
+pytest data/tests/test_api.py data/tests/test_api_v2.py data/tests/test_compte_rendu.py data/tests/test_api_gor_v1.py
 ```
 
 ## Limites
