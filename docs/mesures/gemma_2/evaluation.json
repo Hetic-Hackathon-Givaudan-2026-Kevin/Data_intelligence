@@ -1,0 +1,333 @@
+{
+  "modele": "gemma2:2b",
+  "recherche": [
+    {
+      "requete": "Nouvelle gamme de boissons fonctionnelles",
+      "attendu": "Maison Nova Drinks",
+      "top1": true,
+      "top3": true
+    },
+    {
+      "requete": "Extension d'une gamme aromatique",
+      "attendu": "Maison Nova Drinks",
+      "top1": true,
+      "top3": true
+    },
+    {
+      "requete": "Développement d'une formulation végétale",
+      "attendu": "Nordic Food Industries",
+      "top1": true,
+      "top3": true
+    },
+    {
+      "requete": "Amélioration de la texture d'un produit",
+      "attendu": "Nordic Food Industries",
+      "top1": true,
+      "top3": true
+    },
+    {
+      "requete": "Optimisation d'une formulation existante",
+      "attendu": "Nordic Food Industries",
+      "top1": true,
+      "top3": true
+    },
+    {
+      "requete": "Nouvelle référence aromatique pour une marque de distributeur",
+      "attendu": "Alimenta Distribution",
+      "top1": true,
+      "top3": true
+    },
+    {
+      "requete": "Réduction du sucre sur une gamme de boissons",
+      "attendu": "PepsiCo",
+      "top1": true,
+      "top3": true
+    },
+    {
+      "requete": "Snacks à teneur réduite en sel",
+      "attendu": "PepsiCo",
+      "top1": true,
+      "top3": true
+    },
+    {
+      "requete": "Nouvelle saveur saisonnière pour une boisson",
+      "attendu": "PepsiCo",
+      "top1": true,
+      "top3": true
+    },
+    {
+      "requete": "Alternative végétale à un produit laitier",
+      "attendu": "Danone",
+      "top1": true,
+      "top3": true
+    },
+    {
+      "requete": "Masquage d'amertume sur une boisson enrichie en protéines",
+      "attendu": "Nestlé",
+      "top1": true,
+      "top3": true
+    },
+    {
+      "requete": "Extension de la gamme de barres protéinées",
+      "attendu": "Nestlé",
+      "top1": true,
+      "top3": true
+    }
+  ],
+  "noms": [
+    {
+      "nom": "pepsico",
+      "attendu": "PepsiCo",
+      "ok": true
+    },
+    {
+      "nom": "NESTLE",
+      "attendu": "Nestlé",
+      "ok": true
+    },
+    {
+      "nom": "nordic food",
+      "attendu": "Nordic Food Industries",
+      "ok": true
+    },
+    {
+      "nom": "Maison Nova",
+      "attendu": "Maison Nova Drinks",
+      "ok": true
+    },
+    {
+      "nom": "  danone ",
+      "attendu": "Danone",
+      "ok": true
+    },
+    {
+      "nom": "alimenta distribution",
+      "attendu": "Alimenta Distribution",
+      "ok": true
+    },
+    {
+      "nom": "Coca-Cola",
+      "attendu": "refus",
+      "ok": true
+    },
+    {
+      "nom": "Unilever",
+      "attendu": "refus",
+      "ok": true
+    },
+    {
+      "nom": "xyz",
+      "attendu": "refus",
+      "ok": true
+    },
+    {
+      "nom": "n",
+      "attendu": "refus",
+      "ok": true
+    },
+    {
+      "nom": "(vide)",
+      "attendu": "refus",
+      "ok": true
+    },
+    {
+      "nom": "Pepsi Danone",
+      "attendu": "refus",
+      "ok": true
+    }
+  ],
+  "generation": [
+    {
+      "client": "Maison Nova Drinks",
+      "v2_format": true,
+      "source": "modele",
+      "questions_du_modele": 3,
+      "v2_duree_s": 74.7,
+      "categories_distinctes": 3,
+      "sans_fuite": true,
+      "questions_ancrees": 3,
+      "questions": [
+        {
+          "question": "Quels sont les objectifs de formulation que vous souhaitez atteindre avec cette nouvelle gamme de boissons fonctionnelles, et quelles contraintes techniques et budgétaires impacteront votre choix de formulation ?",
+          "objectif": "Comprendre les objectifs de la nouvelle gamme de boissons fonctionnelles pour identifier les points de convergence avec les solutions Givaudan.",
+          "information_recherchee": "Objectifs du client",
+          "origine": "modele"
+        },
+        {
+          "question": "Avez-vous déjà défini un calendrier précis pour la mise en place de cette nouvelle gamme de boissons fonctionnelles, et si oui, quel est le délai souhaité pour la mise en marché ?",
+          "objectif": "Déterminer la viabilité de la mise en place de la nouvelle gamme de boissons fonctionnelles et l'impact sur le calendrier du client.",
+          "information_recherchee": "Calendrier",
+          "origine": "modele"
+        },
+        {
+          "question": "Quelle est la nature de vos contraintes techniques et budgétaires en matière de formulation de boissons fonctionnelles, et comment cela pourrait-il influencer le choix des arômes et des ingrédients ?",
+          "objectif": "Identifier les contraintes techniques et budgétaires pour adapter les solutions Givaudan aux besoins du client.",
+          "information_recherchee": "Contraintes budgétaires",
+          "origine": "modele"
+        }
+      ],
+      "reussi": true,
+      "v1_format": false,
+      "v1_duree_s": 24.8
+    },
+    {
+      "client": "Nordic Food Industries",
+      "v2_format": true,
+      "source": "modele",
+      "questions_du_modele": 3,
+      "v2_duree_s": 68.7,
+      "categories_distinctes": 3,
+      "sans_fuite": true,
+      "questions_ancrees": 3,
+      "questions": [
+        {
+          "question": "Dans le contexte de votre demande d'alternatives végétales, pourriez-vous nous préciser les types de produits que vous envisagez de développer ?",
+          "objectif": "Comprendre les types de produits ciblés pour la formulation végétale afin de mieux cibler les opportunités.",
+          "information_recherchee": "Besoin réel",
+          "origine": "modele"
+        },
+        {
+          "question": "En considérant l'objectif de la formulation végétale, quel est le délai souhaité pour la mise en place de cette nouvelle formulation ?",
+          "objectif": "Identifier le délai souhaité pour la mise en place de la formulation végétale afin de mieux planifier les actions et les échéances.",
+          "information_recherchee": "Calendrier",
+          "origine": "modele"
+        },
+        {
+          "question": "Avez-vous déjà une idée de la nature des contraintes techniques et budgétaires qui pourraient impacter la réalisation de la formulation végétale ?",
+          "objectif": "Comprendre les contraintes techniques et budgétaires pour adapter les propositions et les actions à la situation.",
+          "information_recherchee": "Contraintes techniques",
+          "origine": "modele"
+        }
+      ],
+      "reussi": true,
+      "v1_format": false,
+      "v1_duree_s": 22.2
+    },
+    {
+      "client": "Alimenta Distribution",
+      "v2_format": true,
+      "source": "modele",
+      "questions_du_modele": 3,
+      "v2_duree_s": 60.7,
+      "categories_distinctes": 3,
+      "sans_fuite": true,
+      "questions_ancrees": 3,
+      "questions": [
+        {
+          "question": "Selon vous, quelles sont les principales tendances de consommation qui pourraient impacter la demande de nouveaux produits aromatisés dans le secteur de la distribution alimentaire en Espagne ?",
+          "objectif": "Comprendre les tendances de consommation pertinentes pour le projet de nouvelle référence aromatique.",
+          "information_recherchee": "Objectifs du client",
+          "origine": "modele"
+        },
+        {
+          "question": "Avez-vous déjà rencontré des contraintes techniques ou budgétaires qui pourraient limiter la faisabilité d'une nouvelle référence aromatique pour votre marque de distributeur ?",
+          "objectif": "Identifier les contraintes techniques ou budgétaires potentielles qui pourraient influencer la faisabilité du projet.",
+          "information_recherchee": "Contraintes techniques",
+          "origine": "modele"
+        },
+        {
+          "question": "Quelles sont les échéances clés pour la mise en place de la nouvelle référence aromatique pour votre marque de distributeur ?",
+          "objectif": "Déterminer les échéances clés pour la mise en place du projet et s'assurer de la faisabilité du projet.",
+          "information_recherchee": "Calendrier",
+          "origine": "modele"
+        }
+      ],
+      "reussi": true,
+      "v1_format": false,
+      "v1_duree_s": 23.3
+    },
+    {
+      "client": "PepsiCo",
+      "v2_format": true,
+      "source": "modele",
+      "questions_du_modele": 3,
+      "v2_duree_s": 79.6,
+      "categories_distinctes": 3,
+      "sans_fuite": true,
+      "questions_ancrees": 3,
+      "questions": [
+        {
+          "question": "Selon vous, quel est l'objectif principal de la réduction du sucre pour PepsiCo, et comment cela pourrait-il être intégré dans la stratégie de votre client ?",
+          "objectif": "Comprendre l'objectif principal de la réduction du sucre pour PepsiCo afin de l'adapter à la stratégie du client.",
+          "information_recherchee": "Objectifs du client",
+          "origine": "modele"
+        },
+        {
+          "question": "Quels sont les contraintes techniques et budgétaires que PepsiCo doit prendre en compte pour la réalisation de la réduction du sel sur ses snacks ?",
+          "objectif": "Identifier les contraintes techniques et budgétaires pour la réalisation de la réduction du sel sur ses snacks afin de proposer des solutions adaptées.",
+          "information_recherchee": "Contraintes techniques",
+          "origine": "modele"
+        },
+        {
+          "question": "Quel est le calendrier de mise en place de la réduction du sucre sur les boissons de PepsiCo, et quels sont les échéances clés à prendre en compte ?",
+          "objectif": "Identifier le calendrier de mise en place de la réduction du sucre sur les boissons de PepsiCo afin de proposer des solutions adaptées à la timeline du client.",
+          "information_recherchee": "Calendrier",
+          "origine": "modele"
+        }
+      ],
+      "reussi": true,
+      "v1_format": false,
+      "v1_duree_s": 27.1
+    },
+    {
+      "client": "Danone",
+      "v2_format": true,
+      "source": "modele",
+      "questions_du_modele": 3,
+      "v2_duree_s": 56.1,
+      "categories_distinctes": 3,
+      "sans_fuite": true,
+      "questions_ancrees": 3,
+      "questions": [
+        {
+          "question": "Avez-vous déjà envisagé d'intégrer des alternatives végétales dans vos produits laitiers, et si oui, quel type de produits vous intéresse ?",
+          "objectif": "Identifier les types de produits laitiers que le client envisage d'adapter à des alternatives végétales.",
+          "information_recherchee": "Objectifs du client",
+          "origine": "modele"
+        },
+        {
+          "question": "Quelles sont les contraintes techniques ou budgétaires que vous rencontrez en matière de développement de nouveaux produits laitiers ?",
+          "objectif": "Comprendre les contraintes techniques et budgétaires du client pour adapter les propositions.",
+          "information_recherchee": "Contraintes budgétaires",
+          "origine": "modele"
+        },
+        {
+          "question": "Quel est votre calendrier approximatif pour la mise en place de nouveaux produits laitiers, y compris les alternatives végétales ?",
+          "objectif": "Déterminer la disponibilité du client pour la mise en place de nouveaux produits laitiers et les alternatives végétales.",
+          "information_recherchee": "Calendrier",
+          "origine": "modele"
+        }
+      ],
+      "reussi": true,
+      "v1_format": false,
+      "v1_duree_s": 19.5
+    },
+    {
+      "client": "Nestlé",
+      "v2_format": false,
+      "source": "mixte",
+      "questions_du_modele": 2,
+      "v2_duree_s": 59.3,
+      "categories_distinctes": 3,
+      "sans_fuite": true,
+      "questions_ancrees": 3,
+      "questions": [
+        {
+          "question": "Quelles contraintes techniques de formulation devez-vous respecter pour votre boisson nutritionnelle ?",
+          "objectif": "Obtenir des informations précises sur les contraintes techniques de la formulation de la boisson.",
+          "information_recherchee": "Contraintes techniques",
+          "origine": "modele"
+        },
+        {
+          "question": "Avez-vous un échéancier précis pour la mise sur le marché de la boisson nutritionnelle ?",
+          "objectif": "Déterminer le calendrier de développement et de commercialisation de la boisson nutritionnelle.",
+          "information_recherchee": "Calendrier",
+          "origine": "modele"
+        }
+      ],
+      "reussi": false,
+      "v1_format": false,
+      "v1_duree_s": 19.3
+    }
+  ]
+}

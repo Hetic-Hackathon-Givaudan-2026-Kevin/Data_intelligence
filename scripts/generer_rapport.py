@@ -95,29 +95,14 @@ s += [Paragraph("E3. KPI du pilote (3 mois)", H1),
 
 s += [Paragraph("E4. Comparaison des modèles d'IA", H1),
       Paragraph("Question du jury : « Avez-vous essayé un autre modèle ? ». Méthode : 3 passages de evaluer.py pour qwen2.5:1.5b et 3 pour gemma2:2b, Ollama ouvert, ordinateur au repos.", P), Spacer(1, 4)]
-par = {(r["modele"], r["passage"]): r for r in mes}
-lignes = []
-for m in ("qwen2.5:1.5b", "gemma2:2b"):
-    for n in ("1", "2", "3"):
-        r = par.get((m, n))
-        lignes.append([m, n] + ([r["cas_reussis_sur_30"], r["format_respecte_sur_6"], r["duree_mediane_s"]] if r else ["à mesurer"] * 3))
-s.append(table([["Modèle", "Passage", "Cas réussis sur 30", "Format respecté (V2) sur 6", "Durée médiane (s)"]] + lignes, [4, 2.5, 3.5, 4.5, 3]))
 if e4_ok:
+    s.append(table([["Modèle", "Passage", "Cas réussis sur 30", "Format respecté (V2) sur 6", "Durée médiane (s)"]] +
+                   [[r["modele"], r["passage"], r["cas_reussis_sur_30"], r["format_respecte_sur_6"], r["duree_mediane_s"]] for r in mes], [4, 2.5, 3.5, 4.5, 3]))
     s += [Spacer(1, 6), img("E4_benchmark_modeles.png", 13)]
 else:
-    s.append(Paragraph(f"{len(mes)} passage(s) sur 6 mesuré(s). Le passage qwen2.5:1.5b n°1 reprend l'évaluation du 12/11/2026 (docs/mesures/qwen_1/evaluation.md). Les autres se mesurent sur mon poste (Ollama et le dépôt Gr03-Marvels-MD4 sont nécessaires), puis : python scripts/releve_mesures.py, python scripts/benchmark_graphe.py, et relancer ce rapport.", Sm))
-
-s += [PageBreak(), Paragraph("Qualité de la détection des opportunités", H1),
-      Paragraph("Mesures réelles faites sur un jeu <b>fictif</b> de 24 clients (36 opportunités attendues, 18 pièges) par data/eval_detection/evaluer_detection.py. Ce ne sont pas les 4 KPI du pilote, qui restent une maquette fictive.", P), Spacer(1, 4),
-      table([["Indicateur", "Valeur", "Sens"],
-             ["Précision", "72 %", "Part des propositions qui sont justes (18 sur 25)"],
-             ["Rappel", "50 %", "Part des vraies opportunités trouvées (18 sur 36)"],
-             ["F1", "0,59", "Résume précision et rappel, entre 0 et 1"],
-             ["Pièges évités", "11/18", "Cas où le moteur ne propose rien, à raison"],
-             ["Statut juste", "18/18", "Sur les opportunités justes"],
-             ["Clients qui font planter le moteur", "0", "Contre 3 avant la correction"]], [5.5, 2.5, 9]),
-      Spacer(1, 6), img("G4_detection_par_specialite.png", 13), Spacer(1, 4), img("G5_detection_par_type_de_cas.png", 13),
-      Paragraph("Points forts : les besoins explicites sont trouvés à chaque fois (14/14) et les hypothèses ou signaux de marché seuls ne piègent pas le moteur. Points faibles : reformulations et vocabulaire métier (1 cas sur 15), négations (0/4).", P), PageBreak()]
+    s.append(table([["Modèle", "Passage", "Cas réussis sur 30", "Format respecté (V2) sur 6", "Durée médiane (s)"]] +
+                   [[m, p, "à mesurer", "à mesurer", "à mesurer"] for m in ("qwen2.5:1.5b", "gemma2:2b") for p in (1, 2, 3)], [4, 2.5, 3.5, 4.5, 3]))
+    s.append(Paragraph("Ces 6 mesures se font sur mon poste (Ollama et le dépôt Gr03-Marvels-MD4 sont nécessaires). Ensuite : python scripts/releve_mesures.py, puis python scripts/benchmark_graphe.py, puis relancer ce rapport.", Sm))
 
 s += [Paragraph("E5. Tableau de bord final", H1),
       Paragraph("docs/TABLEAU_DE_BORD.md rassemble, dans l'ordre : G1, G2, le graphique E4, les KPI de E3 (puis G3 en complément), avec une phrase sous chaque image et 3 lignes de limites. Critère de fin : le fichier s'affiche sur GitHub avec toutes les images.", P),
@@ -127,7 +112,7 @@ s += [Paragraph("E5. Tableau de bord final", H1),
              ["Fichiers publiés", "docs/ et scripts/ uniquement, ajoutés un par un ; jamais .env, .venv, chroma_db, clé d'API ou token ngrok"],
              ["Fusion", "Pull request vers main, relue par Ossama avant « Merge », prévue le 27/11"]], [4, 13]),
       Paragraph("Limites", H1),
-      Paragraph("• Données fictives : les chiffres des KPI montrent la forme du tableau de bord, pas un résultat.<br/>• Petit nombre de cas (30) ; une seule mesure documentée pour le modèle de référence à ce jour.<br/>• Les questions de l'IA ne sont pas encore relues par un commercial senior ; environ la moitié sont utilisables telles quelles d'après la fiche de travail d'Amir.<br/>• Tous les clients sont fictifs (Client A, B, C).", P)]
+      Paragraph("• Données fictives : les chiffres des KPI montrent la forme du tableau de bord, pas un résultat.<br/>• Comparaison exploratoire sur 30 cas et trois passages par modèle, non généralisable.<br/>• Les questions de l'IA ne sont pas encore relues par un commercial senior ; environ la moitié sont utilisables telles quelles d'après la fiche de travail d'Amir.<br/>• PepsiCo, Danone et Nestlé sont des marques réelles : les contenus sont inventés.", P)]
 
 def foot(c, d):
     c.saveState(); c.setFont(FONT, 7.5); c.setFillColor(G)

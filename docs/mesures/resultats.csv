@@ -1,7 +1,7 @@
 modele,passage,cas_reussis_sur_30,format_respecte_sur_6,duree_mediane_s
-qwen2.5:1.5b,1,29,5,34
-qwen2.5:1.5b,2,,,
-qwen2.5:1.5b,3,,,
-gemma2:2b,1,,,
-gemma2:2b,2,,,
-gemma2:2b,3,,,
+gemma2:2b,1,27,3,66
+gemma2:2b,2,29,5,65
+gemma2:2b,3,28,4,64
+qwen2.5:1.5b,1,29,5,18
+qwen2.5:1.5b,2,29,5,31
+qwen2.5:1.5b,3,29,5,33

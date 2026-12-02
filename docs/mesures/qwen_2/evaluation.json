@@ -1,0 +1,333 @@
+{
+  "modele": "qwen2.5:1.5b",
+  "recherche": [
+    {
+      "requete": "Nouvelle gamme de boissons fonctionnelles",
+      "attendu": "Maison Nova Drinks",
+      "top1": true,
+      "top3": true
+    },
+    {
+      "requete": "Extension d'une gamme aromatique",
+      "attendu": "Maison Nova Drinks",
+      "top1": true,
+      "top3": true
+    },
+    {
+      "requete": "Développement d'une formulation végétale",
+      "attendu": "Nordic Food Industries",
+      "top1": true,
+      "top3": true
+    },
+    {
+      "requete": "Amélioration de la texture d'un produit",
+      "attendu": "Nordic Food Industries",
+      "top1": true,
+      "top3": true
+    },
+    {
+      "requete": "Optimisation d'une formulation existante",
+      "attendu": "Nordic Food Industries",
+      "top1": true,
+      "top3": true
+    },
+    {
+      "requete": "Nouvelle référence aromatique pour une marque de distributeur",
+      "attendu": "Alimenta Distribution",
+      "top1": true,
+      "top3": true
+    },
+    {
+      "requete": "Réduction du sucre sur une gamme de boissons",
+      "attendu": "PepsiCo",
+      "top1": true,
+      "top3": true
+    },
+    {
+      "requete": "Snacks à teneur réduite en sel",
+      "attendu": "PepsiCo",
+      "top1": true,
+      "top3": true
+    },
+    {
+      "requete": "Nouvelle saveur saisonnière pour une boisson",
+      "attendu": "PepsiCo",
+      "top1": true,
+      "top3": true
+    },
+    {
+      "requete": "Alternative végétale à un produit laitier",
+      "attendu": "Danone",
+      "top1": true,
+      "top3": true
+    },
+    {
+      "requete": "Masquage d'amertume sur une boisson enrichie en protéines",
+      "attendu": "Nestlé",
+      "top1": true,
+      "top3": true
+    },
+    {
+      "requete": "Extension de la gamme de barres protéinées",
+      "attendu": "Nestlé",
+      "top1": true,
+      "top3": true
+    }
+  ],
+  "noms": [
+    {
+      "nom": "pepsico",
+      "attendu": "PepsiCo",
+      "ok": true
+    },
+    {
+      "nom": "NESTLE",
+      "attendu": "Nestlé",
+      "ok": true
+    },
+    {
+      "nom": "nordic food",
+      "attendu": "Nordic Food Industries",
+      "ok": true
+    },
+    {
+      "nom": "Maison Nova",
+      "attendu": "Maison Nova Drinks",
+      "ok": true
+    },
+    {
+      "nom": "  danone ",
+      "attendu": "Danone",
+      "ok": true
+    },
+    {
+      "nom": "alimenta distribution",
+      "attendu": "Alimenta Distribution",
+      "ok": true
+    },
+    {
+      "nom": "Coca-Cola",
+      "attendu": "refus",
+      "ok": true
+    },
+    {
+      "nom": "Unilever",
+      "attendu": "refus",
+      "ok": true
+    },
+    {
+      "nom": "xyz",
+      "attendu": "refus",
+      "ok": true
+    },
+    {
+      "nom": "n",
+      "attendu": "refus",
+      "ok": true
+    },
+    {
+      "nom": "(vide)",
+      "attendu": "refus",
+      "ok": true
+    },
+    {
+      "nom": "Pepsi Danone",
+      "attendu": "refus",
+      "ok": true
+    }
+  ],
+  "generation": [
+    {
+      "client": "Maison Nova Drinks",
+      "v2_format": true,
+      "source": "modele",
+      "questions_du_modele": 3,
+      "v2_duree_s": 41.3,
+      "categories_distinctes": 2,
+      "sans_fuite": true,
+      "questions_ancrees": 3,
+      "questions": [
+        {
+          "question": "Quels sont les objectifs spécifiques de la nouvelle gamme de boissons fonctionnelles que vous souhaitez explorer ?",
+          "objectif": "Identifier les besoins spécifiques de la clientèle pour une nouvelle gamme de boissons fonctionnelles.",
+          "information_recherchee": "Objectifs du client",
+          "origine": "modele"
+        },
+        {
+          "question": "Quels sont les contraintes techniques et budgétaires liées à la formulation de cette nouvelle gamme ?",
+          "objectif": "Déterminer les limites techniques et budgétaires pour la réalisation de la nouvelle gamme.",
+          "information_recherchee": "Contraintes techniques",
+          "origine": "modele"
+        },
+        {
+          "question": "Quels sont les projets existants et leur évolution dans le portefeuille de produits de votre client ?",
+          "objectif": "Vérifier l'intérêt du client pour une extension de la gamme actuelle.",
+          "information_recherchee": "Objectifs du client",
+          "origine": "modele"
+        }
+      ],
+      "reussi": true,
+      "v1_format": false,
+      "v1_duree_s": 14.1
+    },
+    {
+      "client": "Nordic Food Industries",
+      "v2_format": true,
+      "source": "modele",
+      "questions_du_modele": 3,
+      "v2_duree_s": 31.9,
+      "categories_distinctes": 3,
+      "sans_fuite": true,
+      "questions_ancrees": 3,
+      "questions": [
+        {
+          "question": "Quels sont les besoins spécifiques que vous avez identifiés pour le développement d'une nouvelle formulation végétale ?",
+          "objectif": "Identifier les besoins spécifiques pour la nouvelle formulation végétale.",
+          "information_recherchee": "Objectifs du client",
+          "origine": "modele"
+        },
+        {
+          "question": "Quel est le potentiel de cette nouvelle formulation végétale pour améliorer les performances de produits existants ?",
+          "objectif": "Identifier le potentiel de l'amélioration de la texture d'un produit existant.",
+          "information_recherchee": "Besoin réel",
+          "origine": "modele"
+        },
+        {
+          "question": "Quelles sont les contraintes budgétaires que vous avez identifiées pour ce projet ?",
+          "objectif": "Identifier les contraintes budgétaires pour le développement de la nouvelle formulation végétale.",
+          "information_recherchee": "Contraintes budgétaires",
+          "origine": "modele"
+        }
+      ],
+      "reussi": true,
+      "v1_format": false,
+      "v1_duree_s": 12.6
+    },
+    {
+      "client": "Alimenta Distribution",
+      "v2_format": true,
+      "source": "modele",
+      "questions_du_modele": 3,
+      "v2_duree_s": 28.6,
+      "categories_distinctes": 3,
+      "sans_fuite": true,
+      "questions_ancrees": 3,
+      "questions": [
+        {
+          "question": "Quelles sont les principales tendances de consommation observées dans le secteur alimentaire actuellement ?",
+          "objectif": "Identifier les tendances de consommation qui pourraient influencer la demande de nouvelles références aromatiques pour une marque de distributeur.",
+          "information_recherchee": "Besoin réel",
+          "origine": "modele"
+        },
+        {
+          "question": "Quelles sont les contraintes techniques et budgétaires spécifiques à ce projet de nouvelle référence aromatique pour une marque de distributeur ?",
+          "objectif": "Vérifier les limites techniques et budgétaires de l'opportunité pour déterminer si elle est réalisable et rentable.",
+          "information_recherchee": "Contraintes techniques",
+          "origine": "modele"
+        },
+        {
+          "question": "Quelles sont les projections de marché et les objectifs de vente pour cette marque de distributeur ?",
+          "objectif": "Vérifier si la demande potentielle est suffisante pour justifier le développement d'une nouvelle référence aromatique.",
+          "information_recherchee": "Objectifs du client",
+          "origine": "modele"
+        }
+      ],
+      "reussi": true,
+      "v1_format": false,
+      "v1_duree_s": 22.7
+    },
+    {
+      "client": "PepsiCo",
+      "v2_format": false,
+      "source": "mixte",
+      "questions_du_modele": 2,
+      "v2_duree_s": 37.6,
+      "categories_distinctes": 3,
+      "sans_fuite": true,
+      "questions_ancrees": 3,
+      "questions": [
+        {
+          "question": "Quels sont les objectifs du client pour la réduction du sucre dans la gamme de boissons ?",
+          "objectif": "Identifier les objectifs de réduction de sucre et les contraintes de goût pour évaluer la faisabilité de la réduction.",
+          "information_recherchee": "Objectifs du client",
+          "origine": "modele"
+        },
+        {
+          "question": "Quelles sont les hypothèses à vérifier concernant la tendance aux saveurs saisonnières sur le marché ?",
+          "objectif": "Vérifier si la demande d'étude sur la réduction du sel a été motivée par une tendance aux saveurs saisonnières observée sur le marché.",
+          "information_recherchee": "Besoin réel",
+          "origine": "modele"
+        }
+      ],
+      "reussi": false,
+      "v1_format": false,
+      "v1_duree_s": 14.5
+    },
+    {
+      "client": "Danone",
+      "v2_format": true,
+      "source": "modele",
+      "questions_du_modele": 3,
+      "v2_duree_s": 26.7,
+      "categories_distinctes": 3,
+      "sans_fuite": true,
+      "questions_ancrees": 3,
+      "questions": [
+        {
+          "question": "Quels sont les produits laitiers que vous envisagez d'élargir à l'avenir ?",
+          "objectif": "Identifier les produits laitiers actuels et futurs que le client envisage d'élargir.",
+          "information_recherchee": "Objectifs du client",
+          "origine": "modele"
+        },
+        {
+          "question": "Quels sont les profils aromatiques actuels que vous utilisez pour vos produits laitiers ?",
+          "objectif": "Identifier les profils aromatiques actuels utilisés pour les produits laitiers pour évaluer la pertinence d'une alternative végétale.",
+          "information_recherchee": "Besoin réel",
+          "origine": "modele"
+        },
+        {
+          "question": "Quelles sont les alternatives végétales que vous envisagez d'élargir à l'avenir ?",
+          "objectif": "Identifier les alternatives végétales envisagées pour évaluer leur pertinence et leur faisabilité.",
+          "information_recherchee": "Contraintes techniques",
+          "origine": "modele"
+        }
+      ],
+      "reussi": true,
+      "v1_format": false,
+      "v1_duree_s": 13.0
+    },
+    {
+      "client": "Nestlé",
+      "v2_format": true,
+      "source": "modele",
+      "questions_du_modele": 3,
+      "v2_duree_s": 31.0,
+      "categories_distinctes": 2,
+      "sans_fuite": true,
+      "questions_ancrees": 3,
+      "questions": [
+        {
+          "question": "Quels sont les besoins spécifiques de Nestlé dans la formulation de la boisson nutritionnelle pour masquer l'amertume des protéines ?",
+          "objectif": "Identifier les besoins spécifiques de Nestlé dans la formulation de la boisson nutritionnelle pour masquer l'amertume des protéines.",
+          "information_recherchee": "Objectifs du client",
+          "origine": "modele"
+        },
+        {
+          "question": "Quels sont les contraintes techniques de la formulation de la boisson nutritionnelle qui nécessitent une confirmation ?",
+          "objectif": "Identifier les contraintes techniques de la formulation de la boisson nutritionnelle qui nécessitent une confirmation.",
+          "information_recherchee": "Contraintes techniques",
+          "origine": "modele"
+        },
+        {
+          "question": "Quels sont les intérêts potentiels pour de nouveaux goûts exprimés en suivi de projet ?",
+          "objectif": "Identifier les intérêts potentiels pour de nouveaux goûts exprimés en suivi de projet.",
+          "information_recherchee": "Objectifs du client",
+          "origine": "modele"
+        }
+      ],
+      "reussi": true,
+      "v1_format": false,
+      "v1_duree_s": 7.0
+    }
+  ]
+}

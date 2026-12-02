@@ -1,0 +1,289 @@
+{
+  "modele": "gemma2:2b",
+  "recherche": [
+    {
+      "requete": "Nouvelle gamme de boissons fonctionnelles",
+      "attendu": "Maison Nova Drinks",
+      "top1": true,
+      "top3": true
+    },
+    {
+      "requete": "Extension d'une gamme aromatique",
+      "attendu": "Maison Nova Drinks",
+      "top1": true,
+      "top3": true
+    },
+    {
+      "requete": "Développement d'une formulation végétale",
+      "attendu": "Nordic Food Industries",
+      "top1": true,
+      "top3": true
+    },
+    {
+      "requete": "Amélioration de la texture d'un produit",
+      "attendu": "Nordic Food Industries",
+      "top1": true,
+      "top3": true
+    },
+    {
+      "requete": "Optimisation d'une formulation existante",
+      "attendu": "Nordic Food Industries",
+      "top1": true,
+      "top3": true
+    },
+    {
+      "requete": "Nouvelle référence aromatique pour une marque de distributeur",
+      "attendu": "Alimenta Distribution",
+      "top1": true,
+      "top3": true
+    },
+    {
+      "requete": "Réduction du sucre sur une gamme de boissons",
+      "attendu": "PepsiCo",
+      "top1": true,
+      "top3": true
+    },
+    {
+      "requete": "Snacks à teneur réduite en sel",
+      "attendu": "PepsiCo",
+      "top1": true,
+      "top3": true
+    },
+    {
+      "requete": "Nouvelle saveur saisonnière pour une boisson",
+      "attendu": "PepsiCo",
+      "top1": true,
+      "top3": true
+    },
+    {
+      "requete": "Alternative végétale à un produit laitier",
+      "attendu": "Danone",
+      "top1": true,
+      "top3": true
+    },
+    {
+      "requete": "Masquage d'amertume sur une boisson enrichie en protéines",
+      "attendu": "Nestlé",
+      "top1": true,
+      "top3": true
+    },
+    {
+      "requete": "Extension de la gamme de barres protéinées",
+      "attendu": "Nestlé",
+      "top1": true,
+      "top3": true
+    }
+  ],
+  "noms": [
+    {
+      "nom": "pepsico",
+      "attendu": "PepsiCo",
+      "ok": true
+    },
+    {
+      "nom": "NESTLE",
+      "attendu": "Nestlé",
+      "ok": true
+    },
+    {
+      "nom": "nordic food",
+      "attendu": "Nordic Food Industries",
+      "ok": true
+    },
+    {
+      "nom": "Maison Nova",
+      "attendu": "Maison Nova Drinks",
+      "ok": true
+    },
+    {
+      "nom": "  danone ",
+      "attendu": "Danone",
+      "ok": true
+    },
+    {
+      "nom": "alimenta distribution",
+      "attendu": "Alimenta Distribution",
+      "ok": true
+    },
+    {
+      "nom": "Coca-Cola",
+      "attendu": "refus",
+      "ok": true
+    },
+    {
+      "nom": "Unilever",
+      "attendu": "refus",
+      "ok": true
+    },
+    {
+      "nom": "xyz",
+      "attendu": "refus",
+      "ok": true
+    },
+    {
+      "nom": "n",
+      "attendu": "refus",
+      "ok": true
+    },
+    {
+      "nom": "(vide)",
+      "attendu": "refus",
+      "ok": true
+    },
+    {
+      "nom": "Pepsi Danone",
+      "attendu": "refus",
+      "ok": true
+    }
+  ],
+  "generation": [
+    {
+      "client": "Maison Nova Drinks",
+      "v2_format": true,
+      "source": "modele",
+      "questions_du_modele": 3,
+      "v2_duree_s": 70.2,
+      "categories_distinctes": 3,
+      "sans_fuite": true,
+      "questions_ancrees": 3,
+      "questions": [
+        {
+          "question": "Dans le cadre de votre projet de nouvelle gamme de boissons fonctionnelles, quels sont les objectifs que vous souhaitez atteindre avec cette innovation ?",
+          "objectif": "Comprendre les objectifs du client pour la nouvelle gamme de boissons fonctionnelles afin de déterminer la faisabilité et la pertinence de l'opportunité.",
+          "information_recherchee": "Objectifs du client",
+          "origine": "modele"
+        },
+        {
+          "question": "Quels sont les contraintes techniques que vous rencontrez actuellement en termes de formulation de vos boissons ?",
+          "objectif": "Identifier les contraintes techniques du client afin de déterminer la faisabilité de l'opportunité et de proposer des solutions adaptées.",
+          "information_recherchee": "Contraintes techniques",
+          "origine": "modele"
+        },
+        {
+          "question": "Avez-vous un calendrier précis pour la mise en place de la nouvelle gamme de boissons fonctionnelles ?",
+          "objectif": "Déterminer la faisabilité de l'opportunité en fonction du calendrier du client et proposer des solutions adaptées.",
+          "information_recherchee": "Calendrier",
+          "origine": "modele"
+        }
+      ],
+      "reussi": true,
+      "v1_format": false,
+      "v1_duree_s": 22.6
+    },
+    {
+      "client": "Nordic Food Industries",
+      "v2_format": false,
+      "source": "mixte",
+      "questions_du_modele": 1,
+      "v2_duree_s": 70.5,
+      "categories_distinctes": 3,
+      "sans_fuite": true,
+      "questions_ancrees": 3,
+      "questions": [
+        {
+          "question": "Avez-vous déjà rencontré des contraintes techniques liées à l'amélioration de la texture d'un produit ? Si oui, pourriez-vous nous en dire plus sur ces contraintes ?",
+          "objectif": "Identifier les contraintes techniques potentielles et les priorités du client.",
+          "information_recherchee": "Contraintes techniques",
+          "origine": "modele"
+        }
+      ],
+      "reussi": false,
+      "v1_format": false,
+      "v1_duree_s": 20.2
+    },
+    {
+      "client": "Alimenta Distribution",
+      "v2_format": false,
+      "source": "simule",
+      "questions_du_modele": 0,
+      "v2_duree_s": 61.1,
+      "categories_distinctes": 3,
+      "sans_fuite": true,
+      "questions_ancrees": 3,
+      "questions": [],
+      "reussi": false,
+      "v1_format": false,
+      "v1_duree_s": 22.1
+    },
+    {
+      "client": "PepsiCo",
+      "v2_format": true,
+      "source": "modele",
+      "questions_du_modele": 3,
+      "v2_duree_s": 74.7,
+      "categories_distinctes": 3,
+      "sans_fuite": true,
+      "questions_ancrees": 1,
+      "questions": [
+        {
+          "question": "Quel est l'objectif de réduction de sucre que vous souhaitez atteindre pour votre gamme de boissons, et quelles sont les contraintes techniques que vous envisagez pour la réalisation de cette réduction ?",
+          "objectif": "Comprendre les objectifs de réduction de sucre et les contraintes techniques du client pour la réalisation de la réduction.",
+          "information_recherchee": "Objectifs du client",
+          "origine": "modele"
+        },
+        {
+          "question": "Quelles sont les contraintes budgétaires que vous rencontrez pour la réalisation de vos projets, et comment ces contraintes pourraient impacter vos choix de développement ?",
+          "objectif": "Identifier les contraintes budgétaires du client pour l'optimisation des projets.",
+          "information_recherchee": "Contraintes budgétaires",
+          "origine": "modele"
+        },
+        {
+          "question": "Quel est le calendrier de mise en place de vos projets, et quelles sont les échéances clés à respecter pour chaque projet ?",
+          "objectif": "Comprendre le calendrier des projets et les échéances clés pour chaque projet.",
+          "information_recherchee": "Calendrier",
+          "origine": "modele"
+        }
+      ],
+      "reussi": true,
+      "v1_format": false,
+      "v1_duree_s": 23.7
+    },
+    {
+      "client": "Danone",
+      "v2_format": false,
+      "source": "simule",
+      "questions_du_modele": 0,
+      "v2_duree_s": 58.1,
+      "categories_distinctes": 3,
+      "sans_fuite": true,
+      "questions_ancrees": 3,
+      "questions": [],
+      "reussi": false,
+      "v1_format": false,
+      "v1_duree_s": 20.0
+    },
+    {
+      "client": "Nestlé",
+      "v2_format": true,
+      "source": "modele",
+      "questions_du_modele": 3,
+      "v2_duree_s": 57.8,
+      "categories_distinctes": 3,
+      "sans_fuite": true,
+      "questions_ancrees": 3,
+      "questions": [
+        {
+          "question": "Avez-vous déjà rencontré des difficultés pour masquer l'amertume de vos produits protéinés, et si oui, quelles solutions avez-vous envisagées ?",
+          "objectif": "Comprendre les difficultés rencontrées par le client en matière de masking de l'amertume.",
+          "information_recherchee": "Besoin réel",
+          "origine": "modele"
+        },
+        {
+          "question": "Quelles contraintes techniques de formulation devez-vous respecter pour votre boisson nutritionnelle ?",
+          "objectif": "Identifier les contraintes techniques de la formulation de la boisson nutritionnelle.",
+          "information_recherchee": "Contraintes techniques",
+          "origine": "modele"
+        },
+        {
+          "question": "Quel est le délai souhaité pour la mise en place de la solution de masking de l'amertume pour votre boisson nutritionnelle ?",
+          "objectif": "Déterminer le calendrier de mise en place de la solution de masking de l'amertume.",
+          "information_recherchee": "Calendrier",
+          "origine": "modele"
+        }
+      ],
+      "reussi": true,
+      "v1_format": false,
+      "v1_duree_s": 20.5
+    }
+  ]
+}
