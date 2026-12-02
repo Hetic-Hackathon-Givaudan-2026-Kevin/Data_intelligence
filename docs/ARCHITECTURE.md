@@ -12,7 +12,7 @@ Source modifiable : [`img/architecture_v3.svg`](img/architecture_v3.svg).
 
 | Composant | Où le trouver | État |
 |---|---|---|
-| Données GOR (DATA V3) : 30 comptes, 10 contacts, 46 projets, 3 signaux, 9 preuves, 5 relations, 6 pistes, 6 briefs, 18 tests P0 | `app-hackathon/web/data/gor` | Existe dans le jeu GOR (branche locale d'app-hackathon) |
+| Données GOR (DATA V3) : 30 comptes, 10 contacts, 46 projets, 3 signaux, 9 preuves, 5 relations, 6 pistes, 6 briefs, 18 tests P0 | `app-hackathon/web/data/gor` ; copie dans ce dépôt : `data/gor/donnees_v3/` | Existe dans le jeu GOR (branche locale d'app-hackathon) |
 | Règles : activité des projets, fraîcheur des signaux, rapprochement, pistes, briefs, tests P0 | `app-hackathon/web/scripts/gor` : `build.mjs`, `regles.mjs`, `p0.mjs` (et `briefs.mjs`) | Existe dans le jeu GOR (branche locale d'app-hackathon) |
 | Export vers l'app : FreshWave et VitaSpring ajoutés aux fichiers de l'app, 2 pistes P0 | `app-hackathon/web/data/gor/export_app.json` | Existe dans le jeu GOR (branche locale d'app-hackathon) |
 | Routes `/gor/v1` : comptes, pistes, preuves, briefs, contacts, décision de démo | `data/api/gor_v1.py` (Data_intelligence), API sur le port 8001 en local | Existe (en local, 20 tests) |
@@ -22,6 +22,18 @@ Source modifiable : [`img/architecture_v3.svg`](img/architecture_v3.svg).
 | Normalisation des identités entre Salesforce, Pegasus et Atlas | — | Cible |
 | API GOR en ligne, avec droits par utilisateur | — | Cible |
 | Panneau GOR dans Salesforce : badge, pistes, brief, décision | — | Cible |
+
+### Trajet d'une demande
+
+Exemple réel sur l'API locale (port 8001), routes de `data/api/gor_v1.py` :
+
+1. Le commercial `USER-002` (propriétaire de VitaSpring Drinks, `ACC-002`) demande ses pistes, depuis Swagger (`/docs`, section « GOR V3 ») ou depuis l'app.
+2. La demande arrive sur `GET /gor/v1/opportunities?user_id=USER-002` (fonction `lister_pistes`).
+3. `gor_v1.py` lit les fichiers JSON du jeu GOR V3 au premier appel (`_donnees` : `opportunities.json`, `opportunity_accounts.json`, `accounts.json`…), dans le dossier donné par `GOR_DATA_DIR`, sinon `app-hackathon/web/data/gor`, sinon `data/gor/donnees_v3`.
+4. Il ne garde que les pistes dont un compte visé (`opportunity_accounts.json`) a pour `account_owner_id` le commercial qui demande (`_proprietaire_d_un_compte_vise`), et renvoie `OPP-001` et `OPP-002`.
+5. `GET /gor/v1/opportunities/OPP-002` (`lire_piste`) renvoie la piste et ses preuves détaillées, dont `DOC-PRJ-001` : `source_system` `PEGASUS`, `source_record_id` `PEG-001`.
+6. `GET /gor/v1/preparations/PREP-002?user_id=USER-002` (`lire_brief`) renvoie le brief. Pour un autre commercial (`USER-004`), la réponse est `403` « brief réservé au commercial du compte ».
+7. `POST /gor/v1/opportunities/OPP-002/decision` (`decider`) enregistre la décision du commercial (statut, référence d'action) dans une liste **en mémoire** (`DECISIONS`), perdue à l'arrêt de l'API. Cible : un journal `AuditEvent` en base, avec l'identité issue de la connexion Salesforce.
 
 ## Prototype v2 (état au 01/12)
 

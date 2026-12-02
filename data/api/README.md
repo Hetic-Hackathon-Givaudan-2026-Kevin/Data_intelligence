@@ -97,7 +97,7 @@ les modifier. Les fichiers sont lus au premier appel : relancer l'API après un
 
 | Variable | Défaut | Rôle |
 | --- | --- | --- |
-| `GOR_DATA_DIR` | recherche automatique | Dossier `app-hackathon/web/data/gor`. Si elle est définie, seul ce dossier est essayé ; sinon l'API cherche `app-hackathon/web/data/gor` à côté du dépôt Data_intelligence (même logique que `data/gor/controle_data_v3.py`) |
+| `GOR_DATA_DIR` | recherche automatique | Dossier des données GOR V3, facultatif. Ordre de recherche : 1. `GOR_DATA_DIR` si elle est définie (seul ce dossier est essayé) ; 2. sinon `app-hackathon/web/data/gor` à côté du dépôt Data_intelligence ; 3. sinon `data/gor/donnees_v3`, la copie rangée dans ce dépôt. Même logique dans `data/gor/controle_data_v3.py`. `/gor/v1/sante` dit quel dossier est lu |
 
 Si les fichiers sont introuvables, les routes `/gor/v1` répondent `503` avec
 un message clair ; le reste de l'API marche.
@@ -152,3 +152,14 @@ pytest data/tests/test_api.py data/tests/test_api_v2.py data/tests/test_compte_r
   ils reformulent les données, ils n'en inventent pas. En llm_v2, le garde-fou
   écarte ou marque `to_verify` ce qui n'est pas dans les notes, mais
   l'attribution d'une phrase à un point peut être fausse (voir le banc d'essai).
+
+### Ce qui ne marche pas encore (routes `/gor/v1`)
+
+- **Pas d'authentification :** l'API croit le `user_id` envoyé dans la demande. N'importe qui peut se présenter comme un commercial et lire ses briefs et ses contacts. Dans la cible, l'identité viendrait de la connexion Salesforce.
+- **Décisions en mémoire seulement :** `POST /gor/v1/opportunities/{id}/decision` garde la décision dans une liste (`DECISIONS`), perdue au redémarrage de l'API.
+- **Journal `AuditEvent` non fait :** aucune trace durable des accès ni des décisions (spec GOR V3 §7.1).
+- **Signaux sans URL :** SIG-003, SIG-004 et SIG-005 n'ont pas de `source_url` ; la piste OPP-004 repose donc seulement sur un signal non vérifiable, ce que le spec GOR V3 §8.5 interdit (`docs/CONTROLE_DATA_V3.md`).
+- **CORS ouvert à toutes les origines** (`allow_origins=["*"]` dans `main.py`) : dans la cible, seules l'app et le panneau Salesforce seraient autorisés.
+- **API seulement en local** (port 8001) : pas encore hébergée en ligne.
+- **Panneau Salesforce non fait :** les pistes et les briefs ne s'affichent que dans Swagger et dans l'app Next.js.
+- **Jeu GOR pas encore poussé dans app-hackathon :** il n'existe que dans une branche locale ; la copie `data/gor/donnees_v3/` permet de faire tourner les routes sans lui.
