@@ -1,0 +1,8 @@
+account_id;account_name;account_situation;relationship_status;country;industry;sub_industry;product_categories;account_owner_id;account_owner_name;commercial_region;gor_role;project_ids_and_statuses
+ACC-001;FreshWave Beverages;SUCCESSFUL_PROJECT_CUSTOMER;ACTIVE;France;Beverages;Functional drinks;Functional drinks | fruit beverages;USER-001;Sophie Martin;Western Europe;SOURCE_ACCOUNT;PRJ-001:SUCCESSFUL
+ACC-002;VitaSpring Drinks;BLOCKED_PROJECT_CUSTOMER;ACTIVE;Belgique;Beverages;Functional drinks;Functional drinks | wellness beverages;USER-002;Thomas Bernard;Western Europe;TARGET_ACCOUNT;PRJ-002:BLOCKED
+ACC-004;PureHome Care;DORMANT_CUSTOMER;INACTIVE;Allemagne;Home Care;Household cleaning products;Laundry care | surface cleaners;USER-004;Marc Petit;Central Europe;REACTIVATION_TARGET;PRJ-004:SUSPENDED
+ACC-006;Animalia Foods;SUCCESSFUL_PROJECT_CUSTOMER;ACTIVE;France;Animal Nutrition;Pet food;Dry pet food | pet treats;USER-006;Émilie Laurent;Western Europe;SOURCE_ACCOUNT;PRJ-006:SUCCESSFUL
+ACC-007;DermaNova Laboratories;SUCCESSFUL_PROJECT_CUSTOMER;ACTIVE;Suisse;Personal Care;Skin care;Skin care | body care;USER-007;Nicolas Robert;Central Europe;SOURCE_ACCOUNT;PRJ-007:SUCCESSFUL
+ACC-008;GreenBite Foods;BLOCKED_PROJECT_CUSTOMER;ACTIVE;Espagne;Food;Plant-based food;Plant-based products | meat alternatives;USER-008;Laura Garcia;Southern Europe;TARGET_ACCOUNT;PRJ-008:BLOCKED
+ACC-009;BluePeak Refreshments;ACTIVE_CUSTOMER;ACTIVE;Royaume-Uni;Beverages;Soft drinks;Soft drinks | flavoured water;USER-009;James Wilson;Northern Europe;ADDITIONAL_TARGET;Aucun projet fourni

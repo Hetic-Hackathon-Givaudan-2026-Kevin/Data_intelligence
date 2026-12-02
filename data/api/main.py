@@ -205,6 +205,7 @@ app.openapi_tags += [
     {"name": "V2 – Portefeuille", "description": "Doc v2 : tableau de bord, portefeuille et fiche client."},
     {"name": "V2 – Opportunités", "description": "Doc v2 : détail d'une opportunité et justification."},
     {"name": "V2 – Meeting Copilot", "description": "Doc v2 : préparation du RDV et compte rendu (V1, par modèle)."},
+    {"name": "V3 – GOR", "description": "Démo GOR V3 : recommandations explicables et briefs déterministes."},
 ]
 
 
@@ -458,3 +459,43 @@ def compte_rendu_v2(demande: DemandeCompteRendu,
         f"M-{len(RDV_V2) + 1:02d}", opp, CLIENTS_V2[opp["client_id"]], CONTEXTES_RDV[opp["id"]], _signaux(opp["id"]),
         jour.isoformat(), notes=demande.notes, reponses={r.information_sought: r.answer for r in demande.answers},
         coches=demande.collected_points, mode=mode)
+
+
+# V3 GOR uses a fictional reference dataset; real source permissions are not available here.
+sys.path.insert(0, str(DATA))
+from gor.engine import build_recommendations as _build_gor_recommendations  # noqa: E402
+from gor.engine import load_dataset as _load_gor_dataset  # noqa: E402
+from gor.engine import recommendation_brief as _gor_recommendation_brief  # noqa: E402
+
+GOR_DATASET = _load_gor_dataset()
+GOR_RECOMMENDATIONS = _build_gor_recommendations(GOR_DATASET, date(2026, 12, 2))
+GOR_RECOMMENDATIONS_BY_ID = {item["opportunity_id"]: item for item in GOR_RECOMMENDATIONS}
+GOR_ACCOUNTS = {item["account_id"] for item in GOR_DATASET["accounts"]}
+
+
+@app.get("/v3/gor/recommendations", tags=["V3 – GOR"], summary="Pistes GOR V3 de démonstration")
+def lister_recommandations_gor_v3():
+    """Liste les pistes démonstratives; les données et sources sont fictives."""
+    return GOR_RECOMMENDATIONS
+
+
+@app.get("/v3/gor/recommendations/{opportunity_id}", tags=["V3 – GOR"],
+         summary="Détail d'une piste GOR V3")
+def lire_recommandation_gor_v3(opportunity_id: str):
+    recommendation = GOR_RECOMMENDATIONS_BY_ID.get(opportunity_id)
+    if recommendation is None:
+        raise HTTPException(status_code=404, detail="Piste GOR inconnue")
+    return recommendation
+
+
+@app.get("/v3/gor/recommendations/{opportunity_id}/brief", tags=["V3 – GOR"],
+         summary="Brief commercial GOR V3 sourcé")
+def brief_gor_v3(opportunity_id: str, account_id: str = Query(...)):
+    recommendation = GOR_RECOMMENDATIONS_BY_ID.get(opportunity_id)
+    if recommendation is None:
+        raise HTTPException(status_code=404, detail="Piste GOR inconnue")
+    if account_id not in GOR_ACCOUNTS:
+        raise HTTPException(status_code=404, detail="Compte GOR inconnu")
+    if account_id != recommendation["target_account_id"]:
+        raise HTTPException(status_code=422, detail="Le compte ne correspond pas à la piste sélectionnée")
+    return _gor_recommendation_brief(recommendation, GOR_DATASET)
