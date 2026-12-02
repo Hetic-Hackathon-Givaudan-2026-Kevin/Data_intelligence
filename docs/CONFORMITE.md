@@ -57,7 +57,15 @@ Ce document répond à la question : **avons-nous le droit d'utiliser ces donné
 | Remplacer les vraies marques par des noms inventés dans la démo en ligne (comme `demo_v2`) | Plus aucun risque de confusion | Un peu de travail : fiches, base ChromaDB, réponses pré-générées à refaire |
 | Garder les noms, avec un bandeau « données fictives » visible sur chaque écran | Rien à changer dans les données | Le risque reste si une capture d'écran circule sans le bandeau |
 
-**Mise à jour du 02/12.** Le jeu de référence de la V3 (document « GOR — Réponses DATA », 10 comptes) n'utilise que des noms inventés : FreshWave Beverages, VitaSpring Drinks, etc. C'est lui qu'il faut utiliser pour la démo en ligne : la question des vraies marques ne se pose plus pour la V3. Elle reste ouverte pour les anciennes fiches de `ia/donnees/`.
+**Mise à jour du 02/12 : données GOR d'Amir (`app-hackathon/web/data/gor`).** C'est ce jeu qu'il faut utiliser pour la démo. Ses 30 noms de comptes sont inventés pour la démo, mais certains ressemblent à des marques existantes (repéré par lecture, sans vérification juridique) :
+
+| Nom de compte | Ressemblance | Risque |
+|---|---|---|
+| Lumea Skin | Proche de Philips Lumea (appareils d'épilation), secteur voisin | À renommer en priorité |
+| FreshWave Beverages, Brisa Cuidado Personal, Animalia Foods | Noms déjà portés par des marques ou organisations d'autres secteurs | Faible |
+| DermaNova Laboratories, Kaveri Dairy Foods, Dar Al Oud Parfums, EcoLiving Products | Noms courants, sans doute portés par de petites entreprises | Faible |
+
+Le jeu appartient à Amir : le renommage lui est demandé avant toute diffusion hors de l'équipe. La question des vraies marques reste aussi ouverte pour les anciennes fiches de `ia/donnees/`.
 
 ## 4. Modèles et logiciels
 
@@ -125,7 +133,7 @@ C'est une piste, pas une preuve de conformité : la Commission a publié des lig
 - **« Avez-vous le droit d'utiliser ces sources ? »** Oui, on a vérifié la licence de chacune, et refusé celles qui interdisent l'usage commercial ou n'ont pas de licence claire.
 - **« Et les données personnelles ? »** Aucune donnée réelle : les noms de commerciaux et de contacts du jeu V3 sont inventés. En production, les contacts seraient des données personnelles : on n'afficherait que ceux que le commercial a le droit de voir dans Salesforce, sans aucun profilage. Le journal ne garde aucun texte.
 - **« L'IA envoie-t-elle des données à l'extérieur ? »** Non. Le modèle tourne sur notre PC, et en ligne il n'y a plus de modèle : seulement des réponses générées à l'avance et relues.
-- **« Vos données GOR sont-elles réelles ? »** Non. Ce sont les données de démonstration du document Product DATA V3 et des 20 fiches existantes de l'app : toutes les lignes portent `is_simulated: true`. Un contrôle indépendant (`data/gor/controle_data_v3.py`) vérifie qu'elles disent bien ce que le Product a écrit.
+- **« Vos données GOR sont-elles réelles ? »** Non. Ce sont les données de démonstration du document Product DATA V3 et des 20 fiches existantes de l'app : toutes les lignes portent `is_simulated: true`. Un contrôle indépendant (`data/gor/controle_data_v3.py`) vérifie qu'elles disent bien ce que le Product a écrit. Les noms de comptes sont inventés, mais quelques-uns ressemblent à des marques existantes (Lumea Skin surtout) : leur renommage est demandé à Amir avant toute diffusion hors de l'équipe (section 3).
 - **« Qui voit les contacts et les briefs ? »** Seulement le commercial propriétaire du compte. Un autre commercial reçoit un refus (403), et un contact inactif ou non autorisé n'est jamais montré, ni dans l'API ni dans un brief. C'est testé (`SECURITE_LLM.md`, tests 6 et 7). Limite de la démo : l'identité du commercial est déclarée, pas vérifiée ; en production, elle viendrait de la connexion Salesforce.
 - **« Que faudrait-il pour un vrai déploiement ? »** La liste de la section 7 : hébergement en Europe, contrats avec les hébergeurs, validation du DPO, et la règle de ne pas évaluer les commerciaux avec l'outil.
 
