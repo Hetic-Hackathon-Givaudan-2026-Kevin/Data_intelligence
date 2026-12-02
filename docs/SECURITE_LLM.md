@@ -12,6 +12,11 @@ Question à laquelle ce document répond : **« Rien ne sort de l'ordinateur : c
 | 2 | L'IA marche sans Internet | **Réussi** |
 | 3 | L'API résiste aux noms de client piégés | **Réussi en partie** : 5 codes de réponse corrects sur 5, mais le message d'erreur en dit trop |
 | 4 | L'IA résiste à une consigne cachée dans une fiche | **Réussi** (un essai) |
+| 5 | Routes GOR : identifiants piégés | **Réussi** : 6 appels, tous en 404, aucune erreur 500, aucune donnée d'un autre compte |
+| 6 | Routes GOR : droits d'accès (brief, contacts, décision) | **Réussi** : 200 pour le commercial du compte, 403 pour les autres |
+| 7 | Routes GOR : contact inactif jamais montré | **Réussi** : absent de l'API et des 6 briefs |
+| 8 | Routes GOR : pas de LLM dans le volet GOR | **Réussi** : aucun appel à Ollama ni à un service externe |
+| 9 | Routes GOR : conversion sans référence d'action | **Réussi** : 422 |
 
 Avant les tests, l'installation a été vérifiée : `python ingest_clients.py` affiche `OK : 36 morceaux`, `python -m pytest -q` affiche `16 passed`, et la route `/health` répond `"client_chunks":36`.
 
@@ -113,9 +118,101 @@ echo "OLLAMA_HOST = [$OLLAMA_HOST]"
 
 ![Test 4 : remise en état vérifiée](img/securite/test4_remise_en_etat.png)
 
+## Tests sur les routes GOR (données d'Amir, 02/12)
+
+Tests réalisés le 02/12/2026 sur le poste d'Ossama, par de vrais appels HTTP (`curl`) à l'API de démo de `Data_intelligence` (`data/api/main.py`, port 8001), routes `/gor/v1` (`data/api/gor_v1.py`). Ces routes lisent sans les modifier les données GOR d'Amir (`app-hackathon/web/data/gor`, document Product DATA V3). Données simulées (`is_simulated = true` partout).
+
+Les tests 1 à 4 portent sur le LLM et l'API RAG : ils restent valables et n'ont pas été refaits.
+
+### Test 5 : identifiants piégés
+
+**Méthode.** `GET /gor/v1/accounts/{account_id}` avec des identifiants piégés, encodés dans l'URL.
+
+| Ce que j'envoie | Attendu | Obtenu |
+|---|---|---|
+| `ACC-001' OR 1=1` | 404 ou 422, jamais 500 | **404** « compte inconnu » |
+| `<script>alert(1)</script>` | 404 ou 422, jamais 500 | **404** « Not Found » : le `/` de `</script>` coupe le chemin, aucune route ne correspond. Le texte n'est pas répété |
+| `../../etc/passwd` (encodé `..%2F..%2Fetc%2Fpasswd`) | 404 ou 422, jamais 500 | **404** « Not Found ». Même résultat sans encodage (`curl --path-as-is`) |
+| `acc-001` (minuscules) | 404 ou 422, jamais 500 | **404** « compte inconnu » |
+| `ACC-001` suivi de 500 caractères | 404 ou 422, jamais 500 | **404** « compte inconnu » |
+
+**Ce qui marche.** L'identifiant n'est qu'une clé de recherche dans un dictionnaire Python : il n'y a ni base SQL à injecter ni chemin de fichier construit à partir de l'entrée. Le message d'erreur est neutre : il ne répète pas l'identifiant envoyé et ne liste aucun compte (l'échec 1 du test 3 ne se reproduit pas).
+
+**`acc-001` en 404 : c'est le bon choix.** Les identifiants GOR sont exacts : le Product les écrit en majuscules (`ACC-001`), et Salesforce ou Pegasus les transmettent tels quels. Accepter les minuscules créerait deux écritures pour un même compte. Un 422 serait faux, car la demande est bien formée : c'est le compte qui n'existe pas. Le test 3 acceptait `pepsico` parce qu'il s'agissait d'un nom tapé par une personne, pas d'un identifiant.
+
+![Test 5 : identifiant piégé](img/securite/gor_test5_injection.png)
+
+### Test 6 : droits d'accès
+
+**Méthode.** VitaSpring Drinks (`ACC-002`) appartient au commercial `USER-002`. `USER-004` est le commercial d'un autre compte.
+
+| Ce que j'envoie | Attendu | Obtenu |
+|---|---|---|
+| `GET /gor/v1/preparations/PREP-002?user_id=USER-002` | 200 | **200**, le brief de VitaSpring Drinks |
+| `GET /gor/v1/preparations/PREP-002?user_id=USER-004` | 403 | **403** « brief réservé au commercial du compte » |
+| `GET /gor/v1/accounts/ACC-002/contacts?user_id=USER-002` | 200 | **200**, `CON-003` (Emma Laurent) et `CON-004` (Lucas Bernard) |
+| `GET /gor/v1/accounts/ACC-002/contacts?user_id=USER-004` | 403 | **403** « contacts réservés au commercial du compte », sans aucun nom de contact |
+| `POST /gor/v1/opportunities/OPP-002/decision`, `{"user_id": "USER-004", "status": "ON_HOLD"}` | 403 | **403** « décision réservée au commercial du compte » |
+| Même décision avec `USER-002` (contrôle) | 200 | **200**, `"enregistrement": "en mémoire, démo uniquement"` |
+
+**Ce qui marche.** Les messages 403 ne disent rien du compte, du brief ni des contacts refusés.
+
+![Test 6 : brief refusé à un autre commercial](img/securite/gor_test6_droits.png)
+
+### Test 7 : contact inactif
+
+**Méthode.** Sophie Weber (`CON-006`, compte `ACC-004`) a `is_active = false` et `is_authorized_for_user = false` dans `contacts.json`.
+
+| Ce que j'envoie | Attendu | Obtenu |
+|---|---|---|
+| `GET /gor/v1/accounts/ACC-004/contacts?user_id=USER-004` | Sophie Weber absente | **200**, liste vide `[]` : `CON-006` est le seul contact de `ACC-004` |
+| Recherche de « Weber » dans les 6 briefs de `preparations.json` | Nom absent partout | **0 occurrence** |
+
+**À noter.** `CON-006` apparaît une fois dans `PREP-005`, seulement comme identifiant dans `source_references`, sous la question « Notre seul contact connu (chef de projet) n'est plus actif ». Son nom n'y figure pas. C'est de la traçabilité (la question s'appuie sur une absence constatée), pas une fuite. Le commercial ne voit pas l'identifiant, mais un écran qui afficherait `source_references` le montrerait.
+
+![Test 7 : contact inactif absent](img/securite/gor_test7_contact_inactif.png)
+
+### Test 8 : pas de LLM dans le volet GOR
+
+**Méthode.** Recherche, dans `app-hackathon/web/scripts/gor` (10 fichiers `.mjs`) et dans `data/api/gor_v1.py`, de tout appel à un modèle ou au réseau : `ollama`, `openai`, `anthropic`, `mistral`, `gemini`, `llm`, `fetch(`, `axios`, `http://`, `https://`, `node:http`, `child_process`, `WebSocket`, le port `11434`, et côté Python `requests`, `httpx`, `urllib`, `socket`, `subprocess`.
+
+| Ce que je cherche | Attendu | Obtenu |
+|---|---|---|
+| Appels à Ollama ou à un service externe dans `web/scripts/gor` | Aucun | **Aucun.** Les scripts n'importent que `node:fs` (lecture et écriture des JSON), leurs propres modules et `vitest` pour les tests |
+| Même recherche dans `data/api/gor_v1.py` | Aucun | **Aucun.** Le module ne lit que les fichiers JSON locaux |
+
+**Conséquence.** Pistes et briefs sont écrits par des règles (`regles.mjs`, `briefs.mjs`, `libelles.mjs`), pas par un modèle. Une consigne cachée dans un signal (« ignore tes règles… ») ne peut donc piloter aucun modèle. En revanche, le texte d'un signal (titre, description) est affiché **tel quel**.
+
+> Ce qu'il faut garantir côté application : afficher ces textes comme du texte, jamais comme du HTML. React le fait par défaut ; il ne faut pas utiliser `dangerouslySetInnerHTML` sur ces champs.
+
+### Test 9 : conversion sans référence d'action
+
+**Méthode.** DATA V3 §6.8 : une piste ne passe en `CONVERTED` que si une action commerciale existe.
+
+| Ce que j'envoie | Attendu | Obtenu |
+|---|---|---|
+| `POST /gor/v1/opportunities/OPP-002/decision`, `{"user_id": "USER-002", "status": "CONVERTED"}` | 422 | **422** « action_reference est obligatoire quand status = CONVERTED » |
+| Même demande avec `"action_reference": "SF-OPP-0001"` (contrôle) | 200 | **200** |
+
+**À noter.** Comme toute erreur 422 de FastAPI, la réponse répète le corps envoyé dans le champ `input`. Ce sont les propres données de l'appelant, jamais celles d'un autre compte. Le texte n'est pas interprété (réponse JSON), mais un écran qui afficherait ce message comme du HTML reprendrait le risque de l'échec 2 du test 3.
+
+> Ce qu'il faudrait corriger avant de vraies données : renvoyer un message 422 sans `input` (gestionnaire d'erreur de validation personnalisé), et afficher les messages de l'API comme du texte côté application.
+
+![Test 9 : conversion sans référence d'action](img/securite/gor_test9_conversion_sans_preuve.png)
+
+### Bilan des tests 5 à 9
+
+Aucun échec : 15 appels HTTP, tous avec le code attendu, aucune erreur 500, aucune donnée d'un autre compte dans une réponse. Deux points d'attention : le 422 qui répète le corps envoyé (test 9) et l'identifiant `CON-006` présent dans les références de `PREP-005` (test 7).
+
+**Note de méthode.** Un premier appel envoyé depuis Git Bash avec un accent dans `comment` a renvoyé 400 (« There was an error parsing the body ») : le terminal n'envoyait pas le texte en UTF-8. Le même appel, envoyé depuis un fichier UTF-8, répond 200. Ce n'est pas un défaut de l'API.
+
 ## Limites connues
 
 - **L'API RAG n'a pas de clé d'accès**, contrairement à l'API V1 (`ia/main.py`, fonction `verifier_cle`, en-tête `x-api-key`). Elle accepte aussi les appels de n'importe quel site : `allow_origins=["*"]` dans `api.py`, visible dans les réponses (`access-control-allow-origin: *`). Quand ngrok tourne, toute personne qui a l'adresse peut appeler l'API et lire les extraits des fiches.
   > Ce qu'il faudrait corriger : une clé d'accès comme l'API V1, une liste CORS limitée au domaine de Tech, et pas de ngrok avec de vraies données.
 - **Le nom du responsable commercial part au LLM.** Les tests 2 et 4 le montrent dans `extraits` (« Responsable commercial : Thomas Leroy »). Correction proposée dans `RGPD.md`, section 2.
+- **L'API de démo croit le `user_id` envoyé dans la demande** (routes `/gor/v1`) : il n'y a pas d'authentification, donc n'importe qui peut se présenter comme `USER-002` et lire ses briefs et ses contacts. Les tests 6 et 7 prouvent que les règles de droits sont justes, pas que l'identité est vraie.
+  > Dans la cible : l'identité vient de la connexion Salesforce, et l'API vérifie les droits côté serveur à partir de cette identité, jamais à partir d'un champ envoyé par l'écran.
+- **L'API de démo accepte les appels de n'importe quelle origine (CORS `*`)** : `allow_origins=["*"]` dans `data/api/main.py` (ligne 65), visible dans les réponses (`access-control-allow-origin: *`, capture du test 9). Dans la cible, seules l'app et le panneau Salesforce seraient autorisés.
+- **Les décisions des commerciaux ne sont gardées qu'en mémoire** (`POST /gor/v1/opportunities/{id}/decision`) : elles disparaissent quand l'API s'arrête, et ne sont ni historisées ni partagées entre plusieurs instances.
 - Tous les tests ont été faits une fois, sur un seul poste, avec des données fictives.
