@@ -2,7 +2,7 @@
 
 Ce document ne dit que ce que les commits montrent. Source : `git log --all --author="Ossama" --format="%h %ad %s" --date=short`, relevé le 02/12/2026.
 
-Le journal compte 77 identifiants pour 54 messages différents : les commits du 11 au 13/11 existent aussi sur une autre branche, avec le même message et un autre identifiant. Ci-dessous, chaque commit n'apparaît qu'une fois, avec l'identifiant présent sur la branche `data/ossama-semaine2`. La colonne « Ce qu'il fait » résume le commit en mots simples ; le message exact est dans `git log`.
+Le journal compte 79 identifiants pour 56 messages différents : les commits du 11 au 13/11 existent sur deux branches, avec le même message et deux identifiants. Ci-dessous, chaque commit n'apparaît qu'une fois, avec un identifiant présent sur GitHub : les 17 premiers commits (11/11 et 12/11, jusqu'à DATA-US09) portent l'identifiant de la branche `data/ossama` ; tous les autres, à partir de DATA-US10 (12/11), celui de la branche `data/ossama-semaine2`. La colonne « Ce qu'il fait » résume le commit en mots simples ; le message exact est dans `git log`.
 
 ## 1. Mes commits, par thème
 
@@ -10,28 +10,28 @@ Le journal compte 77 identifiants pour 54 messages différents : les commits du 
 
 | Commit | Date | Ce qu'il fait | Fichiers principaux |
 |---|---|---|---|
-| `1a2fff6` | 2026-11-11 | Banque de 36 questions (CSV vers JSON) et ses tests | [`data/questions/`](../data/questions/) |
-| `f13ff77` | 2026-11-11 | Moteur V1 par règles : propose les questions du prochain rendez-vous | [`data/questions/moteur.py`](../data/questions/moteur.py) |
-| `fc1593f` | 2026-11-11 | Mots vides « marché » et « gamme » pour la déduction d'opportunité | [`data/questions/moteur.py`](../data/questions/moteur.py) |
-| `c5ba5af` | 2026-11-11 | Premier jeu de données de démo pour l'app | [`data/demo/`](../data/demo/) |
-| `3f8bf47` | 2026-11-11 | API FastAPI de démo (clients, opportunités, questions du moteur V1) | [`data/api/main.py`](../data/api/main.py) |
-| `43e868f` | 2026-11-12 | Signaux de marché calculés sur Open Food Facts (licence ODbL) | [`data/signaux/`](../data/signaux/) |
-| `7ae65d4` | 2026-11-12 | Signaux de marché sur la période 2020-2022, pour éviter un biais de maturité | [`data/signaux/`](../data/signaux/) |
-| `27100e0` | 2026-11-12 | Revue des sources open data complémentaires (retenues ou écartées) | [`data/sources/`](../data/sources/) |
+| `46a3e8f` | 2026-11-11 | Banque de 36 questions (CSV vers JSON) et ses tests | [`data/questions/`](../data/questions/) |
+| `48cc916` | 2026-11-11 | Moteur V1 par règles : propose les questions du prochain rendez-vous | [`data/questions/moteur.py`](../data/questions/moteur.py) |
+| `42b1a53` | 2026-11-11 | Mots vides « marché » et « gamme » pour la déduction d'opportunité | [`data/questions/moteur.py`](../data/questions/moteur.py) |
+| `c0417d2` | 2026-11-11 | Premier jeu de données de démo pour l'app | [`data/demo/`](../data/demo/) |
+| `e11323c` | 2026-11-11 | API FastAPI de démo (clients, opportunités, questions du moteur V1) | [`data/api/main.py`](../data/api/main.py) |
+| `ea2a724` | 2026-11-12 | Signaux de marché calculés sur Open Food Facts (licence ODbL) | [`data/signaux/`](../data/signaux/) |
+| `4450c08` | 2026-11-12 | Signaux de marché sur la période 2020-2022, pour éviter un biais de maturité | [`data/signaux/`](../data/signaux/) |
+| `18be9b2` | 2026-11-12 | Revue des sources open data complémentaires (retenues ou écartées) | [`data/sources/`](../data/sources/) |
 
 ### Jeu de démo v2 et API v2 (12-13/11)
 
 | Commit | Date | Ce qu'il fait | Fichiers principaux |
 |---|---|---|---|
-| `c295745` | 2026-11-12 | Portefeuille de clients fictifs (DATA-US03) | [`data/demo_v2/`](../data/demo_v2/) |
-| `01b6c8d` | 2026-11-12 | Projets rattachés aux clients (DATA-US04) | [`data/demo_v2/`](../data/demo_v2/) |
-| `0ab99a7` | 2026-11-12 | Opportunités et signaux (DATA-US05 et US06) | [`data/demo_v2/`](../data/demo_v2/) |
-| `08be607` | 2026-11-12 | Modèle de données (DATA-US02) | [`data/demo_v2/MODELE_DONNEES.md`](../data/demo_v2/MODELE_DONNEES.md) |
-| `38c03ee` | 2026-11-12 | API v2 : portefeuille, fiche client, opportunités, Meeting Copilot | [`data/api/main.py`](../data/api/main.py) |
-| `74fdfd0` | 2026-11-12 | Questions du Meeting Copilot : une seule idée par question | [`data/demo_v2/`](../data/demo_v2/) |
-| `984846f` | 2026-11-12 | Règles de détection des opportunités (DATA-US07) | [`data/demo_v2/detection.py`](../data/demo_v2/detection.py) |
-| `b015861` | 2026-11-12 | Grille de qualification (DATA-US09) | [`data/demo_v2/grille_qualification.json`](../data/demo_v2/grille_qualification.json) |
-| `99b2166` | 2026-11-12 | Justification commerciale (DATA-US08) | [`data/demo_v2/justification.py`](../data/demo_v2/justification.py) |
+| `158f33f` | 2026-11-12 | Portefeuille de clients fictifs (DATA-US03) | [`data/demo_v2/`](../data/demo_v2/) |
+| `b8ebf0e` | 2026-11-12 | Projets rattachés aux clients (DATA-US04) | [`data/demo_v2/`](../data/demo_v2/) |
+| `3729c58` | 2026-11-12 | Opportunités et signaux (DATA-US05 et US06) | [`data/demo_v2/`](../data/demo_v2/) |
+| `c214280` | 2026-11-12 | Modèle de données (DATA-US02) | [`data/demo_v2/MODELE_DONNEES.md`](../data/demo_v2/MODELE_DONNEES.md) |
+| `51e20f5` | 2026-11-12 | API v2 : portefeuille, fiche client, opportunités, Meeting Copilot | [`data/api/main.py`](../data/api/main.py) |
+| `730b8d5` | 2026-11-12 | Questions du Meeting Copilot : une seule idée par question | [`data/demo_v2/`](../data/demo_v2/) |
+| `09a857d` | 2026-11-12 | Règles de détection des opportunités (DATA-US07) | [`data/demo_v2/detection.py`](../data/demo_v2/detection.py) |
+| `edb8eee` | 2026-11-12 | Grille de qualification (DATA-US09) | [`data/demo_v2/grille_qualification.json`](../data/demo_v2/grille_qualification.json) |
+| `26b360a` | 2026-11-12 | Justification commerciale (DATA-US08) | [`data/demo_v2/justification.py`](../data/demo_v2/justification.py) |
 | `8c59f87` | 2026-11-12 | Questions contextualisées (DATA-US10) | [`data/demo_v2/`](../data/demo_v2/) |
 | `ecd755f` | 2026-11-12 | Compte rendu de rendez-vous et évaluation V1 / V2 (DATA-US11) | [`data/demo_v2/compte_rendu.py`](../data/demo_v2/compte_rendu.py), [`data/cas_test/`](../data/cas_test/) |
 | `b50922e` | 2026-11-12 | Contrôle final et intégration avec l'équipe Tech (DATA-US12) | [`data/verifier_jeu.py`](../data/verifier_jeu.py), [`INTEGRATION_TECH.md`](INTEGRATION_TECH.md) |
@@ -94,6 +94,7 @@ Le journal compte 77 identifiants pour 54 messages différents : les commits du 
 |---|---|---|---|
 | `82b5003` | 2026-12-02 | Routes `/gor/v1` : lecture, droits, décision de démo, et leurs tests | [`data/api/gor_v1.py`](../data/api/gor_v1.py), [`data/tests/test_api_gor_v1.py`](../data/tests/test_api_gor_v1.py) |
 | `f41aab6` | 2026-12-02 | Nom « GOR V3 » partout (section Swagger comprise) : les données sont celles de l'équipe | [`data/api/gor_v1.py`](../data/api/gor_v1.py) |
+| `ea07efa` | 2026-12-02 | Copie du jeu GOR V3 dans le dépôt (les routes marchent sans app-hackathon), ordre de recherche du dossier, installation documentée | [`data/gor/donnees_v3/`](../data/gor/donnees_v3/), [`README.md`](../README.md) |
 
 ### Architecture
 
@@ -103,6 +104,7 @@ Le journal compte 77 identifiants pour 54 messages différents : les commits du 
 | `0c76136` | 2026-12-01 | Correction du sens d'une flèche du schéma | [`img/architecture.svg`](img/architecture.svg) |
 | `eb59455` | 2026-12-02 | Schémas d'architecture au 02/12 et V3 | [`img/architecture_v3.svg`](img/architecture_v3.svg) |
 | `c65bdae` | 2026-12-02 | Architecture GOR V3 : composants, état, cible | [`ARCHITECTURE.md`](ARCHITECTURE.md) |
+| `7856830` | 2026-12-02 | Trajet d'une demande, liste de ce qui ne marche pas encore, et ce document de contribution | [`ARCHITECTURE.md`](ARCHITECTURE.md), [`data/api/README.md`](../data/api/README.md) |
 
 ### Vidéo
 
