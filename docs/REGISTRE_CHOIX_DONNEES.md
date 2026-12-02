@@ -45,6 +45,7 @@ Pour chaque donnée : d'où elle vient, pourquoi elle a été choisie, ce qui a 
 | [D-20](#d-20) | Évaluation | Jeu de contrôle de la détection (12 clients) | Inventé par l'équipe | en place |
 | [D-21](#d-21) | Schéma | Format commun des signaux (API V1 + demo_v2) | Calculé à partir d'autres données | en place |
 | [D-22](#d-22) | Schéma | Table thèmes de marché ↔ secteurs clients | Choix de méthode ou d'outil | en place |
+| [D-23](#d-23) | Conformité | Valeurs de référence du document Product DATA V3 | Inventé par l'équipe | en place |
 
 ## D-01
 
@@ -410,3 +411,20 @@ Pour chaque donnée : d'où elle vient, pourquoi elle a été choisie, ce qui a 
 
 - **Relier chaque signal externe à un client à la main** : Impossible à tenir dès qu'on collecte des dizaines d'articles
 - **Demander à un modèle d'IA de deviner le client** : Pas vérifiable, et risque d'inventer un lien
+
+## D-23
+
+**Valeurs de référence du document Product DATA V3** · Inventé par l'équipe · statut : en place
+
+| | |
+|---|---|
+| D'où | Recopiées le 02/12/2026 du document Product « GOR — Réponses DATA et décisions de cadrage » (DATA V3) : fiches des 10 comptes, projets et signaux (§1.3), contacts (§7.3) et exemple de projet (§8), soit 297 valeurs. |
+| Pourquoi | Le contrôle data/gor/controle_data_v3.py compare les données GOR d'Amir à ces valeurs, sans lire le PDF ni le code d'Amir : il vérifie que les données de démo disent bien ce que le Product a écrit. |
+| Limites | Valeurs fictives, comme tout le document DATA V3. Si le Product change le document, il faut recopier les valeurs. « URL fictive dans l'environnement de démonstration » est lu comme : une URL fictive est attendue. |
+| Fichiers | `data/gor/valeurs_data_v3.json` |
+| Preuves | `data/gor/controle_data_v3.py`, `data/tests/test_controle_data_v3.py` |
+
+Écarté :
+
+- **Lire le PDF à chaque contrôle** : Il faut un outil d'extraction PDF sur chaque poste, et la mise en page du PDF coupe certaines lignes
+- **Comparer aux fichiers d'Amir eux-mêmes** : Le contrôle ne serait plus indépendant : il validerait les données avec elles-mêmes

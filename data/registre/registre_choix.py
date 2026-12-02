@@ -207,6 +207,14 @@ REGISTRE = [
        ("Demander à un modèle d'IA de deviner le client", "Pas vérifiable, et risque d'inventer un lien")],
       ["data/referentiels/themes.py", "data/tests/test_schema_signaux.py"],
       "Liens thème → secteur choisis par l'équipe, à faire valider par un commercial. Reconnaissance par mots-clés : simple et explicable, mais rate les formulations non prévues. Deux thèmes (réduction du sucre, parfums et cosmétique) n'ont encore aucun signal : c'est la cible de l'enrichissement."),
+    e("D-23", "Conformité", "Valeurs de référence du document Product DATA V3", "fictif",
+      ["data/gor/valeurs_data_v3.json"],
+      "Recopiées le 02/12/2026 du document Product « GOR — Réponses DATA et décisions de cadrage » (DATA V3) : fiches des 10 comptes, projets et signaux (§1.3), contacts (§7.3) et exemple de projet (§8), soit 297 valeurs.",
+      "Le contrôle data/gor/controle_data_v3.py compare les données GOR d'Amir à ces valeurs, sans lire le PDF ni le code d'Amir : il vérifie que les données de démo disent bien ce que le Product a écrit.",
+      [("Lire le PDF à chaque contrôle", "Il faut un outil d'extraction PDF sur chaque poste, et la mise en page du PDF coupe certaines lignes"),
+       ("Comparer aux fichiers d'Amir eux-mêmes", "Le contrôle ne serait plus indépendant : il validerait les données avec elles-mêmes")],
+      ["data/gor/controle_data_v3.py", "data/tests/test_controle_data_v3.py"],
+      "Valeurs fictives, comme tout le document DATA V3. Si le Product change le document, il faut recopier les valeurs. « URL fictive dans l'environnement de démonstration » est lu comme : une URL fictive est attendue."),
 ]
 
 FAQ = [
