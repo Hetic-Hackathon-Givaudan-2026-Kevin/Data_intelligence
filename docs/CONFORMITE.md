@@ -10,12 +10,13 @@ Ce document répond à la question : **avons-nous le droit d'utiliser ces donné
 
 | Question | Réponse | Détail |
 |---|---|---|
-| Y a-t-il des données personnelles réelles ? | Non. Clients, rendez-vous et notes sont fictifs ; les responsables commerciaux sont des rôles, pas des noms | Section 1 |
+| Y a-t-il des données personnelles réelles ? | Non. Tout est fictif. Le jeu de référence de la V3 contient des noms de personnes inventés (commerciaux, contacts) : aucune personne réelle | Sections 1 et 9 |
 | Les vraies sources sont-elles utilisables ? | Oui : 3 sources ouvertes, plus le rapport public de Givaudan, cité sans être recopié. Chaque licence est respectée | Section 2 |
 | Point à décider en groupe | Des fiches fictives portent les noms de vraies marques (PepsiCo, Danone, Nestlé…) | Section 3 |
 | Les modèles et logiciels sont-ils utilisables ? | Oui : licences libres qui permettent l'usage commercial | Section 4 |
 | Que change la nouvelle architecture ? | Plus aucun LLM en ligne. Avec de vraies données, il faudrait des hébergements en Europe et des contrats avec chaque hébergeur | Section 5 |
 | Le règlement européen sur l'IA s'applique-t-il ? | Pas au prototype (pas mis sur le marché). Pour l'outil réel : obligations de transparence, déjà prévues dans le prototype | Section 6 |
+| Que change la spécification V3 ? | Une entité Contact, une preuve pour chaque phrase factuelle, les droits respectés jusqu'à l'affichage, pas de réseaux sociaux sans validation juridique | Section 9 |
 
 ## 1. Chaque jeu de données : d'où il vient, comment, pourquoi
 
@@ -54,6 +55,8 @@ Ce document répond à la question : **avons-nous le droit d'utiliser ces donné
 |---|---|---|
 | Remplacer les vraies marques par des noms inventés dans la démo en ligne (comme `demo_v2`) | Plus aucun risque de confusion | Un peu de travail : fiches, base ChromaDB, réponses pré-générées à refaire |
 | Garder les noms, avec un bandeau « données fictives » visible sur chaque écran | Rien à changer dans les données | Le risque reste si une capture d'écran circule sans le bandeau |
+
+**Mise à jour du 02/12.** Le jeu de référence de la V3 (document « GOR — Réponses DATA », 10 comptes) n'utilise que des noms inventés : FreshWave Beverages, VitaSpring Drinks, etc. C'est lui qu'il faut utiliser pour la démo en ligne : la question des vraies marques ne se pose plus pour la V3. Elle reste ouverte pour les anciennes fiches de `ia/donnees/`.
 
 ## 4. Modèles et logiciels
 
@@ -112,11 +115,29 @@ C'est une piste, pas une preuve de conformité : la Commission a publié des lig
 | 6 | Procédure d'effacement qui couvre toutes les copies, réponses pré-générées comprises | Data et Tech |
 | 7 | Écrire noir sur blanc que l'outil ne sert pas à évaluer les commerciaux | Product |
 | 8 | Vérifier le marquage des textes générés (article 50) | Juridique de Givaudan |
+| 9 | Valider l'environnement IA autorisé et les données qu'on peut lui envoyer (GOR V3, §9.3 et §11) | Sécurité de Givaudan |
+| 10 | Valider chaque source externe avant de l'ajouter (licence, conditions d'utilisation) ; pas de réseaux sociaux sans validation juridique (GOR V3, §6.2) | Juridique et Data |
 
 ## 8. Réponses courtes pour le jury
 
 - **« Vos données sont-elles réelles ? »** Les clients et les rendez-vous sont fictifs. Les tendances de marché, le prix du sucre et la réglementation viennent de 3 sources ouvertes, plus le rapport public de Givaudan. Chaque source est citée avec sa licence.
 - **« Avez-vous le droit d'utiliser ces sources ? »** Oui, on a vérifié la licence de chacune, et refusé celles qui interdisent l'usage commercial ou n'ont pas de licence claire.
-- **« Et les données personnelles ? »** Il n'y en a pas : on utilise des rôles, jamais de noms. Le journal ne garde aucun texte.
+- **« Et les données personnelles ? »** Aucune donnée réelle : les noms de commerciaux et de contacts du jeu V3 sont inventés. En production, les contacts seraient des données personnelles : on n'afficherait que ceux que le commercial a le droit de voir dans Salesforce, sans aucun profilage. Le journal ne garde aucun texte.
 - **« L'IA envoie-t-elle des données à l'extérieur ? »** Non. Le modèle tourne sur notre PC, et en ligne il n'y a plus de modèle : seulement des réponses générées à l'avance et relues.
 - **« Que faudrait-il pour un vrai déploiement ? »** La liste de la section 7 : hébergement en Europe, contrats avec les hébergeurs, validation du DPO, et la règle de ne pas évaluer les commerciaux avec l'outil.
+
+## 9. Ce que la spécification V3 change (02/12)
+
+La V3 (« GOR — Spécifications V3.0 » et « GOR — Réponses DATA ») renforce la traçabilité et ajoute des contacts. Voici ce que ça implique pour la conformité.
+
+| Exigence V3 | Ce que ça veut dire pour nous | Où c'est contrôlé |
+|---|---|---|
+| Chaque phrase factuelle est reliée à une preuve, sinon marquée comme hypothèse (§9.3) | Une recommandation sans preuve est refusée | `verifier_recommandation`, dans `data/gor/tracabilite.py` (branche `data/ossama-gor-v3`) |
+| Les droits d'accès sont respectés jusqu'à l'affichage (§0.7, §11) | Preuves et contacts filtrés pour chaque commercial | `preuve_visible`, `contacts_visibles` |
+| Les contacts sont dans une entité séparée (Réponses DATA, §7) | En production, nom et e-mail professionnel sont des données personnelles : on garde le minimum, sans profilage ni centres d'intérêt | Règle de la Data |
+| Réseaux sociaux, contenus payants et bases tierces seulement après validation juridique, sécurité et licence (§6.2) | Aucun signal de ce type dans nos données | — |
+| Les sources externes sont datées, sourcées et sous licence (§6.2, §11) | Un signal sans URL, sans date ou sans fiabilité n'est pas notifié | `verifier_signal`, `est_notifiable` |
+| L'environnement IA est approuvé par Givaudan (§9.3) | En démo, Ollama tourne en local ; en production, c'est à valider | Section 7, ligne 9 |
+| Accès, générations et décisions sont tracés (§11) | Journal des appels aujourd'hui ; `AuditEvent` prévu | `docs/TRACABILITE.md`, sections 3 et 7 |
+
+Si un jour GOR prépare des prises de contact par e-mail vers des professionnels, l'intérêt légitime est possible seulement si le message a un rapport avec la profession de la personne, et celle-ci doit pouvoir s'opposer simplement et gratuitement ([CNIL](https://www.cnil.fr/fr/la-prospection-commerciale-par-sms-mms), consulté le 02/12/2026). Ce point est un repère, pas un avis juridique.

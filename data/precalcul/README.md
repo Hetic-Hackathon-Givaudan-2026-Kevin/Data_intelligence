@@ -1,5 +1,7 @@
 # Réponses pré-générées et traçables
 
+> **Statut V3 (02/12).** Ce circuit produit 3 questions par client, comme la V2. La spécification V3 remplace ces questions par un brief en 6 blocs, avec de 0 à 3 questions seulement si elles sont utiles. La règle R3 et la contrainte `r3_trois_questions` seront assouplies quand le moteur de préparation V3 sera défini (`docs/TRACABILITE.md`, section 7). En attendant, ne pas lancer la pré-génération en masse.
+
 Le modèle `qwen2.5:1.5b` met 34 s en moyenne (50 s au pire) pour rédiger 3 questions, et il ne tient pas sur l'hébergement gratuit (512 Mo de mémoire). Décision d'équipe du 30/11 : la démo en ligne montre des réponses **générées à l'avance**, enregistrées en base.
 
 Le risque : qu'on ne sache plus d'où vient une réponse, quand elle a été produite, ni si quelqu'un l'a vérifiée. Ce dossier garantit que chaque réponse garde son origine. Les règles sont détaillées dans `docs/TRACABILITE.md` (section 4).

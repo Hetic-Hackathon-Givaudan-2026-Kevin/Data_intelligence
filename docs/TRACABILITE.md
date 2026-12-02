@@ -194,3 +194,18 @@ Chaque choix avec sa raison, sa preuve et ce qu'il coûte. À compléter à chaq
 | Rôles plutôt que noms (`verifie_par`, journal, responsables commerciaux) | Minimisation des données personnelles | `RGPD.md` ; règle R7 | On ne sait pas quelle personne a relu, seulement quelle équipe |
 | Journal sans contenu (ni notes, ni questions, ni noms) | Retrouver l'origine d'un résultat sans en garder une copie | Section 3 ; `RGPD.md` | Pour relire le texte, il faut passer par `reponse_id` dans `reponses_precalculees` |
 | « Donnée ancienne » au-delà d'un an | Une tendance de 2022 ne doit pas justifier « pourquoi maintenant » sans prévenir | `justification.py` (`AGE_MAX_JOURS = 365`), correction du 28/11 | Le seuil d'un an est un choix de l'équipe, pas une norme |
+
+## 7. Passage à la spécification V3 (02/12)
+
+La V3 remplace les 3 questions par un brief en 6 blocs, et elle généralise les preuves. Les règles du pré-calcul restent valables pour le prototype actuel. Voici ce qui changera.
+
+| Aujourd'hui | Dans la V3 | À faire |
+|---|---|---|
+| R3 : exactement 3 questions (contrainte `r3_trois_questions`) | De 0 à 3 questions, seulement pour combler une inconnue précise (GOR V3, §5.3) | Assouplir R3 et la contrainte quand le moteur de préparation V3 sera défini |
+| R4 : au moins un extrait par réponse | Chaque phrase factuelle a ses `evidence_ids` (§9.3) | Passer d'extraits par réponse à des preuves par phrase |
+| R2 : modèle et date selon la source | `generated_at` et version du modèle et du prompt (§5.4) | Ajouter la version du prompt |
+| R6 : une réponse validée a été relue | Le commercial vérifie et décide (§0.2) | Inchangé |
+| Table `journal_appels` | Entité `AuditEvent` : utilisateur, action, résultat (§7.1) | Ajouter `user_id`, `action` et `outcome` |
+| Statut d'une réponse (`a_verifier`, `validee`, `rejetee`) | Statut de la piste propre à chaque commercial, de `NEW` à `CONVERTED` (Réponses DATA, §6.8) | À gérer côté piste, pas côté réponse |
+
+Les contrôles V3 (statuts et dormance, fraîcheur des signaux, preuves, droits d'accès) sont dans `data/gor/tracabilite.py`, sur la branche `data/ossama-gor-v3`. Ils sont documentés dans `docs/GOR_TRACABILITE_V3.md`.
