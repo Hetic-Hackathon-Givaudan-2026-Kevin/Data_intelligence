@@ -15,7 +15,7 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parents[2]
 SORTIE_JSON = RACINE / "data" / "registre" / "registre_choix.json"
 SORTIE_MD = RACINE / "docs" / "REGISTRE_CHOIX_DONNEES.md"
-DATE = "2026-11-30"
+DATE = "2026-12-02"
 
 NATURES = {"fictif": "Inventé par l'équipe", "reel": "Source publique réelle",
            "calcule": "Calculé à partir d'autres données", "choix": "Choix de méthode ou d'outil"}
@@ -180,6 +180,16 @@ REGISTRE = [
        ("Tester sur les seuls clients de la démo", "Les règles ont été écrites pour eux : le score serait trompeur")],
       ["data/eval_detection/README.md", "data/tests/test_eval_detection.py"],
       "Les réponses attendues ont été écrites par la même personne que l'évaluation : à faire relire, et à compléter par des clients écrits par quelqu'un d'autre."),
+    e("D-20", "Clients", "Jeu de référence DATA V3 pour GOR : 7 clients et 3 prospects fictifs", "fictif",
+      ["data/gor/reference_dataset.json", "data/gor/data_dictionary.json", "data/gor/data_mapping.csv",
+       "data/gor/liste_clients.csv", "data/gor/fiches_prospects.md", "data/gor/engine.py"],
+      "Document DATA V3, version 1.0 du 02/12/2026, section 1.3 et scénarios P0; noms, comptes, contacts, projets et événements explicitement fictifs.",
+      "Couvrir les scénarios GOR de référence, dont la nutrition animale, tout en séparant clients et prospects et sans présumer de besoins non confirmés.",
+      [("Importer les 20 comptes existants", "Le PDF demande de les conserver seulement s'ils sont autorisés et exploitables; ces données ne sont pas fournies dans le jeu local."),
+       ("Attribuer un besoin aux prospects", "Aucun besoin prospect n'est confirmé dans le PDF."),
+       ("Traiter les signaux example.invalid comme vérifiés", "Les URLs sont des placeholders fictifs et ne permettent pas de vérifier les annonces.")],
+      ["data/gor/README.md", "data/tests/test_gor_v3.py"],
+      "Démo uniquement : les systèmes sources et droits réels ne sont pas connectés; les signaux externes ne sont pas vérifiables; la date outcome_confirmed_at du projet réussi est dérivée de project_end_date."),
 ]
 
 FAQ = [
@@ -193,6 +203,7 @@ FAQ = [
     ("Que se passe-t-il si l'IA ne répond pas ?", ["D-18"]),
     ("Comment savez-vous que la détection est pertinente ?", ["D-19", "D-10"]),
     ("Qu'est-ce qui reste à corriger ?", ["D-04", "D-10", "D-16", "D-19"]),
+    ("Les besoins des prospects sont-ils confirmés ?", ["D-20"]),
 ]
 
 
