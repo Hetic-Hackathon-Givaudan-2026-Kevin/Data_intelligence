@@ -49,7 +49,7 @@ def test_sante(client):
         "briefs": len(lire("preparations")),
         "donnees_simulees": all(x.get("is_simulated") is True for x in lignes),
     }
-    assert corps["dossier"].endswith("web/data/gor")
+    assert corps["dossier"].endswith(("web/data/gor", "data/gor/donnees_v3"))   # app-hackathon ou la copie
 
 
 def test_filtres_customer_et_prospect_redonnent_tous_les_comptes(client):

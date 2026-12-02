@@ -46,6 +46,7 @@ Pour chaque donnée : d'où elle vient, pourquoi elle a été choisie, ce qui a 
 | [D-21](#d-21) | Schéma | Format commun des signaux (API V1 + demo_v2) | Calculé à partir d'autres données | en place |
 | [D-22](#d-22) | Schéma | Table thèmes de marché ↔ secteurs clients | Choix de méthode ou d'outil | en place |
 | [D-23](#d-23) | Conformité | Valeurs de référence du document Product DATA V3 | Inventé par l'équipe | en place |
+| [D-24](#d-24) | Données | Copie du jeu GOR V3 dans ce dépôt | Inventé par l'équipe | en place |
 
 ## D-01
 
@@ -428,3 +429,20 @@ Pour chaque donnée : d'où elle vient, pourquoi elle a été choisie, ce qui a 
 
 - **Lire le PDF à chaque contrôle** : Il faut un outil d'extraction PDF sur chaque poste, et la mise en page du PDF coupe certaines lignes
 - **Comparer aux fichiers GOR eux-mêmes** : Le contrôle ne serait plus indépendant : il validerait les données avec elles-mêmes
+
+## D-24
+
+**Copie du jeu GOR V3 dans ce dépôt** · Inventé par l'équipe · statut : en place
+
+| | |
+|---|---|
+| D'où | Copie sans modification, le 02/12/2026, des 14 fichiers JSON de app-hackathon/web/data/gor : le jeu GOR V3 de l'équipe Data, construit d'après le document Product DATA V3 et les 20 fiches existantes de l'app. |
+| Pourquoi | Le jeu n'est pas encore poussé dans app-hackathon : sans cette copie, un correcteur qui clone seulement Data_intelligence ne peut ni lancer les routes /gor/v1 ni le contrôle DATA V3. Les deux cherchent d'abord GOR_DATA_DIR, puis app-hackathon à côté du dépôt, puis cette copie. |
+| Limites | Copie figée : elle peut prendre du retard sur le jeu d'app-hackathon. Il faut la recopier quand le jeu change, puis relancer le contrôle et les tests. Données simulées (is_simulated = true dans les 12 fichiers de données). |
+| Fichiers | `data/gor/donnees_v3/accounts.json`, `data/gor/donnees_v3/clients.json`, `data/gor/donnees_v3/contacts.json`, `data/gor/donnees_v3/evidence.json`, `data/gor/donnees_v3/export_app.json`, `data/gor/donnees_v3/opportunities.json`, `data/gor/donnees_v3/opportunity_accounts.json`, `data/gor/donnees_v3/opportunity_evidence.json`, `data/gor/donnees_v3/preparations.json`, `data/gor/donnees_v3/project_relations.json`, `data/gor/donnees_v3/projects.json`, `data/gor/donnees_v3/prospects.json`, `data/gor/donnees_v3/signals.json`, `data/gor/donnees_v3/tests_p0.json` |
+| Preuves | `data/gor/donnees_v3/LISEZMOI.md`, `data/api/gor_v1.py`, `data/gor/controle_data_v3.py` |
+
+Écarté :
+
+- **Lire seulement app-hackathon/web/data/gor** : Le jeu n'existe que dans une branche locale : rien ne marche sur une autre machine
+- **Modifier la copie pour corriger les écarts (URL des signaux)** : La copie ne serait plus le jeu de l'équipe, et le contrôle ne mesurerait plus le vrai jeu

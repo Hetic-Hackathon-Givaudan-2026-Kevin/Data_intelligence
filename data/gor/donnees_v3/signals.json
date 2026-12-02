@@ -1,0 +1,53 @@
+[
+  {
+    "source_name": "Site officiel de l'entreprise",
+    "source_url": null,
+    "validated_at": null,
+    "signal_status": "VALIDATED",
+    "source_reliability": "HIGH",
+    "signal_type": "PRODUCT_LAUNCH",
+    "signal_id": "SIG-003",
+    "account_id": "ACC-003",
+    "signal_title": "Annonce d'une nouvelle collection de parfums",
+    "signal_description": "La marque communique publiquement sur le lancement d'une nouvelle collection premium",
+    "published_at": "2026-11-20",
+    "collected_at": "2026-11-21",
+    "freshness_status": "FRESH",
+    "is_notifiable": true,
+    "is_simulated": true
+  },
+  {
+    "source_name": "Site officiel de l'entreprise",
+    "source_url": null,
+    "validated_at": null,
+    "signal_status": "VALIDATED",
+    "source_reliability": "HIGH",
+    "signal_type": "PRODUCT_LAUNCH",
+    "signal_id": "SIG-004",
+    "account_id": "ACC-004",
+    "signal_title": "Annonce d'une nouvelle gamme de lessive",
+    "signal_description": "Le client annonce publiquement une nouvelle gamme de produits de lessive",
+    "published_at": "2026-11-25",
+    "collected_at": "2026-11-26",
+    "freshness_status": "FRESH",
+    "is_notifiable": true,
+    "is_simulated": true
+  },
+  {
+    "source_name": "Site officiel de l'entreprise",
+    "source_url": null,
+    "validated_at": null,
+    "signal_status": "VALIDATED",
+    "source_reliability": "HIGH",
+    "signal_type": "PRODUCT_LAUNCH",
+    "signal_id": "SIG-005",
+    "account_id": "ACC-005",
+    "signal_title": "Lancement d'une nouvelle gamme de nutrition animale",
+    "signal_description": "L'entreprise annonce une gamme d'aliments premium pour animaux de compagnie",
+    "published_at": "2026-11-24",
+    "collected_at": "2026-11-25",
+    "freshness_status": "FRESH",
+    "is_notifiable": true,
+    "is_simulated": true
+  }
+]

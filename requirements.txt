@@ -1,6 +1,6 @@
 # Data_intelligence : API (data/api), tests (data/tests) et scripts Data
 # Python 3.11 (vérifié avec 3.11.9). Installation : pip install -r requirements.txt
-# Versions relevées le 01/12/2026 dans l'environnement où les 378 tests passent.
+# Versions relevées le 01/12/2026 ; avec elles, python -m pytest -q donne 472 tests réussis (02/12/2026).
 fastapi==0.162.3
 starlette==1.10.0   # installé avec fastapi, fixé pour que l'API se comporte pareil partout
 pydantic==2.14.3

@@ -1,0 +1,84 @@
+[
+  {
+    "relation_id": "REL-001",
+    "source_project_id": "PRJ-001",
+    "target_project_id": "PRJ-002",
+    "relation_type": "SUCCESSFUL_REFERENCE_FOR",
+    "matching_dimensions": [
+      "SAME_INDUSTRY",
+      "SIMILAR_PRODUCT_CATEGORY",
+      "SIMILAR_NEED",
+      "SIMILAR_PROBLEM",
+      "SIMILAR_SOLUTION"
+    ],
+    "matching_score": 1,
+    "commercial_relevance": "HIGH",
+    "evidence_strength": "HIGH",
+    "explanation": "Les deux projets ont 5 points communs : même secteur, même type de produit, même besoin, même difficulté de goût, une expertise qui répond au blocage. La modulation aromatique a marché sur le premier ; pour le second, c'est une piste à faire vérifier par l'équipe technique.",
+    "created_at": "2026-12-02",
+    "validation_status": "TO_VALIDATE",
+    "is_simulated": true
+  },
+  {
+    "relation_id": "REL-002",
+    "source_project_id": "PRJ-001",
+    "target_project_id": "PRJ-002",
+    "relation_type": "POTENTIAL_RECOVERY_REFERENCE",
+    "matching_dimensions": [
+      "SAME_INDUSTRY",
+      "SIMILAR_PRODUCT_CATEGORY",
+      "SIMILAR_NEED",
+      "SIMILAR_PROBLEM",
+      "SIMILAR_SOLUTION"
+    ],
+    "matching_score": 1,
+    "commercial_relevance": "HIGH",
+    "evidence_strength": "HIGH",
+    "explanation": "Les deux projets ont 5 points communs : même secteur, même type de produit, même besoin, même difficulté de goût, une expertise qui répond au blocage. La modulation aromatique a marché sur le premier ; pour le second, c'est une piste à faire vérifier par l'équipe technique.",
+    "created_at": "2026-12-02",
+    "validation_status": "TO_VALIDATE",
+    "is_simulated": true
+  },
+  {
+    "relation_id": "REL-003",
+    "source_project_id": "PRJ-001",
+    "target_project_id": "PRJ-008",
+    "relation_type": "POTENTIAL_RECOVERY_REFERENCE",
+    "matching_dimensions": ["SIMILAR_PROBLEM", "SIMILAR_SOLUTION"],
+    "matching_score": 0.4,
+    "commercial_relevance": "MEDIUM",
+    "evidence_strength": "MEDIUM",
+    "explanation": "Les deux projets ont 2 points communs : même difficulté de goût, une expertise qui répond au blocage. La modulation aromatique a marché sur le premier ; pour le second, c'est une piste à faire vérifier par l'équipe technique.",
+    "created_at": "2026-12-02",
+    "validation_status": "TO_VALIDATE",
+    "is_simulated": true
+  },
+  {
+    "relation_id": "REL-004",
+    "source_project_id": "PRJ-006",
+    "target_project_id": "PRJ-002",
+    "relation_type": "POTENTIAL_RECOVERY_REFERENCE",
+    "matching_dimensions": ["SIMILAR_PROBLEM", "SIMILAR_SOLUTION"],
+    "matching_score": 0.4,
+    "commercial_relevance": "MEDIUM",
+    "evidence_strength": "MEDIUM",
+    "explanation": "Les deux projets ont 2 points communs : même difficulté de goût, une expertise qui répond au blocage. L'amélioration de l'appétence a marché sur le premier ; pour le second, c'est une piste à faire vérifier par l'équipe technique.",
+    "created_at": "2026-12-02",
+    "validation_status": "TO_VALIDATE",
+    "is_simulated": true
+  },
+  {
+    "relation_id": "REL-005",
+    "source_project_id": "PRJ-006",
+    "target_project_id": "PRJ-008",
+    "relation_type": "POTENTIAL_RECOVERY_REFERENCE",
+    "matching_dimensions": ["SIMILAR_PROBLEM", "SIMILAR_SOLUTION"],
+    "matching_score": 0.4,
+    "commercial_relevance": "MEDIUM",
+    "evidence_strength": "MEDIUM",
+    "explanation": "Les deux projets ont 2 points communs : même difficulté de goût, une expertise qui répond au blocage. L'amélioration de l'appétence a marché sur le premier ; pour le second, c'est une piste à faire vérifier par l'équipe technique.",
+    "created_at": "2026-12-02",
+    "validation_status": "TO_VALIDATE",
+    "is_simulated": true
+  }
+]

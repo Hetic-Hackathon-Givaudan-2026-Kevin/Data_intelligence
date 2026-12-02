@@ -1,7 +1,7 @@
 """Contrôle de conformité des données GOR V3 au document Product DATA V3 (02/12/2026).
 
 Le contrôle est indépendant des scripts qui produisent les données (web/scripts/gor dans
-app-hackathon) : les règles sont recopiées du PDF, pas du code qui produit les données. Il lit les fichiers
+app-hackathon) : les règles sont recopiées du PDF, pas de ce code. Il lit les fichiers
 tels qu'ils sont, sans rien modifier.
 
 Usage :
@@ -9,7 +9,11 @@ Usage :
     python data/gor/controle_data_v3.py --dossier C:/.../app-hackathon/web/data/gor
     python data/gor/controle_data_v3.py --rapport docs/CONTROLE_DATA_V3.md
 
-Le dossier peut aussi être donné par la variable d'environnement GOR_DATA_DIR.
+Dossier des données : --dossier s'il est donné, sinon dans cet ordre (même logique que
+trouver_dossier() dans data/api/gor_v1.py) :
+1. variable d'environnement GOR_DATA_DIR : si elle est définie, seul ce dossier est essayé ;
+2. sinon app-hackathon/web/data/gor, à côté du dépôt Data_intelligence ;
+3. sinon data/gor/donnees_v3, la copie du jeu GOR V3 rangée dans ce dépôt.
 Code de sortie : 0 si aucun écart, 1 s'il y a des écarts, 2 si les fichiers sont introuvables.
 """
 import argparse
@@ -67,14 +71,21 @@ FICHIERS = ["accounts", "clients", "prospects", "projects", "signals", "contacts
 
 # --- Lecture -------------------------------------------------------------------------------
 def trouver_dossier(dossier=None):
-    """Dossier web/data/gor d'app-hackathon : argument, GOR_DATA_DIR, ou dépôt voisin."""
-    candidats = [dossier, os.environ.get("GOR_DATA_DIR")]
-    racine = ICI.parents[1]          # le dépôt Data_intelligence
-    for parent in (racine.parent, racine.parent.parent):
-        candidats.append(parent / "app-hackathon" / "web" / "data" / "gor")
+    """--dossier s'il est donné ; sinon GOR_DATA_DIR (seule, si définie), sinon
+    app-hackathon/web/data/gor près du dépôt, sinon data/gor/donnees_v3 (même logique que gor_v1)."""
+    variable = os.environ.get("GOR_DATA_DIR")
+    if dossier:
+        candidats = [Path(dossier)]
+    elif variable:
+        candidats = [Path(variable).resolve()]
+    else:
+        racine = ICI.parents[1]          # le dépôt Data_intelligence
+        candidats = [parent / "app-hackathon" / "web" / "data" / "gor"
+                     for parent in (racine.parent, racine.parent.parent)]
+        candidats.append(ICI / "donnees_v3")
     for c in candidats:
-        if c and (Path(c) / "accounts.json").is_file():
-            return Path(c)
+        if (c / "accounts.json").is_file():
+            return c
     return None
 
 
@@ -455,7 +466,7 @@ def main(argv=None):
     dossier = trouver_dossier(args.dossier)
     if dossier is None:
         print("Dossier des données GOR introuvable. Donne-le avec --dossier ou GOR_DATA_DIR "
-              "(app-hackathon/web/data/gor).", file=sys.stderr)
+              "(si elle est définie, seul ce dossier est lu), ou garde data/gor/donnees_v3.", file=sys.stderr)
         return 2
     r = controler(charger(dossier), charger_reference())
     print(en_texte(r, dossier))

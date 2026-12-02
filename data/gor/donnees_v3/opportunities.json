@@ -1,0 +1,215 @@
+[
+  {
+    "opportunity_id": "OPP-001",
+    "scenario_type": "SUCCESS_REPLICATION",
+    "commercial_objective": "REPLICATE_SUCCESS",
+    "title": "FreshWave Beverages a réussi un projet proche de celui de VitaSpring Drinks",
+    "summary": "FreshWave Beverages voulait réduire la teneur en sucre sans dégrader le profil gustatif. Givaudan y est arrivé grâce à la modulation aromatique, et le client a validé le résultat. VitaSpring Drinks a un projet proche : développer une boisson bien-être à teneur réduite en sucre.",
+    "suggested_action": "Proposer à VitaSpring Drinks une revue technique avec nos experts, en s'appuyant sur le projet réussi chez FreshWave Beverages.",
+    "relation_ids": ["REL-001"],
+    "project_ids": ["PRJ-001", "PRJ-002"],
+    "signal_ids": [],
+    "relevance": {
+      "level": "HIGH",
+      "reasons": [
+        "même secteur",
+        "même type de produit",
+        "même besoin",
+        "même difficulté de goût",
+        "une expertise qui répond au blocage"
+      ]
+    },
+    "evidence_strength": {
+      "level": "HIGH",
+      "reasons": [
+        "Le client a validé le résultat du projet de référence",
+        "Le blocage est noté dans le suivi projet"
+      ]
+    },
+    "limitations": [
+      "Rien ne garantit que la même méthode marchera chez VitaSpring Drinks : l'équipe technique doit le vérifier.",
+      "Le nom de l'autre client est une information interne : ne pas le citer sans accord."
+    ],
+    "deduplication_key": "SUCCESS_REPLICATION|PRJ-002",
+    "created_at": "2026-12-02",
+    "updated_at": "2026-12-02",
+    "lifecycle_status": "NEW",
+    "rule_version": "gor-data-1.0",
+    "is_simulated": true
+  },
+  {
+    "opportunity_id": "OPP-002",
+    "scenario_type": "BLOCKED_PROJECT_RECOVERY",
+    "commercial_objective": "UNBLOCK_PROJECT",
+    "title": "Débloquer le projet de VitaSpring Drinks avec une expérience déjà validée",
+    "summary": "Le projet de VitaSpring Drinks est bloqué : le goût n'est pas encore au niveau attendu. FreshWave Beverages a eu la même difficulté, et la modulation aromatique l'a résolue. C'est une piste à examiner avec l'équipe technique.",
+    "suggested_action": "Faire analyser le blocage par nos experts avant de revenir vers VitaSpring Drinks.",
+    "relation_ids": ["REL-002"],
+    "project_ids": ["PRJ-001", "PRJ-002"],
+    "signal_ids": [],
+    "relevance": {
+      "level": "HIGH",
+      "reasons": [
+        "même secteur",
+        "même type de produit",
+        "même besoin",
+        "même difficulté de goût",
+        "une expertise qui répond au blocage"
+      ]
+    },
+    "evidence_strength": {
+      "level": "HIGH",
+      "reasons": [
+        "Le client a validé le résultat du projet de référence",
+        "Le blocage est noté dans le suivi projet"
+      ]
+    },
+    "limitations": [
+      "Rien ne garantit que la même méthode marchera chez VitaSpring Drinks : l'équipe technique doit le vérifier.",
+      "Le nom de l'autre client est une information interne : ne pas le citer sans accord."
+    ],
+    "deduplication_key": "BLOCKED_PROJECT_RECOVERY|PRJ-002",
+    "created_at": "2026-12-02",
+    "updated_at": "2026-12-02",
+    "lifecycle_status": "NEW",
+    "rule_version": "gor-data-1.0",
+    "is_simulated": true
+  },
+  {
+    "opportunity_id": "OPP-003",
+    "scenario_type": "BLOCKED_PROJECT_RECOVERY",
+    "commercial_objective": "UNBLOCK_PROJECT",
+    "title": "Débloquer le projet de GreenBite Foods avec une expérience déjà validée",
+    "summary": "Le projet de GreenBite Foods est bloqué : le goût n'est pas encore au niveau attendu. Deux projets réussis ont résolu une difficulté proche : chez FreshWave Beverages (modulation aromatique) et chez Animalia Foods (amélioration de l'appétence). Ce sont des pistes à faire examiner par l'équipe technique, pas des solutions prêtes à l'emploi.",
+    "suggested_action": "Faire analyser le blocage par nos experts avant de revenir vers GreenBite Foods.",
+    "relation_ids": ["REL-003", "REL-005"],
+    "project_ids": ["PRJ-001", "PRJ-006", "PRJ-008"],
+    "signal_ids": [],
+    "relevance": {
+      "level": "MEDIUM",
+      "reasons": [
+        "même difficulté de goût",
+        "une expertise qui répond au blocage"
+      ]
+    },
+    "evidence_strength": {
+      "level": "MEDIUM",
+      "reasons": [
+        "Les clients ont validé le résultat des projets de référence",
+        "Le blocage est noté dans le suivi projet"
+      ]
+    },
+    "limitations": [
+      "Rien ne garantit que la même méthode marchera chez GreenBite Foods : l'équipe technique doit le vérifier.",
+      "Le nom de l'autre client est une information interne : ne pas le citer sans accord."
+    ],
+    "deduplication_key": "BLOCKED_PROJECT_RECOVERY|PRJ-008",
+    "created_at": "2026-12-02",
+    "updated_at": "2026-12-02",
+    "lifecycle_status": "NEW",
+    "rule_version": "gor-data-1.0",
+    "is_simulated": true
+  },
+  {
+    "opportunity_id": "OPP-004",
+    "scenario_type": "PROSPECT_OPPORTUNITY",
+    "commercial_objective": "CONVERT_PROSPECT",
+    "title": "Maison Éclat Parfums vient d'annoncer un lancement : bon moment pour un premier contact",
+    "summary": "Le 20 novembre 2026, Maison Éclat Parfums a annoncé : « Annonce d'une nouvelle collection de parfums ». Nous n'avons pas encore de projet de référence dans ce secteur.",
+    "suggested_action": "Proposer un premier échange pour comprendre leurs priorités.",
+    "relation_ids": [],
+    "project_ids": [],
+    "signal_ids": ["SIG-003"],
+    "relevance": {
+      "level": "LOW",
+      "reasons": ["Annonce récente sur le site officiel"]
+    },
+    "evidence_strength": {
+      "level": "MEDIUM",
+      "reasons": [
+        "Annonce sur le site officiel de l'entreprise",
+        "Besoins du prospect encore inconnus"
+      ]
+    },
+    "limitations": [
+      "Une annonce publique ne prouve pas une intention d'achat.",
+      "On ne connaît pas encore leurs besoins : ne pas leur en prêter."
+    ],
+    "deduplication_key": "PROSPECT_OPPORTUNITY|ACC-003|ACC-003|PRODUCT_LAUNCH|annonce d une nouvelle collection de parfums|2026-11-20",
+    "created_at": "2026-12-02",
+    "updated_at": "2026-12-02",
+    "lifecycle_status": "NEW",
+    "rule_version": "gor-data-1.0",
+    "is_simulated": true
+  },
+  {
+    "opportunity_id": "OPP-005",
+    "scenario_type": "SUSPENDED_PROJECT_REACTIVATION",
+    "commercial_objective": "REACTIVATE_ACCOUNT",
+    "title": "Une annonce de PureHome Care pourrait relancer un projet en pause",
+    "summary": "Le 25 novembre 2026, PureHome Care a annoncé : « Annonce d'une nouvelle gamme de lessive ». Nous avions un projet avec eux sur ce sujet (développer une signature parfumée pour une nouvelle gamme de lessive), mis en pause car le client a changé ses priorités. Pas de nouvelles depuis le 15 septembre 2025.",
+    "suggested_action": "Reprendre contact pour savoir si le projet peut redémarrer.",
+    "relation_ids": [],
+    "project_ids": ["PRJ-004"],
+    "signal_ids": ["SIG-004"],
+    "relevance": {
+      "level": "MEDIUM",
+      "reasons": [
+        "L'annonce porte sur le même sujet que le projet en pause",
+        "Le projet a été mis en pause, pas abandonné"
+      ]
+    },
+    "evidence_strength": {
+      "level": "MEDIUM",
+      "reasons": [
+        "Annonce sur le site officiel de l'entreprise",
+        "La mise en pause est notée dans le suivi projet"
+      ]
+    },
+    "limitations": [
+      "Le besoin a peut-être changé : le confirmer avec le client avant de relancer."
+    ],
+    "deduplication_key": "SUSPENDED_PROJECT_REACTIVATION|ACC-004|PRJ-004|ACC-004|PRODUCT_LAUNCH|annonce d une nouvelle gamme de lessive|2026-11-25",
+    "created_at": "2026-12-02",
+    "updated_at": "2026-12-02",
+    "lifecycle_status": "NEW",
+    "rule_version": "gor-data-1.0",
+    "is_simulated": true
+  },
+  {
+    "opportunity_id": "OPP-006",
+    "scenario_type": "PROSPECT_OPPORTUNITY",
+    "commercial_objective": "CONVERT_PROSPECT",
+    "title": "NutriPaws Nutrition vient d'annoncer un lancement : bon moment pour un premier contact",
+    "summary": "Le 24 novembre 2026, NutriPaws Nutrition a annoncé : « Lancement d'une nouvelle gamme de nutrition animale ». Givaudan a déjà réussi un projet dans le même secteur : améliorer l'appétence d'une gamme d'aliments secs pour animaux, résultat validé par le client.",
+    "suggested_action": "Proposer un premier échange pour comprendre leurs priorités.",
+    "relation_ids": [],
+    "project_ids": ["PRJ-006"],
+    "signal_ids": ["SIG-005"],
+    "relevance": {
+      "level": "MEDIUM",
+      "reasons": [
+        "Annonce récente sur le site officiel",
+        "Un projet réussi dans le même secteur"
+      ]
+    },
+    "evidence_strength": {
+      "level": "MEDIUM",
+      "reasons": [
+        "Annonce sur le site officiel de l'entreprise",
+        "Besoins du prospect encore inconnus"
+      ]
+    },
+    "limitations": [
+      "Une annonce publique ne prouve pas une intention d'achat.",
+      "On ne connaît pas encore leurs besoins : ne pas leur en prêter.",
+      "Le projet de référence devra être adapté : faisabilité technique et réglementaire à vérifier."
+    ],
+    "deduplication_key": "PROSPECT_OPPORTUNITY|ACC-005|ACC-005|PRODUCT_LAUNCH|lancement d une nouvelle gamme de nutrition animale|2026-11-24",
+    "created_at": "2026-12-02",
+    "updated_at": "2026-12-02",
+    "lifecycle_status": "NEW",
+    "rule_version": "gor-data-1.0",
+    "is_simulated": true
+  }
+]

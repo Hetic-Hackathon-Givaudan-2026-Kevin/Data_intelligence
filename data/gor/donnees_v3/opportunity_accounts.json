@@ -1,0 +1,62 @@
+[
+  {
+    "opportunity_id": "OPP-001",
+    "account_id": "ACC-002",
+    "relevance_level": "HIGH",
+    "match_reason": "Les deux projets ont 5 points communs : même secteur, même type de produit, même besoin, même difficulté de goût, une expertise qui répond au blocage. La modulation aromatique a marché sur le premier ; pour le second, c'est une piste à faire vérifier par l'équipe technique.",
+    "evidence_ids": ["DOC-PRJ-001", "EV-BLK-PRJ-002"],
+    "account_situation": "BLOCKED_PROJECT_CUSTOMER",
+    "recommendation_status": "NEW",
+    "is_simulated": true
+  },
+  {
+    "opportunity_id": "OPP-002",
+    "account_id": "ACC-002",
+    "relevance_level": "HIGH",
+    "match_reason": "Les deux projets ont 5 points communs : même secteur, même type de produit, même besoin, même difficulté de goût, une expertise qui répond au blocage. La modulation aromatique a marché sur le premier ; pour le second, c'est une piste à faire vérifier par l'équipe technique.",
+    "evidence_ids": ["DOC-PRJ-001", "EV-BLK-PRJ-002"],
+    "account_situation": "BLOCKED_PROJECT_CUSTOMER",
+    "recommendation_status": "NEW",
+    "is_simulated": true
+  },
+  {
+    "opportunity_id": "OPP-003",
+    "account_id": "ACC-008",
+    "relevance_level": "MEDIUM",
+    "match_reason": "Les deux projets ont 2 points communs : même difficulté de goût, une expertise qui répond au blocage. La modulation aromatique a marché sur le premier ; pour le second, c'est une piste à faire vérifier par l'équipe technique. Les deux projets ont 2 points communs : même difficulté de goût, une expertise qui répond au blocage. L'amélioration de l'appétence a marché sur le premier ; pour le second, c'est une piste à faire vérifier par l'équipe technique.",
+    "evidence_ids": ["DOC-PRJ-001", "DOC-PRJ-006", "EV-BLK-PRJ-008"],
+    "account_situation": "BLOCKED_PROJECT_CUSTOMER",
+    "recommendation_status": "NEW",
+    "is_simulated": true
+  },
+  {
+    "opportunity_id": "OPP-004",
+    "account_id": "ACC-003",
+    "relevance_level": "LOW",
+    "match_reason": "Prospect en parfumerie fine, annonce du 20 novembre 2026",
+    "evidence_ids": ["EV-SIG-003"],
+    "account_situation": "KNOWN_PROSPECT",
+    "recommendation_status": "NEW",
+    "is_simulated": true
+  },
+  {
+    "opportunity_id": "OPP-005",
+    "account_id": "ACC-004",
+    "relevance_level": "MEDIUM",
+    "match_reason": "Annonce du 25 novembre 2026 liée au projet en pause",
+    "evidence_ids": ["EV-SIG-004", "EV-BLK-PRJ-004"],
+    "account_situation": "DORMANT_CUSTOMER",
+    "recommendation_status": "NEW",
+    "is_simulated": true
+  },
+  {
+    "opportunity_id": "OPP-006",
+    "account_id": "ACC-005",
+    "relevance_level": "MEDIUM",
+    "match_reason": "Prospect en nutrition animale, annonce du 24 novembre 2026",
+    "evidence_ids": ["EV-SIG-005", "DOC-PRJ-006"],
+    "account_situation": "KNOWN_PROSPECT",
+    "recommendation_status": "NEW",
+    "is_simulated": true
+  }
+]

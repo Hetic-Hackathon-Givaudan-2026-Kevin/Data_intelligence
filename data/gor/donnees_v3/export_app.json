@@ -1,0 +1,54 @@
+[
+  {
+    "app_table": "signals",
+    "app_id": "sig-22a1",
+    "gor_id": "DOC-PRJ-001"
+  },
+  {
+    "app_table": "signals",
+    "app_id": "sig-22a2",
+    "gor_id": "PRJ-002"
+  },
+  {
+    "app_table": "opportunities",
+    "app_id": "opp-22a",
+    "gor_id": "OPP-001",
+    "evidence_ids": ["DOC-PRJ-001", "EV-BLK-PRJ-002"]
+  },
+  {
+    "app_table": "signals",
+    "app_id": "sig-22b1",
+    "gor_id": "DOC-PRJ-001"
+  },
+  {
+    "app_table": "signals",
+    "app_id": "sig-22b2",
+    "gor_id": "EV-BLK-PRJ-002"
+  },
+  {
+    "app_table": "opportunities",
+    "app_id": "opp-22b",
+    "gor_id": "OPP-002",
+    "evidence_ids": ["DOC-PRJ-001", "EV-BLK-PRJ-002"]
+  },
+  {
+    "app_table": "clients",
+    "app_id": "21",
+    "gor_id": "ACC-001"
+  },
+  {
+    "app_table": "clients",
+    "app_id": "22",
+    "gor_id": "ACC-002"
+  },
+  {
+    "app_table": "projects",
+    "app_id": "proj-21a",
+    "gor_id": "PRJ-001"
+  },
+  {
+    "app_table": "projects",
+    "app_id": "proj-22a",
+    "gor_id": "PRJ-002"
+  }
+]

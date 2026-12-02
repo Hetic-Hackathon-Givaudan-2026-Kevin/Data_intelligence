@@ -1,13 +1,15 @@
 """Routes /gor/v1 : lecture des données GOR V3 de l'équipe (DATA V3), sans copie ni modification.
 
-Les fichiers restent dans le dépôt app-hackathon (web/data/gor). Ils sont lus au premier appel,
-puis gardés en mémoire (relancer l'API après un `pnpm run gor:build`).
+Les fichiers sont lus au premier appel, puis gardés en mémoire (relancer l'API après un
+`pnpm run gor:build` ou une nouvelle copie).
 
-Dossier des données :
-- variable d'environnement GOR_DATA_DIR si elle est définie (et seulement elle) ;
-- sinon recherche automatique de app-hackathon/web/data/gor à côté du dépôt Data_intelligence
-  (même logique que trouver_dossier() dans data/gor/controle_data_v3.py).
-Si les fichiers sont introuvables, les routes /gor/v1 répondent 503 ; le reste de l'API marche.
+Dossier des données, dans cet ordre (même logique que trouver_dossier() dans
+data/gor/controle_data_v3.py) :
+1. variable d'environnement GOR_DATA_DIR : si elle est définie, seul ce dossier est essayé ;
+2. sinon app-hackathon/web/data/gor, à côté du dépôt Data_intelligence ;
+3. sinon data/gor/donnees_v3, la copie du jeu GOR V3 rangée dans ce dépôt.
+/gor/v1/sante dit quel dossier est lu. Si les fichiers sont introuvables, les routes /gor/v1
+répondent 503 ; le reste de l'API marche.
 
 Les décisions (POST .../decision) sont gardées dans une liste en mémoire : rien n'est écrit
 sur le disque, tout est perdu à l'arrêt de l'API.
@@ -38,14 +40,16 @@ DECISIONS = []       # décisions de démo, en mémoire uniquement
 
 # --- Lecture des fichiers --------------------------------------------------------------------
 def trouver_dossier():
-    """GOR_DATA_DIR si définie, sinon app-hackathon/web/data/gor près du dépôt (comme controle_data_v3)."""
+    """GOR_DATA_DIR (seule, si définie), sinon app-hackathon/web/data/gor près du dépôt,
+    sinon data/gor/donnees_v3 (même logique que controle_data_v3)."""
     variable = os.environ.get("GOR_DATA_DIR")
     if variable:
-        candidats = [Path(variable)]
+        candidats = [Path(variable).resolve()]
     else:
         racine = ICI.parents[1]                      # le dépôt Data_intelligence
         candidats = [parent / "app-hackathon" / "web" / "data" / "gor"
                      for parent in (racine.parent, racine.parent.parent)]
+        candidats.append(racine / "data" / "gor" / "donnees_v3")
     for c in candidats:
         if (c / "accounts.json").is_file():
             return c
@@ -63,8 +67,8 @@ def _donnees():
         dossier = trouver_dossier()
         if dossier is None or any(not (dossier / f"{n}.json").is_file() for n in FICHIERS):
             raise HTTPException(status_code=503, detail=(
-                "Données GOR introuvables : définir GOR_DATA_DIR (dossier app-hackathon/web/data/gor) "
-                "ou placer le dépôt app-hackathon à côté de Data_intelligence."))
+                "Données GOR introuvables : vérifier GOR_DATA_DIR (si elle est définie, seul ce dossier "
+                "est lu), ou placer app-hackathon à côté de Data_intelligence, ou garder data/gor/donnees_v3."))
         brut = {n: json.loads((dossier / f"{n}.json").read_text(encoding="utf-8")) for n in FICHIERS}
         _cache.update(brut)
         _cache["dossier"] = dossier
