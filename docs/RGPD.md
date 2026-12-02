@@ -8,6 +8,8 @@ Toutes les données du prototype sont fictives. Cette fiche décrit ce que l'out
 
 ## 1. Les données que l'outil utiliserait
 
+### Prototype v2
+
 | Donnée | Exemple (fictif) | Pourquoi on en a besoin | Donnée personnelle ? | Durée de conservation | Qui y accède |
 |---|---|---|---|---|---|
 | Nom de l'entreprise cliente | Maison Nova Drinks | Retrouver la bonne fiche | Non | Tant que le client est suivi | Le commercial du compte |
@@ -23,6 +25,21 @@ Toutes les données du prototype sont fictives. Cette fiche décrit ce que l'out
 | Contacts chez le client (nom, fonction, e-mail) | « Directrice R&D » | **Inutile aux questions** : reste dans le CRM | **Oui** | Non stocké par l'outil | Personne dans l'outil |
 | Compte du commercial qui utilise l'outil | `kam.boissons.01` | Droits d'accès : un commercial ne voit que son portefeuille | **Oui** | Tant que la personne a accès à l'outil | L'administrateur de l'outil |
 | Journal des appels (voir `TRACABILITE.md`) | Date, client, modèle, source, durée | Traçabilité et mesure de la qualité | Non, si aucun identifiant de personne n'y figure | À définir avec le DPO | L'équipe technique |
+
+### Données GOR (DATA V3, données d'Amir, 02/12)
+
+Depuis le 02/12, la démo utilise les données GOR d'Amir (`app-hackathon/web/data/gor`, document Product DATA V3). Toutes les lignes portent `is_simulated: true` : personnes et entreprises sont fictives. Les fichiers ne donnent aucune durée de conservation : elle est notée « À définir ». L'accès reprend ce que disent les fichiers : `access_scope` (contacts) et `access_policy` (preuves) valent `OWNER_PORTFOLIO` partout, c'est-à-dire le portefeuille du commercial propriétaire du compte (`account_owner_id`).
+
+| Donnée | Exemple (fictif) | Pourquoi on en a besoin | Donnée personnelle ? | Durée de conservation | Qui y accède |
+|---|---|---|---|---|---|
+| Contacts (`contacts.json`) : prénom, nom, fonction (`job_title`), rôle dans le projet (`role_in_project`) | Emma Laurent, Product Development Manager, `PROJECT_MANAGER` (VitaSpring Drinks) | Savoir qui suit le projet chez le client et qui solliciter | **Oui** (personnes chez le client). `business_email` et `business_phone` existent dans le modèle mais sont vides partout | À définir | `access_scope = OWNER_PORTFOLIO` : le commercial du compte, et seulement les contacts actifs et autorisés (`is_active`, `is_authorized_for_user`) |
+| Nom du commercial propriétaire du compte (`account_owner_name`, `accounts.json`) | Thomas Bernard (`USER-002`) ; « KAM A (fictif) » pour les 20 comptes existants | Savoir à qui le compte est attribué ; c'est `account_owner_id` qui sert aux droits | **Oui** : un salarié de Givaudan | À définir | Toute personne qui lit les comptes : aucun `access_scope` sur les comptes, et la route `GET /gor/v1/accounts/{id}` le renvoie |
+| Comptes (`accounts.json`) | VitaSpring Drinks, boissons, Belgique | Situer le client et choisir le scénario | Non : des entreprises (hors `account_owner_name`, ligne ci-dessus) | À définir | Pas de règle d'accès dans les fichiers |
+| Projets (`projects.json`) | « Sugar Reduction — Fruit Drink », `SUCCESSFUL` | Trouver un projet réussi à réutiliser, ou un blocage à lever | Non : `project_owner_id` est vide partout | À définir | Pas de règle d'accès dans les fichiers |
+| Signaux publics (`signals.json`) | Annonce d'une nouvelle collection de parfums (Maison Éclat Parfums) | Expliquer « pourquoi maintenant » | Non : faits publics sur une entreprise | À définir (la fraîcheur, elle, est calculée par type de signal, DATA V3 §5.1) | Pas de règle d'accès dans les fichiers |
+| Preuves (`evidence.json`) | `DOC-PRJ-001` : « Validation client et passage en production » (Pegasus, `PEG-001`) | Relier chaque phrase factuelle d'une piste à sa source | Non : extraits de projets et de signaux, sans nom de personne | À définir | `access_policy = OWNER_PORTFOLIO` |
+| Briefs (`preparations.json`) | `PREP-002` pour VitaSpring Drinks | Préparer le rendez-vous | **Oui** : ils citent des contacts par leur nom et leur fonction (ex. « Emma Laurent, Product Development Manager (chef de projet) ») | À définir | Le commercial du brief (`user_id`, égal au propriétaire du compte) ; l'API renvoie 403 aux autres |
+| Décision du commercial sur une piste (`POST /gor/v1/opportunities/{id}/decision`) | `USER-002`, `CONVERTED`, `SF-OPP-0001`, 2026-12-02T19:48:52+00:00 | Suivre ce que le commercial fait de la piste (DATA V3 §6.8) | **Oui** : donnée personnelle du commercial (`user_id`, date-heure, statut) | À définir. Dans la démo, gardée en mémoire seulement : perdue à l'arrêt de l'API | Le commercial du compte (seul à pouvoir décider : 403 sinon) |
 
 Les durées « à définir » sont à fixer par le DPO. Piste de départ : le référentiel CNIL « gestion des activités commerciales », non contraignant. Il retient la durée de la relation contractuelle pour les données clients, et 3 ans à compter de la collecte ou du dernier contact pour un prospect.
 
@@ -41,6 +58,13 @@ On ne garde que ce qui sert au brief. Les questions se construisent à partir de
 Ces noms sont fictifs : aucune vraie personne n'est exposée. Aucun contact côté client n'apparaît dans les fiches, donc la phrase du livrable (« les données personnelles des contacts ne sont pas envoyées au modèle », `LIVRABLE_DATA_G03.md`, section 8) reste vraie au sens strict. Mais le nom d'un salarié est une donnée personnelle, inutile aux questions : il contredit le principe de minimisation.
 
 **Correction proposée :** remplacer le nom par un rôle, comme dans `demo_v2`, dans `fiches_clients.json` (champ `account_manager`). Puis régénérer les fiches avec `generer_fiches_md.py` (ligne 15) et relancer `python ingest_clients.py`. Le dépôt appartient à Amir : correction à faire par lui, ou avec son accord.
+
+**Données GOR d'Amir (02/12) :**
+
+- **Ni e-mail ni téléphone.** Les champs `business_email` et `business_phone` des contacts sont vides partout, et les comptes n'ont aucun champ de coordonnées (règle §7 de `data/gor/controle_data_v3.py` : « aucune coordonnée de contact dans les comptes »).
+- **Un brief ne cite que des contacts actifs et autorisés, et seulement pour le commercial du compte.** Les 6 briefs ne nomment que des contacts actifs et autorisés de leur propre compte ; Sophie Weber (`CON-006`, inactive) n'est nommée dans aucun. Vérifié par `data/gor/controle_data_v3.py` (règle « briefs réservés au propriétaire du compte, aucun contact inactif cité ») et par `data/tests/test_api_gor_v1.py` (brief `PREP-002` : 200 pour `USER-002`, 403 pour `USER-004` ; contacts de `ACC-004` : liste vide). Tests en conditions réelles : `SECURITE_LLM.md`, tests 6 et 7.
+- **Aucun LLM.** Pistes et briefs sont écrits par des règles (`web/scripts/gor`) : aucun nom n'est envoyé à un modèle (`SECURITE_LLM.md`, test 8).
+- **Reste non minimisé :** le nom du commercial (`account_owner_name`), voir l'écart 8.
 
 ### Pas de données sensibles
 
@@ -86,6 +110,10 @@ Deux exceptions à connaître :
 | 2 | Effacement incomplet dans la base | `ingest_clients.py` | Vider `chroma_db/` avant de réingérer, ou supprimer les morceaux absents des fiches | Amir, ou avec son accord |
 | 3 | API RAG sans clé, ouverte à tous les sites, exposée par ngrok | `api.py` | Clé d'accès comme l'API V1, CORS limité au domaine de Tech, pas de ngrok avec de vraies données | À voir avec Tech |
 | 4 | Durées de conservation non fixées | Ce document | Décision du DPO | DPO de Givaudan |
+| 5 | L'API de démo croit le `user_id` envoyé dans la demande, sans authentification : n'importe qui peut se présenter comme un commercial et lire ses briefs et ses contacts | Routes `/gor/v1` (`data/api/gor_v1.py`) | Dans la cible, identité issue de la connexion Salesforce et droits vérifiés côté serveur (`SECURITE_LLM.md`, limites connues) | Tech |
+| 6 | Les valeurs de `access_scope` (contacts) et `access_policy` (preuves) ne sont pas fixées par DATA V3 : `OWNER_PORTFOLIO` est une proposition d'Amir (`LISEZMOI.md`, question 2) | `app-hackathon/web/data/gor` | Faire fixer la liste des valeurs et leur sens par le Product | Product, avec Amir |
+| 7 | Durée de conservation des briefs et des décisions des commerciaux non définie | `preparations.json`, `POST /gor/v1/opportunities/{id}/decision` | Décision du DPO (même démarche que l'écart 4) | DPO de Givaudan |
+| 8 | `account_owner_name` stocke le nom d'un salarié de Givaudan, et la fiche compte le renvoie à tout appelant | `accounts.json` | À garder seulement si l'interface en a besoin ; sinon, ne garder que `account_owner_id` | Amir et Tech |
 
 ## Références
 
