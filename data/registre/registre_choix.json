@@ -1,6 +1,6 @@
 {
   "titre": "Registre des choix de données",
-  "date": "2026-12-02",
+  "date": "2026-11-30",
   "natures": {
     "fictif": "Inventé par l'équipe",
     "reel": "Source publique réelle",
@@ -509,42 +509,6 @@
       ],
       "limites": "Les réponses attendues ont été écrites par la même personne que l'évaluation : à faire relire, et à compléter par des clients écrits par quelqu'un d'autre.",
       "statut": "en place"
-    },
-    {
-      "id": "D-20",
-      "theme": "Clients",
-      "element": "Jeu de référence DATA V3 pour GOR : 7 clients et 3 prospects fictifs",
-      "nature": "fictif",
-      "fichiers": [
-        "data/gor/reference_dataset.json",
-        "data/gor/data_dictionary.json",
-        "data/gor/data_mapping.csv",
-        "data/gor/liste_clients.csv",
-        "data/gor/fiches_prospects.md",
-        "data/gor/engine.py"
-      ],
-      "origine": "Document DATA V3, version 1.0 du 02/12/2026, section 1.3 et scénarios P0; noms, comptes, contacts, projets et événements explicitement fictifs.",
-      "pourquoi": "Couvrir les scénarios GOR de référence, dont la nutrition animale, tout en séparant clients et prospects et sans présumer de besoins non confirmés.",
-      "alternatives_ecartees": [
-        {
-          "option": "Importer les 20 comptes existants",
-          "raison": "Le PDF demande de les conserver seulement s'ils sont autorisés et exploitables; ces données ne sont pas fournies dans le jeu local."
-        },
-        {
-          "option": "Attribuer un besoin aux prospects",
-          "raison": "Aucun besoin prospect n'est confirmé dans le PDF."
-        },
-        {
-          "option": "Traiter les signaux example.invalid comme vérifiés",
-          "raison": "Les URLs sont des placeholders fictifs et ne permettent pas de vérifier les annonces."
-        }
-      ],
-      "preuves": [
-        "data/gor/README.md",
-        "data/tests/test_gor_v3.py"
-      ],
-      "limites": "Démo uniquement : les systèmes sources et droits réels ne sont pas connectés; les signaux externes ne sont pas vérifiables; la date outcome_confirmed_at du projet réussi est dérivée de project_end_date.",
-      "statut": "en place"
     }
   ],
   "faq": [
@@ -613,12 +577,6 @@
         "D-10",
         "D-16",
         "D-19"
-      ]
-    },
-    {
-      "question": "Les besoins des prospects sont-ils confirmés ?",
-      "choix": [
-        "D-20"
       ]
     }
   ]

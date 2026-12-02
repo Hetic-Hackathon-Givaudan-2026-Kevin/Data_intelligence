@@ -1,6 +1,6 @@
 # Registre des choix de données – Opportunity Radar (G03)
 
-Mis à jour le 2026-12-02. Généré par `data/registre/registre_choix.py` : ne pas modifier à la main.
+Mis à jour le 2026-11-30. Généré par `data/registre/registre_choix.py` : ne pas modifier à la main.
 
 Pour chaque donnée : d'où elle vient, pourquoi elle a été choisie, ce qui a été écarté et pourquoi, la preuve dans le dépôt, et ses limites. Complète `docs/TRACABILITE.md`, qui dit d'où vient chaque résultat de l'outil.
 
@@ -18,7 +18,6 @@ Pour chaque donnée : d'où elle vient, pourquoi elle a été choisie, ce qui a 
 | Que se passe-t-il si l'IA ne répond pas ? | [D-18](#d-18) |
 | Comment savez-vous que la détection est pertinente ? | [D-19](#d-19), [D-10](#d-10) |
 | Qu'est-ce qui reste à corriger ? | [D-04](#d-04), [D-10](#d-10), [D-16](#d-16), [D-19](#d-19) |
-| Les besoins des prospects sont-ils confirmés ? | [D-20](#d-20) |
 
 ## Vue d'ensemble
 
@@ -43,7 +42,6 @@ Pour chaque donnée : d'où elle vient, pourquoi elle a été choisie, ce qui a 
 | [D-17](#d-17) | Modèles | Compte rendu par règles par défaut, qwen2.5:3b en option | Choix de méthode ou d'outil | en place |
 | [D-18](#d-18) | Modèles | Plan B : questions préparées et relues | Choix de méthode ou d'outil | en place |
 | [D-19](#d-19) | Évaluation | Évaluation de la détection sur 4 spécialités (24 clients) | Inventé par l'équipe | en place |
-| [D-20](#d-20) | Clients | Jeu de référence DATA V3 pour GOR : 7 clients et 3 prospects fictifs | Inventé par l'équipe | en place |
 
 ## D-01
 
@@ -358,21 +356,3 @@ Pour chaque donnée : d'où elle vient, pourquoi elle a été choisie, ce qui a 
 - **3 spécialités, toutes Taste & Wellbeing** : Ne teste pas la parfumerie, où le vocabulaire diffère (« collection », allergènes)
 - **Produits sucrés, snacks, parfumerie fine** : Non retenus pour garder 6 clients par spécialité ; à ajouter si le temps le permet
 - **Tester sur les seuls clients de la démo** : Les règles ont été écrites pour eux : le score serait trompeur
-
-## D-20
-
-**Jeu de référence DATA V3 pour GOR : 7 clients et 3 prospects fictifs** · Inventé par l'équipe · statut : en place
-
-| | |
-|---|---|
-| D'où | Document DATA V3, version 1.0 du 02/12/2026, section 1.3 et scénarios P0; noms, comptes, contacts, projets et événements explicitement fictifs. |
-| Pourquoi | Couvrir les scénarios GOR de référence, dont la nutrition animale, tout en séparant clients et prospects et sans présumer de besoins non confirmés. |
-| Limites | Démo uniquement : les systèmes sources et droits réels ne sont pas connectés; les signaux externes ne sont pas vérifiables; la date outcome_confirmed_at du projet réussi est dérivée de project_end_date. |
-| Fichiers | `data/gor/reference_dataset.json`, `data/gor/data_dictionary.json`, `data/gor/data_mapping.csv`, `data/gor/liste_clients.csv`, `data/gor/fiches_prospects.md`, `data/gor/engine.py` |
-| Preuves | `data/gor/README.md`, `data/tests/test_gor_v3.py` |
-
-Écarté :
-
-- **Importer les 20 comptes existants** : Le PDF demande de les conserver seulement s'ils sont autorisés et exploitables; ces données ne sont pas fournies dans le jeu local.
-- **Attribuer un besoin aux prospects** : Aucun besoin prospect n'est confirmé dans le PDF.
-- **Traiter les signaux example.invalid comme vérifiés** : Les URLs sont des placeholders fictifs et ne permettent pas de vérifier les annonces.
