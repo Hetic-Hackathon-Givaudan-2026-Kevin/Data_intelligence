@@ -1,5 +1,7 @@
 # Traçabilité GOR V3 : statuts, fraîcheur, preuves et droits
 
+> Depuis le 02/12, l'équipe utilise les données GOR d'Amir (`app-hackathon/web/data/gor`), qui se contrôlent avec `data/gor/controle_data_v3.py` (rapport : `docs/CONTROLE_DATA_V3.md`). Les fonctions de `data/gor/tracabilite.py` appliquent les mêmes règles, mais `controler_jeu` attend l'ancien format : un seul fichier JSON avec les clés `accounts`, `projects`, `signals`, `evidence`, `relations` et `contacts`, alors que les données d'Amir sont en fichiers séparés (avec `project_relations.json`).
+
 Auteur : Ossama Farhaoui (Data, traçabilité et conformité) · 02/12/2026
 
 Cette brique **contrôle** ce que produisent le jeu de données et le rapprochement entre projets. Elle ne les construit pas. Elle applique les règles de « GOR — Réponses DATA » (DATA V3) et de la spécification GOR V3.

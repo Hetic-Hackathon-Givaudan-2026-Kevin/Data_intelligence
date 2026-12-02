@@ -32,6 +32,18 @@ Le prototype a trois briques :
 | Compte rendu (v2) | `data/demo_v2/compte_rendu.py`, `POST /v2/meetings/report`, en mode `rules_v1` (règles) ou `llm_v2` (`qwen2.5:3b` local) | Notes, réponses et points cochés du rendez-vous, opportunité | Chaque élément porte `status` (`confirmed` ou `to_verify`) et `excerpt`, le passage copié mot pour mot des notes. `generated_by` et `engine` disent quel moteur a été demandé et utilisé, et pourquoi on est revenu aux règles. `validated` dit si le commercial a validé |
 | Compte rendu (V1) | `ia/main.py`, `POST /compte-rendu` | Checklist et notes | `source`, `model`, et un `statut` par élément (`confirme`, `a_verifier`). **Pas d'extrait des notes** |
 
+### Résultats GOR (DATA V3, données d'Amir, 02/12)
+
+Depuis le 02/12, les pistes, preuves et briefs de la démo viennent des données GOR d'Amir (`app-hackathon/web/data/gor`), écrites par les scripts `web/scripts/gor` : **des règles, sans LLM** (`SECURITE_LLM.md`, test 8). Date de calcul fixée au 2026-12-02.
+
+| Résultat | Ce qui le produit | Les données qu'il utilise | Comment le commercial voit d'où il vient |
+|---|---|---|---|
+| Relation entre projets (`project_relations.json`) | `buildRelations` dans `web/scripts/gor/regles.mjs` (avec `evaluatePair` et `matchingDimensions`) : seuls les projets `SUCCESSFUL` dont la preuve est `VALIDATED` servent de référence (`provenOutcome`) | Projets (`projects.json`) : secteur, type de produit, besoin, problème, solution ; preuves de résultat (`evidence.json`) | `matching_dimensions` (ex. `SAME_INDUSTRY`, `SIMILAR_NEED`), `matching_score`, `explanation` en français (« Les deux projets ont 5 points communs : … »), `source_project_id` et `target_project_id`. `validation_status` vaut `TO_VALIDATE` : la relation reste à valider |
+| Piste (`opportunities.json`) | `buildOpportunities` dans `regles.mjs` | Relations (`relation_ids`), projets (`project_ids`), signaux (`signal_ids`), comptes | `title`, `summary`, `suggested_action` ; `relevance` et `evidence_strength`, chacun avec `level` et `reasons` ; `limitations` (ex. « Rien ne garantit que la même méthode marchera… ») ; `rule_version` (`gor-data-1.0`) |
+| Preuves d'une piste (`opportunity_evidence.json` et `evidence.json`) | `buildOpportunities` (liens `evidence_ids`) ; preuves construites par `web/scripts/gor/build.mjs` | Résultats de projets, blocages, signaux | Pour chaque lien : `evidence_role` (`SOURCE_OUTCOME`, `TARGET_BLOCKER`, `SIGNAL`, `REFERENCE_OUTCOME`) et `relevance_reason`. Pour chaque preuve : `source_system`, `source_object`, `source_record_id` (ex. `PEG-001` dans Pegasus), `source_field`, `excerpt_or_reference`, `observed_at`, `source_url`, `validation_status` |
+| Brief (`preparations.json`) | `buildBriefs` dans `web/scripts/gor/briefs.mjs` | La piste, son compte, ses preuves, les contacts actifs et autorisés du compte | `structured_content.source_references` : les identifiants des preuves de la piste (ex. `PREP-002` : `DOC-PRJ-001`, `EV-BLK-PRJ-002`) ; chaque question de `discovery_questions` a aussi ses `source_references`. `model_version` (`gor-data-1.0`), `generated_at`, `status` (`DRAFT`) |
+| Réponse de l'API `GET /gor/v1/opportunities/{id}` | `lire_piste` dans `data/api/gor_v1.py` : lecture seule des fichiers, sans calcul | `opportunities.json`, `opportunity_accounts.json`, `opportunity_evidence.json`, `evidence.json` | La piste complète, ses comptes (`accounts`, avec `match_reason`) et ses preuves détaillées (`evidence` : chaque lien de `opportunity_evidence` complété par la preuve de `evidence.json`). Testé : `OPP-002` contient `DOC-PRJ-001`, `source_record_id` `PEG-001` (`data/tests/test_api_gor_v1.py`) |
+
 ### Faits et hypothèses
 
 - **v2 : séparation complète.** Chaque signal et chaque phrase de justification porte `evidence_type`. Chaque élément du compte rendu porte `confirmed` ou `to_verify`. Une hypothèse seule ne suffit pas à créer une opportunité.
@@ -82,6 +94,28 @@ Le prototype a trois briques :
 | S-08, S-11 | L'adresse publique fonctionne, mais l'échantillon cité est sur un disque local (`D:/open_data/...`), absent du dépôt | Mettre l'échantillon dans le dépôt, ou retirer la mention du disque local |
 | S-02, S-05 | Tendance de marché arrêtée au 2022-12-31, presque 4 ans avant la date de référence du jeu (2026-11-12). La date est visible, mais la justification la cite dans « pourquoi maintenant » | Signaler l'âge de la donnée dans la phrase, ou chercher une période plus récente |
 
+### Signaux GOR (`app-hackathon/web/data/gor/signals.json`, 02/12)
+
+**Méthode.** Lecture des 3 signaux du jeu GOR, champ par champ, puis contrôle indépendant : `python data/gor/controle_data_v3.py --rapport docs/CONTROLE_DATA_V3.md` (9 règles conformes, 5 écarts, tous liés aux URL des signaux). Détail : [`CONTROLE_DATA_V3.md`](CONTROLE_DATA_V3.md).
+
+| Signal | Compte | `source_name` | `source_url` | `published_at` | `collected_at` | `validated_at` | `source_reliability` | `freshness_status` | Nature |
+|---|---|---|---|---|---|---|---|---|---|
+| SIG-003 | Maison Éclat Parfums (ACC-003) | Site officiel de l'entreprise | **vide** | 2026-11-20 | 2026-11-21 | **vide** | HIGH | FRESH | Fait public daté |
+| SIG-004 | PureHome Care (ACC-004) | Site officiel de l'entreprise | **vide** | 2026-11-25 | 2026-11-26 | **vide** | HIGH | FRESH | Fait public daté |
+| SIG-005 | NutriPaws Nutrition (ACC-005) | Site officiel de l'entreprise | **vide** | 2026-11-24 | 2026-11-25 | **vide** | HIGH | FRESH | Fait public daté |
+
+**Résultat.**
+
+- Les 3 signaux ont une source nommée, une date de publication et de collecte, une fiabilité, et une fraîcheur conforme au calcul (`PRODUCT_LAUNCH`, fenêtre de 90 jours, DATA V3 §5.1).
+- **Aucun n'a d'URL.** DATA V3 §10.7 demande une source, une URL et une date pour chaque signal (écart pour les 3), et le tableau du §1.3 demande pour SIG-003 « une URL fictive dans l'environnement de démonstration ». Amir a laissé le champ vide (`LISEZMOI.md`, question 6).
+- **`validated_at` est vide** alors que `signal_status` vaut `VALIDATED` (point signalé par le contrôle).
+- **La piste OPP-004 (Maison Éclat Parfums) ne repose que sur SIG-003** (une seule preuve, `EV-SIG-003`, rôle `SIGNAL`). Or le spec GOR V3 §8.5 dit qu'un signal sans source vérifiable ne peut pas soutenir seul une recommandation. OPP-005 et OPP-006 s'appuient aussi sur un signal sans URL, mais elles ont une autre preuve (un blocage, un projet réussi). **Signalé à Amir.**
+
+| Ce qu'il faudrait faire | Qui |
+|---|---|
+| Mettre une URL fictive dans les 3 signaux (comme le demande le §1.3 pour SIG-003), et une date dans `validated_at` | Amir (`web/scripts/gor`) |
+| En attendant, ne pas notifier OPP-004, ou la présenter comme une hypothèse à vérifier | Amir et Product |
+
 ## 3. Journal des appels (recommandation)
 
 C'est une recommandation écrite : rien n'est codé.
@@ -111,6 +145,24 @@ Exemple de ligne (valeurs du test 2 de `SECURITE_LLM.md`) :
 **Ce qu'il permettrait :** répondre à « d'où vient ce résultat ? » à partir de la date et du client, mesurer la part de réponses en plan B, et suivre les temps de réponse.
 
 **Durée de conservation :** à définir avec le DPO de Givaudan. Si un identifiant de commercial est ajouté, pour contrôler les accès, le journal devient une donnée personnelle (voir `RGPD.md`).
+
+### Décisions sur les pistes GOR et entité `AuditEvent` (02/12)
+
+Le spec GOR V3 (§7.1) prévoit une entité `AuditEvent` qui trace l'utilisateur, l'action et le résultat. Dans la démo, la première action tracée est la **décision du commercial sur une piste** : `POST /gor/v1/opportunities/{id}/decision` (`data/api/gor_v1.py`), avec les statuts `IN_PROGRESS`, `ON_HOLD`, `REJECTED` et `CONVERTED` (DATA V3 §6.8).
+
+Ce qu'on note pour chaque décision, et seulement cela :
+
+| Champ | Exemple (réponse réelle de l'API) | Pourquoi |
+|---|---|---|
+| `decided_at` (date-heure ISO 8601, UTC) | `2026-12-02T19:48:52+00:00` | Savoir quand la décision a été prise |
+| `user_id` | `USER-002` | Savoir qui a décidé (seul le commercial du compte le peut : 403 sinon) |
+| `opportunity_id` | `OPP-002` | Savoir sur quelle piste |
+| `status` | `CONVERTED` | Savoir ce qui a été décidé |
+| `action_reference` | `SF-OPP-0001` | Relier la piste à l'action commerciale créée ; obligatoire pour `CONVERTED` (422 sinon) |
+
+**Jamais dans la trace :** le contenu des notes du rendez-vous. Le champ facultatif `comment` (500 caractères au plus) est renvoyé par l'API, mais une trace `AuditEvent` ne devrait pas le garder.
+
+**Limite de la démo :** les décisions sont gardées **en mémoire seulement** (`"enregistrement": "en mémoire, démo uniquement"`). Elles sont perdues à l'arrêt de l'API. Dans la cible, elles iraient dans une table `AuditEvent` en base, avec l'identité issue de la connexion Salesforce (`SECURITE_LLM.md`, limites connues). La décision contient `user_id` : c'est une donnée personnelle du commercial (`RGPD.md`, section 1, « Données GOR »).
 
 ## 4. Réponses pré-générées (architecture du 30/11)
 
