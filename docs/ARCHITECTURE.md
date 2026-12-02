@@ -1,5 +1,30 @@
 # Architecture Data / IA
 
+## Architecture GOR V3 avec les données d'Amir (02/12)
+
+Traits pleins : ce qui existe avec le patch d'Amir. Pointillés : la cible V3, pas encore faite. En bleu : la partie d'Ossama (contrôle DATA V3, routes `/gor/v1`, Swagger). Toutes les données sont simulées.
+
+![Architecture GOR V3 avec les données d'Amir](img/architecture_v3.png)
+
+Source modifiable : [`img/architecture_v3.svg`](img/architecture_v3.svg).
+
+> **Le patch d'Amir n'est pas encore poussé dans app-hackathon.** Les données et les règles GOR n'existent que dans une branche locale (`local/donnees-amir`) : sur GitHub, aucune branche d'app-hackathon ne contient encore `web/data/gor`.
+
+| Composant | Où le trouver | État |
+|---|---|---|
+| Données GOR (DATA V3) : 30 comptes, 10 contacts, 46 projets, 3 signaux, 9 preuves, 5 relations, 6 pistes, 6 briefs, 18 tests P0 | `app-hackathon/web/data/gor` | Existe avec le patch d'Amir |
+| Règles : activité des projets, fraîcheur des signaux, rapprochement, pistes, briefs, tests P0 | `app-hackathon/web/scripts/gor` : `build.mjs`, `regles.mjs`, `p0.mjs` (et `briefs.mjs`) | Existe avec le patch d'Amir |
+| Export vers l'app : FreshWave et VitaSpring ajoutés aux fichiers de l'app, 2 pistes P0 | `app-hackathon/web/data/gor/export_app.json` | Existe avec le patch d'Amir |
+| Routes `/gor/v1` : comptes, pistes, preuves, briefs, contacts, décision de démo | `data/api/gor_v1.py` (Data_intelligence), API sur le port 8001 en local | Existe (en local, 20 tests) |
+| Contrôle DATA V3, indépendant des règles d'Amir | `data/gor/controle_data_v3.py`, rapport `docs/CONTROLE_DATA_V3.md` | Existe (9 règles conformes, 5 écarts sur les URL des signaux) |
+| App Next.js : volet GOR et radar | dépôt `app-hackathon` (Vercel) | Existe avec le patch d'Amir |
+| Journal `AuditEvent` (décisions, statut par commercial) | — | Cible (la démo garde les décisions en mémoire) |
+| Normalisation des identités entre Salesforce, Pegasus et Atlas | — | Cible |
+| API GOR en ligne, avec droits par utilisateur | — | Cible |
+| Panneau GOR dans Salesforce : badge, pistes, brief, décision | — | Cible |
+
+## Prototype v2 (état au 01/12)
+
 État au 01/12/2026. Traits pleins : ce qui fonctionne aujourd'hui. Pointillés : ce qui est prévu (architecture décidée le 30/11), pas encore fait.
 
 ![Architecture Data / IA](img/architecture.png)
@@ -29,9 +54,9 @@ Le schéma ci-dessus montre l'état au 01/12. La V3 fixe une architecture cible 
 
 | Couche V3 | Rôle | Ce qui existe déjà | Ce qui manque |
 |---|---|---|---|
-| Sources | Salesforce, Pegasus, Atlas, sources externes autorisées | Données fictives (`data/demo_v2/`, jeu de 10 comptes de la V3) | Accès réels à valider avec Givaudan |
-| Préparation Data | Qualité, normalisation, provenance | `data/verifier_jeu.py` ; contrôles V3 dans `data/gor/tracabilite.py` (branche `data/ossama-gor-v3`) | Normalisation et résolution des identités |
-| Moteur d'opportunités | Signaux, rapprochement de projets, 5 scénarios, déduplication, deux axes | Détection par 6 règles (`detection.py`) ; déduplication des signaux | Rapprochement entre projets (`PRJ-001` / `PRJ-002`) |
-| Moteur de préparation | Brief en 6 blocs, cité et versionné | Compte rendu `rules_v1` / `llm_v2`, RAG à 3 questions, `data/precalcul/` | Format du brief V3 |
-| Services GOR | API `/gor/v1/...` | API v2 (`/v2/...`) | Routes V3 |
-| Interface | Badge, panneau, fiche et brief dans Salesforce | Application Next.js qui simule le CRM (dépôt `app-hackathon`) | Intégration réelle dans Salesforce |
+| Sources | Salesforce, Pegasus, Atlas, sources externes autorisées | Données fictives (`data/demo_v2/`, jeu de 10 comptes de la V3). **Depuis le 02/12 :** données GOR d'Amir (`app-hackathon/web/data/gor` : 10 comptes DATA V3 et 20 comptes existants) | Accès réels à valider avec Givaudan ; URL des 3 signaux (`docs/CONTROLE_DATA_V3.md`) |
+| Préparation Data | Qualité, normalisation, provenance | `data/verifier_jeu.py` ; contrôles V3 dans `data/gor/tracabilite.py` (branche `data/ossama-gor-v3`, fusionnée dans `data/ossama-semaine2`) ; **contrôle DATA V3 des données d'Amir** (`data/gor/controle_data_v3.py`) ; activité et fraîcheur calculées par `web/scripts/gor/regles.mjs` | Normalisation et résolution des identités |
+| Moteur d'opportunités | Signaux, rapprochement de projets, 5 scénarios, déduplication, deux axes | Détection par 6 règles (`detection.py`) ; déduplication des signaux. **Existe maintenant dans app-hackathon :** rapprochement entre projets (`buildRelations`, dont `PRJ-001` / `PRJ-002`) et pistes (`buildOpportunities`, 6 pistes sur 4 scénarios), avec preuves | `NEW_NEED_DETECTION` jamais déclenché faute de données (`LISEZMOI.md`, question 9) ; patch d'Amir pas encore poussé |
+| Moteur de préparation | Brief en 6 blocs, cité et versionné | Compte rendu `rules_v1` / `llm_v2`, RAG à 3 questions, `data/precalcul/`. **Existe maintenant dans app-hackathon :** 6 briefs (`buildBriefs`, `preparations.json`) avec `source_references`, version des règles et 0 à 3 questions | Validation du format par le Product ; patch d'Amir pas encore poussé |
+| Services GOR | API `/gor/v1/...` | API v2 (`/v2/...`). **Existe maintenant en local :** routes `/gor/v1` (`data/api/gor_v1.py`) qui lisent les données d'Amir | API en ligne, authentification (l'identité viendrait de Salesforce), journal `AuditEvent` |
+| Interface | Badge, panneau, fiche et brief dans Salesforce | Application Next.js qui simule le CRM (dépôt `app-hackathon`) ; 2 pistes P0 exportées vers l'app (`export_app.json`) | Intégration réelle dans Salesforce |
