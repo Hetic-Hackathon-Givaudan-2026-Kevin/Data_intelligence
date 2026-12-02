@@ -1,4 +1,4 @@
-"""Tests des routes /gor/v1 (data/api/gor_v1.py) : lecture des données GOR d'Amir.
+"""Tests des routes /gor/v1 (data/api/gor_v1.py) : lecture des données GOR V3.
 
 Les données sont lues dans app-hackathon/web/data/gor (GOR_DATA_DIR ou recherche automatique).
 Les tests sont sautés si ce dossier est introuvable ; ils comparent aux fichiers plutôt qu'à des

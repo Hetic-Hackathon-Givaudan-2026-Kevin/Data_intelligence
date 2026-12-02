@@ -1,7 +1,7 @@
-"""Contrôle de conformité des données GOR d'Amir au document Product DATA V3 (02/12/2026).
+"""Contrôle de conformité des données GOR V3 au document Product DATA V3 (02/12/2026).
 
 Le contrôle est indépendant des scripts qui produisent les données (web/scripts/gor dans
-app-hackathon) : les règles sont recopiées du PDF, pas du code d'Amir. Il lit les fichiers
+app-hackathon) : les règles sont recopiées du PDF, pas du code qui produit les données. Il lit les fichiers
 tels qu'ils sont, sans rien modifier.
 
 Usage :
@@ -21,7 +21,7 @@ from datetime import date
 from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
-DATE_DE_CALCUL = "2026-12-02"   # date de référence fixée par Amir (LISEZMOI de web/data/gor)
+DATE_DE_CALCUL = "2026-12-02"   # date fixée dans le LISEZMOI de web/data/gor
 
 # --- Valeurs fermées recopiées du PDF -------------------------------------------------------
 ACCOUNT_TYPE = {"CUSTOMER", "PROSPECT", "DISTRIBUTOR"}                              # §1.2

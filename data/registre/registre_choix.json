@@ -606,14 +606,14 @@
         "data/gor/valeurs_data_v3.json"
       ],
       "origine": "Recopiées le 02/12/2026 du document Product « GOR — Réponses DATA et décisions de cadrage » (DATA V3) : fiches des 10 comptes, projets et signaux (§1.3), contacts (§7.3) et exemple de projet (§8), soit 297 valeurs.",
-      "pourquoi": "Le contrôle data/gor/controle_data_v3.py compare les données GOR d'Amir à ces valeurs, sans lire le PDF ni le code d'Amir : il vérifie que les données de démo disent bien ce que le Product a écrit.",
+      "pourquoi": "Le contrôle data/gor/controle_data_v3.py compare les données GOR V3 à ces valeurs, sans lire le PDF ni le code qui les produit : il vérifie que les données de démo disent bien ce que le Product a écrit.",
       "alternatives_ecartees": [
         {
           "option": "Lire le PDF à chaque contrôle",
           "raison": "Il faut un outil d'extraction PDF sur chaque poste, et la mise en page du PDF coupe certaines lignes"
         },
         {
-          "option": "Comparer aux fichiers d'Amir eux-mêmes",
+          "option": "Comparer aux fichiers GOR eux-mêmes",
           "raison": "Le contrôle ne serait plus indépendant : il validerait les données avec elles-mêmes"
         }
       ],

@@ -1,4 +1,4 @@
-"""Routes /gor/v1 : lecture des données GOR d'Amir (DATA V3), sans copie ni modification.
+"""Routes /gor/v1 : lecture des données GOR V3 de l'équipe (DATA V3), sans copie ni modification.
 
 Les fichiers restent dans le dépôt app-hackathon (web/data/gor). Ils sont lus au premier appel,
 puis gardés en mémoire (relancer l'API après un `pnpm run gor:build`).
@@ -30,7 +30,7 @@ SCENARIOS = Literal["SUCCESS_REPLICATION", "BLOCKED_PROJECT_RECOVERY",       # D
 CHAMPS_PREUVE = ["source_system", "source_object", "source_record_id", "source_field",
                  "excerpt_or_reference", "observed_at", "source_url"]
 
-router = APIRouter(prefix="/gor/v1", tags=["GOR V3 (données d'Amir)"])
+router = APIRouter(prefix="/gor/v1", tags=["GOR V3"])
 
 _cache = {}          # données chargées au premier appel
 DECISIONS = []       # décisions de démo, en mémoire uniquement

@@ -461,14 +461,14 @@ def compte_rendu_v2(demande: DemandeCompteRendu,
 
 
 # ---------------------------------------------------------------------------------------------
-# GOR V3 : routes /gor/v1 (data/api/gor_v1.py) qui lisent les données d'Amir dans app-hackathon.
+# GOR V3 : routes /gor/v1 (data/api/gor_v1.py) qui lisent les données GOR V3 dans app-hackathon.
 # ---------------------------------------------------------------------------------------------
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gor_v1  # noqa: E402  (data/api/gor_v1.py)
 
 app.openapi_tags += [
-    {"name": "GOR V3 (données d'Amir)",
+    {"name": "GOR V3",
      "description": "Lecture des données GOR (DATA V3) d'app-hackathon/web/data/gor, sans copie. "
                     "Brief et contacts réservés au commercial du compte. 503 si les fichiers sont introuvables."},
 ]

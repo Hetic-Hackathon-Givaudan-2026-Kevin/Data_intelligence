@@ -118,9 +118,9 @@ echo "OLLAMA_HOST = [$OLLAMA_HOST]"
 
 ![Test 4 : remise en état vérifiée](img/securite/test4_remise_en_etat.png)
 
-## Tests sur les routes GOR (données d'Amir, 02/12)
+## Tests sur les routes GOR (02/12)
 
-Tests réalisés le 02/12/2026 sur le poste d'Ossama, par de vrais appels HTTP (`curl`) à l'API de démo de `Data_intelligence` (`data/api/main.py`, port 8001), routes `/gor/v1` (`data/api/gor_v1.py`). Ces routes lisent sans les modifier les données GOR d'Amir (`app-hackathon/web/data/gor`, document Product DATA V3). Données simulées (`is_simulated = true` partout).
+Tests réalisés le 02/12/2026 sur le poste d'Ossama, par de vrais appels HTTP (`curl`) à l'API de démo de `Data_intelligence` (`data/api/main.py`, port 8001), routes `/gor/v1` (`data/api/gor_v1.py`). Ces routes lisent sans les modifier les données GOR V3 (`app-hackathon/web/data/gor`, document Product DATA V3). Données simulées (`is_simulated = true` partout).
 
 Les tests 1 à 4 portent sur le LLM et l'API RAG : ils restent valables et n'ont pas été refaits.
 

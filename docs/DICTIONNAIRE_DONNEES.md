@@ -1,8 +1,8 @@
 # Dictionnaire de données – Opportunity Radar (G03)
 
-## Modèle GOR V3 (données d'Amir)
+## Modèle GOR V3
 
-Ossama · 02/12/2026. Établi à partir des fichiers de `app-hackathon/web/data/gor` (patch d'Amir), de leur `LISEZMOI.md`, des valeurs fermées de `web/scripts/gor/referentiels.mjs` et des règles de `web/scripts/gor/regles.mjs`. C'est le livrable « dictionnaire de données avec types, formats, règles de qualité et valeurs fermées » de DATA V3 §9 (point 4).
+Ossama · 02/12/2026. Établi à partir des fichiers de `app-hackathon/web/data/gor` (jeu GOR, branche locale d'app-hackathon), de leur `LISEZMOI.md`, des valeurs fermées de `web/scripts/gor/referentiels.mjs` et des règles de `web/scripts/gor/regles.mjs`. C'est le livrable « dictionnaire de données avec types, formats, règles de qualité et valeurs fermées » de DATA V3 §9 (point 4).
 
 Une ligne par champ réellement présent dans les fichiers. Les exemples sont pris dans les fichiers. Toutes les lignes ont `is_simulated = true` : données fictives.
 
@@ -12,7 +12,7 @@ Une ligne par champ réellement présent dans les fichiers. Les exemples sont pr
 - **Obligatoire :** « oui » quand DATA V3 l'exige : contrôles recopiés du PDF dans `data/gor/controle_data_v3.py`, avec le numéro de section. « Oui si … » pour une obligation qui dépend d'un statut. Sinon « non précisé ». Les champs marqués **(§8)** font partie du modèle de projet de DATA V3 §8, qui ne dit pas lesquels sont obligatoires.
 - **Valeurs fermées :** reprises de `referentiels.mjs` et contrôlées par `check-gor.mjs`. « — » s'il n'y a pas de liste fermée.
 - **Demain :** le système qui fournirait la donnée en production, d'après le champ `source_system` des fichiers (`SALESFORCE` pour les comptes et les contacts, `PEGASUS` pour les projets, `EXTERNAL` pour les preuves de signal). « Calculé par GOR » : rien à importer. `ATLAS` est dans la liste des systèmes, mais aucune ligne ne l'utilise.
-- **Proposition d'Amir, non fixée par DATA V3 :** valeur ou seuil choisi par la Data parce que le document ne le fixe pas (`LISEZMOI.md`, « Questions pour le Product »). À faire valider.
+- **Proposition de l'équipe (non fixée par DATA V3) :** valeur ou seuil choisi par la Data parce que le document ne le fixe pas (`LISEZMOI.md`, « Questions pour le Product »). À faire valider.
 - **Personnel :** « oui » si le champ décrit ou identifie une personne (`RGPD.md`, section 1, « Données GOR »).
 
 ### Account (`accounts.json`, 30 lignes)
@@ -37,7 +37,7 @@ Un compte : client, prospect ou distributeur. 10 comptes de DATA V3 §1.3 (ACC-0
 | `account_owner_id` | Identifiant du commercial propriétaire du compte | texte | `USER-002` | oui (§1.2) | — | Sert aux droits : brief, contacts et décision réservés à ce commercial (§7.4) | Salesforce | oui (identifie un salarié) |
 | `account_owner_name` | Nom du commercial propriétaire | texte | Thomas Bernard ; « KAM A (fictif) » pour les comptes existants | non précisé | — | À garder seulement si l'interface en a besoin (`RGPD.md`, écart 8) | Salesforce | oui |
 | `gor_role` | Rôle du compte dans le jeu de référence | texte | `SOURCE_ACCOUNT` | non précisé | `SOURCE_ACCOUNT`, `TARGET_ACCOUNT`, `PROSPECT_TARGET`, `REACTIVATION_TARGET`, `ADDITIONAL_TARGET` (peut être vide) | Rempli pour les 10 comptes DATA V3 seulement (§1.3) | Propre au jeu de démo | non |
-| `source_system` | Système d'origine | texte | `SALESFORCE` | non précisé | `SALESFORCE`, `PEGASUS`, `ATLAS` (**proposition d'Amir, non fixée par DATA V3**) | — | — | non |
+| `source_system` | Système d'origine | texte | `SALESFORCE` | non précisé | `SALESFORCE`, `PEGASUS`, `ATLAS` (**proposition de l'équipe, non fixée par DATA V3**) | — | — | non |
 | `source_record_id` | Identifiant dans le système d'origine | texte | `1` | non précisé | — | Rempli pour les 20 comptes existants : identifiant d'origine dans l'app (20/30) | Salesforce | non |
 | `last_updated_at` | Dernière mise à jour | date | 2026-11-05 | non précisé | — | 20/30 remplis | Salesforce | non |
 | `is_simulated` | Donnée simulée | booléen | `true` | non précisé | — | Toujours `true` (demande du Product, `LISEZMOI.md`) | — | non |
@@ -59,10 +59,10 @@ Une personne chez le client (DATA V3 §7.3). Chaque ligne décrit une personne f
 | `role_in_project` | Rôle dans le projet | texte | `TECHNICAL_CONTACT` | non précisé | `DECISION_MAKER`, `PROJECT_MANAGER`, `TECHNICAL_CONTACT`, `R_AND_D_CONTACT`, `MARKETING_CONTACT`, `PROCUREMENT_CONTACT`, `OTHER`, `UNKNOWN` (§7.2) | — | Salesforce | oui |
 | `is_active` | Le contact est toujours en poste | booléen | `true` | oui (§7.1) | — | Un contact inactif n'est jamais montré ni cité dans un brief (§7.4) | Salesforce | oui |
 | `is_authorized_for_user` | Le commercial a le droit de voir ce contact | booléen | `true` | oui (§7.1) | — | Même règle que `is_active` | Salesforce | oui |
-| `source_system` | Système d'origine | texte | `SALESFORCE` | oui (§7.1) | `SALESFORCE`, `PEGASUS`, `ATLAS` (**proposition d'Amir, non fixée par DATA V3**) | — | — | non |
+| `source_system` | Système d'origine | texte | `SALESFORCE` | oui (§7.1) | `SALESFORCE`, `PEGASUS`, `ATLAS` (**proposition de l'équipe, non fixée par DATA V3**) | — | — | non |
 | `source_record_id` | Identifiant dans le système d'origine | texte | (vide partout) | non précisé | — | — | Salesforce | non |
-| `last_updated_at` | Dernière mise à jour | date | 2026-12-02 | oui (§7.1) | — | Absent du tableau §7.3 : Amir a mis la date du document (`LISEZMOI.md`, question 7) | Salesforce | non |
-| `access_scope` | Qui peut voir le contact | texte | `OWNER_PORTFOLIO` | oui (§7.1) | `OWNER_PORTFOLIO` (**proposition d'Amir, non fixée par DATA V3**) | Le portefeuille du commercial propriétaire du compte | Salesforce | non |
+| `last_updated_at` | Dernière mise à jour | date | 2026-12-02 | oui (§7.1) | — | Absent du tableau §7.3 : l'équipe a mis la date du document (`LISEZMOI.md`, question 7) | Salesforce | non |
+| `access_scope` | Qui peut voir le contact | texte | `OWNER_PORTFOLIO` | oui (§7.1) | `OWNER_PORTFOLIO` (**proposition de l'équipe, non fixée par DATA V3**) | Le portefeuille du commercial propriétaire du compte | Salesforce | non |
 | `is_simulated` | Donnée simulée | booléen | `true` | non précisé | — | Toujours `true` | — | non |
 
 ### Project (`projects.json`, 46 lignes)
@@ -95,7 +95,7 @@ Un projet déjà engagé avec un compte. 6 projets de DATA V3, plus les 40 proje
 | `last_updated_at` | Dernière mise à jour | date | 2025-10-05 | non précisé | — | 2/46 remplis | Pegasus | non |
 | `project_owner_id` | Responsable du projet chez Givaudan | texte | `USER-002` | non précisé | — | 3/46 remplis | Pegasus | oui (identifie un salarié) |
 | `gor_expected_action` | Action que GOR doit proposer (jeu de référence) | texte | Identifier une référence Givaudan comparable et proposer une piste de résolution… | non précisé | — | 1/46 rempli | Propre au jeu de démo | non |
-| `source_system` (§8) | Système d'origine | texte | `PEGASUS` | non précisé | `SALESFORCE`, `PEGASUS`, `ATLAS` (**proposition d'Amir, non fixée par DATA V3**) | — | — | non |
+| `source_system` (§8) | Système d'origine | texte | `PEGASUS` | non précisé | `SALESFORCE`, `PEGASUS`, `ATLAS` (**proposition de l'équipe, non fixée par DATA V3**) | — | — | non |
 | `source_record_id` (§8) | Identifiant dans Pegasus | texte | `PEG-001` | non précisé | — | PEG-002 à PEG-008 inventés sur le modèle de PEG-001 (`LISEZMOI.md`, question 10) | Pegasus | non |
 | `is_simulated` | Donnée simulée | booléen | `true` | non précisé | — | Toujours `true` | — | non |
 
@@ -117,7 +117,7 @@ Un fait public daté sur une entreprise (DATA V3 §5).
 | `validated_at` | Date de validation | date | (vide partout) | oui (§5.2) | — | Vide alors que `signal_status = VALIDATED` : signalé par le contrôle (`LISEZMOI.md`, question 6) | Calculé par GOR (validation) | non |
 | `signal_status` | Statut du signal | texte | `VALIDATED` | non précisé | `VALIDATED` (seule valeur du jeu de référence §1.3) | — | Calculé par GOR (validation) | non |
 | `source_reliability` | Fiabilité de la source | texte | `HIGH` | oui (§5.2) | `HIGH`, `MEDIUM`, `LOW` (§6.6) | — | Source externe | non |
-| `freshness_status` | Fraîcheur | texte | `FRESH` | oui (§5.2) | `FRESH`, `AGING`, `EXPIRED`, `UNKNOWN` (§6.7) | Calculé à la date de calcul : `UNKNOWN` sans `published_at` ; `EXPIRED` au-delà de la fenêtre ; `AGING` au-delà de 75 % de la fenêtre, soit dès 68 jours pour un `PRODUCT_LAUNCH` (**seuil de 75 % : proposition d'Amir, non fixée par DATA V3**) ; sinon `FRESH` | Calculé par GOR | non |
+| `freshness_status` | Fraîcheur | texte | `FRESH` | oui (§5.2) | `FRESH`, `AGING`, `EXPIRED`, `UNKNOWN` (§6.7) | Calculé à la date de calcul : `UNKNOWN` sans `published_at` ; `EXPIRED` au-delà de la fenêtre ; `AGING` au-delà de 75 % de la fenêtre, soit dès 68 jours pour un `PRODUCT_LAUNCH` (**seuil de 75 % : proposition de l'équipe, non fixée par DATA V3**) ; sinon `FRESH` | Calculé par GOR | non |
 | `is_notifiable` | Le signal peut être notifié | booléen | `true` | oui (§5.2) | — | Calculé : `VALIDATED`, `FRESH` ou `AGING`, pas un doublon (même compte, même type, même titre normalisé, même date de publication) et pas déjà notifié (`prepareSignals`) | Calculé par GOR | non |
 | `is_simulated` | Donnée simulée | booléen | `true` | non précisé | — | Toujours `true` | — | non |
 
@@ -139,10 +139,10 @@ Une preuve : l'extrait d'un système source qui appuie une phrase factuelle (spe
 | `observed_at` | Date de l'information | date | 2025-09-30 | non précisé | — | Pour un projet réussi : la date de fin du projet, faute de date de validation (`LISEZMOI.md`, question 4) | Pegasus ou source externe | non |
 | `retrieved_at` | Date de récupération | date | 2026-12-02 | non précisé | — | — | Calculé par GOR | non |
 | `source_url` | Adresse de la source | texte | (vide partout) | oui (§9.1), ou `source_record_id` | — | — | Source externe | non |
-| `validation_status` | Statut de validation | texte | `VALIDATED` | non précisé | `TO_VALIDATE`, `VALIDATED`, `REJECTED` (**proposition d'Amir, non fixée par DATA V3**) | Une preuve de résultat doit être `VALIDATED` pour qu'un projet serve de référence | Calculé par GOR | non |
+| `validation_status` | Statut de validation | texte | `VALIDATED` | non précisé | `TO_VALIDATE`, `VALIDATED`, `REJECTED` (**proposition de l'équipe, non fixée par DATA V3**) | Une preuve de résultat doit être `VALIDATED` pour qu'un projet serve de référence | Calculé par GOR | non |
 | `source_reliability` | Fiabilité | texte | `HIGH` | non précisé | `HIGH`, `MEDIUM`, `LOW` | — | Pegasus ou source externe | non |
 | `freshness_status` | Fraîcheur (preuves de signal) | texte | `FRESH` | non précisé | `FRESH`, `AGING`, `EXPIRED`, `UNKNOWN` | 3/9 remplis : celle du signal | Calculé par GOR | non |
-| `access_policy` | Qui peut voir la preuve | texte | `OWNER_PORTFOLIO` | non précisé | `OWNER_PORTFOLIO` (**proposition d'Amir, non fixée par DATA V3**) | Le portefeuille du commercial propriétaire du compte | Calculé par GOR | non |
+| `access_policy` | Qui peut voir la preuve | texte | `OWNER_PORTFOLIO` | non précisé | `OWNER_PORTFOLIO` (**proposition de l'équipe, non fixée par DATA V3**) | Le portefeuille du commercial propriétaire du compte | Calculé par GOR | non |
 | `is_simulated` | Donnée simulée | booléen | `true` | non précisé | — | Toujours `true` | — | non |
 
 ### ProjectRelation (`project_relations.json`, 5 lignes)
@@ -161,7 +161,7 @@ Un rapprochement entre un projet réussi et un projet ouvert d'un autre compte (
 | `evidence_strength` | Force des preuves | texte | `HIGH` | non précisé | `HIGH`, `MEDIUM`, `LOW` | `HIGH` si la preuve de résultat est de fiabilité `HIGH` et qu'il y a au moins 4 points communs, sinon `MEDIUM` | Calculé par GOR | non |
 | `explanation` | Explication en français | texte | Les deux projets ont 5 points communs : même secteur, même type de produit… | non précisé | — | Sans identifiant ni valeur technique (`check:gor` bloque sinon) | Calculé par GOR | non |
 | `created_at` | Date de création | date | 2026-12-02 | non précisé | — | Date de calcul | Calculé par GOR | non |
-| `validation_status` | Statut de validation de la relation | texte | `TO_VALIDATE` | non précisé | `TO_VALIDATE`, `VALIDATED`, `REJECTED` (**proposition d'Amir, non fixée par DATA V3**, `LISEZMOI.md`, question 3) | Toujours `TO_VALIDATE` à la création | Calculé par GOR | non |
+| `validation_status` | Statut de validation de la relation | texte | `TO_VALIDATE` | non précisé | `TO_VALIDATE`, `VALIDATED`, `REJECTED` (**proposition de l'équipe, non fixée par DATA V3**, `LISEZMOI.md`, question 3) | Toujours `TO_VALIDATE` à la création | Calculé par GOR | non |
 | `is_simulated` | Donnée simulée | booléen | `true` | non précisé | — | Toujours `true` | — | non |
 
 ### Opportunity (`opportunities.json`, 6 lignes)

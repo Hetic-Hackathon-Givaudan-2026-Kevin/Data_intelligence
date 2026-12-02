@@ -32,9 +32,9 @@ Le prototype a trois briques :
 | Compte rendu (v2) | `data/demo_v2/compte_rendu.py`, `POST /v2/meetings/report`, en mode `rules_v1` (règles) ou `llm_v2` (`qwen2.5:3b` local) | Notes, réponses et points cochés du rendez-vous, opportunité | Chaque élément porte `status` (`confirmed` ou `to_verify`) et `excerpt`, le passage copié mot pour mot des notes. `generated_by` et `engine` disent quel moteur a été demandé et utilisé, et pourquoi on est revenu aux règles. `validated` dit si le commercial a validé |
 | Compte rendu (V1) | `ia/main.py`, `POST /compte-rendu` | Checklist et notes | `source`, `model`, et un `statut` par élément (`confirme`, `a_verifier`). **Pas d'extrait des notes** |
 
-### Résultats GOR (DATA V3, données d'Amir, 02/12)
+### Résultats GOR (DATA V3, 02/12)
 
-Depuis le 02/12, les pistes, preuves et briefs de la démo viennent des données GOR d'Amir (`app-hackathon/web/data/gor`), écrites par les scripts `web/scripts/gor` : **des règles, sans LLM** (`SECURITE_LLM.md`, test 8). Date de calcul fixée au 2026-12-02.
+Depuis le 02/12, les pistes, preuves et briefs de la démo viennent des données GOR V3 (`app-hackathon/web/data/gor`), écrites par les scripts `web/scripts/gor` : **des règles, sans LLM** (`SECURITE_LLM.md`, test 8). Date de calcul fixée au 2026-12-02.
 
 | Résultat | Ce qui le produit | Les données qu'il utilise | Comment le commercial voit d'où il vient |
 |---|---|---|---|
@@ -107,14 +107,14 @@ Depuis le 02/12, les pistes, preuves et briefs de la démo viennent des données
 **Résultat.**
 
 - Les 3 signaux ont une source nommée, une date de publication et de collecte, une fiabilité, et une fraîcheur conforme au calcul (`PRODUCT_LAUNCH`, fenêtre de 90 jours, DATA V3 §5.1).
-- **Aucun n'a d'URL.** DATA V3 §10.7 demande une source, une URL et une date pour chaque signal (écart pour les 3), et le tableau du §1.3 demande pour SIG-003 « une URL fictive dans l'environnement de démonstration ». Amir a laissé le champ vide (`LISEZMOI.md`, question 6).
+- **Aucun n'a d'URL.** DATA V3 §10.7 demande une source, une URL et une date pour chaque signal (écart pour les 3), et le tableau du §1.3 demande pour SIG-003 « une URL fictive dans l'environnement de démonstration ». Le jeu GOR laisse le champ vide (`LISEZMOI.md`, question 6).
 - **`validated_at` est vide** alors que `signal_status` vaut `VALIDATED` (point signalé par le contrôle).
-- **La piste OPP-004 (Maison Éclat Parfums) ne repose que sur SIG-003** (une seule preuve, `EV-SIG-003`, rôle `SIGNAL`). Or le spec GOR V3 §8.5 dit qu'un signal sans source vérifiable ne peut pas soutenir seul une recommandation. OPP-005 et OPP-006 s'appuient aussi sur un signal sans URL, mais elles ont une autre preuve (un blocage, un projet réussi). **Signalé à Amir.**
+- **La piste OPP-004 (Maison Éclat Parfums) ne repose que sur SIG-003** (une seule preuve, `EV-SIG-003`, rôle `SIGNAL`). Or le spec GOR V3 §8.5 dit qu'un signal sans source vérifiable ne peut pas soutenir seul une recommandation. OPP-005 et OPP-006 s'appuient aussi sur un signal sans URL, mais elles ont une autre preuve (un blocage, un projet réussi). **Signalé à l'équipe.**
 
 | Ce qu'il faudrait faire | Qui |
 |---|---|
-| Mettre une URL fictive dans les 3 signaux (comme le demande le §1.3 pour SIG-003), et une date dans `validated_at` | Amir (`web/scripts/gor`) |
-| En attendant, ne pas notifier OPP-004, ou la présenter comme une hypothèse à vérifier | Amir et Product |
+| Mettre une URL fictive dans les 3 signaux (comme le demande le §1.3 pour SIG-003), et une date dans `validated_at` | Équipe Data (`web/scripts/gor`) |
+| En attendant, ne pas notifier OPP-004, ou la présenter comme une hypothèse à vérifier | Équipe Data et Product |
 
 ## 3. Journal des appels (recommandation)
 

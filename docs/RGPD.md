@@ -26,9 +26,9 @@ Toutes les données du prototype sont fictives. Cette fiche décrit ce que l'out
 | Compte du commercial qui utilise l'outil | `kam.boissons.01` | Droits d'accès : un commercial ne voit que son portefeuille | **Oui** | Tant que la personne a accès à l'outil | L'administrateur de l'outil |
 | Journal des appels (voir `TRACABILITE.md`) | Date, client, modèle, source, durée | Traçabilité et mesure de la qualité | Non, si aucun identifiant de personne n'y figure | À définir avec le DPO | L'équipe technique |
 
-### Données GOR (DATA V3, données d'Amir, 02/12)
+### Données GOR V3 (DATA V3, 02/12)
 
-Depuis le 02/12, la démo utilise les données GOR d'Amir (`app-hackathon/web/data/gor`, document Product DATA V3). Toutes les lignes portent `is_simulated: true` : personnes et entreprises sont fictives. Les fichiers ne donnent aucune durée de conservation : elle est notée « À définir ». L'accès reprend ce que disent les fichiers : `access_scope` (contacts) et `access_policy` (preuves) valent `OWNER_PORTFOLIO` partout, c'est-à-dire le portefeuille du commercial propriétaire du compte (`account_owner_id`).
+Depuis le 02/12, la démo utilise les données GOR V3 (`app-hackathon/web/data/gor`, document Product DATA V3). Toutes les lignes portent `is_simulated: true` : personnes et entreprises sont fictives. Les fichiers ne donnent aucune durée de conservation : elle est notée « À définir ». L'accès reprend ce que disent les fichiers : `access_scope` (contacts) et `access_policy` (preuves) valent `OWNER_PORTFOLIO` partout, c'est-à-dire le portefeuille du commercial propriétaire du compte (`account_owner_id`).
 
 | Donnée | Exemple (fictif) | Pourquoi on en a besoin | Donnée personnelle ? | Durée de conservation | Qui y accède |
 |---|---|---|---|---|---|
@@ -59,7 +59,7 @@ Ces noms sont fictifs : aucune vraie personne n'est exposée. Aucun contact côt
 
 **Correction proposée :** remplacer le nom par un rôle, comme dans `demo_v2`, dans `fiches_clients.json` (champ `account_manager`). Puis régénérer les fiches avec `generer_fiches_md.py` (ligne 15) et relancer `python ingest_clients.py`. Le dépôt appartient à Amir : correction à faire par lui, ou avec son accord.
 
-**Données GOR d'Amir (02/12) :**
+**Données GOR V3 (02/12) :**
 
 - **Ni e-mail ni téléphone.** Les champs `business_email` et `business_phone` des contacts sont vides partout, et les comptes n'ont aucun champ de coordonnées (règle §7 de `data/gor/controle_data_v3.py` : « aucune coordonnée de contact dans les comptes »).
 - **Un brief ne cite que des contacts actifs et autorisés, et seulement pour le commercial du compte.** Les 6 briefs ne nomment que des contacts actifs et autorisés de leur propre compte ; Sophie Weber (`CON-006`, inactive) n'est nommée dans aucun. Vérifié par `data/gor/controle_data_v3.py` (règle « briefs réservés au propriétaire du compte, aucun contact inactif cité ») et par `data/tests/test_api_gor_v1.py` (brief `PREP-002` : 200 pour `USER-002`, 403 pour `USER-004` ; contacts de `ACC-004` : liste vide). Tests en conditions réelles : `SECURITE_LLM.md`, tests 6 et 7.
@@ -111,9 +111,9 @@ Deux exceptions à connaître :
 | 3 | API RAG sans clé, ouverte à tous les sites, exposée par ngrok | `api.py` | Clé d'accès comme l'API V1, CORS limité au domaine de Tech, pas de ngrok avec de vraies données | À voir avec Tech |
 | 4 | Durées de conservation non fixées | Ce document | Décision du DPO | DPO de Givaudan |
 | 5 | L'API de démo croit le `user_id` envoyé dans la demande, sans authentification : n'importe qui peut se présenter comme un commercial et lire ses briefs et ses contacts | Routes `/gor/v1` (`data/api/gor_v1.py`) | Dans la cible, identité issue de la connexion Salesforce et droits vérifiés côté serveur (`SECURITE_LLM.md`, limites connues) | Tech |
-| 6 | Les valeurs de `access_scope` (contacts) et `access_policy` (preuves) ne sont pas fixées par DATA V3 : `OWNER_PORTFOLIO` est une proposition d'Amir (`LISEZMOI.md`, question 2) | `app-hackathon/web/data/gor` | Faire fixer la liste des valeurs et leur sens par le Product | Product, avec Amir |
+| 6 | Les valeurs de `access_scope` (contacts) et `access_policy` (preuves) ne sont pas fixées par DATA V3 : `OWNER_PORTFOLIO` est une proposition de l'équipe, non fixée par DATA V3 (`LISEZMOI.md`, question 2) | `app-hackathon/web/data/gor` | Faire fixer la liste des valeurs et leur sens par le Product | Product, avec l'équipe Data |
 | 7 | Durée de conservation des briefs et des décisions des commerciaux non définie | `preparations.json`, `POST /gor/v1/opportunities/{id}/decision` | Décision du DPO (même démarche que l'écart 4) | DPO de Givaudan |
-| 8 | `account_owner_name` stocke le nom d'un salarié de Givaudan, et la fiche compte le renvoie à tout appelant | `accounts.json` | À garder seulement si l'interface en a besoin ; sinon, ne garder que `account_owner_id` | Amir et Tech |
+| 8 | `account_owner_name` stocke le nom d'un salarié de Givaudan, et la fiche compte le renvoie à tout appelant | `accounts.json` | À garder seulement si l'interface en a besoin ; sinon, ne garder que `account_owner_id` | Équipe Data et Tech |
 
 ## Références
 

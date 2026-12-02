@@ -1,6 +1,6 @@
 """Tests du contrôle DATA V3 (data/gor/controle_data_v3.py).
 
-Les tests qui lisent les données d'Amir sont sautés si le dossier app-hackathon/web/data/gor
+Les tests qui lisent les données GOR V3 sont sautés si le dossier app-hackathon/web/data/gor
 est introuvable (donner son chemin avec GOR_DATA_DIR si besoin).
 """
 import copy
@@ -15,7 +15,7 @@ cdv3 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cdv3)
 
 DOSSIER = cdv3.trouver_dossier()
-avec_donnees = pytest.mark.skipif(DOSSIER is None, reason="données GOR d'Amir introuvables")
+avec_donnees = pytest.mark.skipif(DOSSIER is None, reason="données GOR V3 introuvables")
 
 
 def test_valeurs_de_reference_du_pdf():
@@ -43,10 +43,10 @@ def ecarts(j):
 
 
 @avec_donnees
-def test_le_controle_tourne_sur_les_donnees_d_amir(jeu):
+def test_le_controle_tourne_sur_les_donnees_gor(jeu):
     r = cdv3.controler(jeu, cdv3.charger_reference())
     assert len(r.ok) >= 8
-    # Les seuls écarts admis aujourd'hui concernent les URL des signaux (question posée à Amir)
+    # Les seuls écarts admis aujourd'hui concernent les URL des signaux (signalé à l'équipe)
     for regle, detail in r.ecarts:
         assert "URL" in detail or "source_url" in detail, (regle, detail)
 

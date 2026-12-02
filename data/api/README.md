@@ -88,7 +88,7 @@ Règles V1 (sans LLM) :
 
 ### Routes GOR V3 (`/gor/v1`, `data/api/gor_v1.py`)
 
-Elles **lisent** les données GOR d'Amir (DATA V3) dans le dépôt app-hackathon,
+Elles **lisent** les données GOR V3 (document DATA V3) dans le dépôt app-hackathon,
 `web/data/gor` (accounts, contacts, projects, signals, evidence, opportunities,
 opportunity_accounts, opportunity_evidence, preparations), sans les copier ni
 les modifier. Les fichiers sont lus au premier appel : relancer l'API après un
