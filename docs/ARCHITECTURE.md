@@ -25,7 +25,7 @@ Source modifiable : [`img/architecture_v3.svg`](img/architecture_v3.svg).
 
 ### Trajet d'une demande
 
-Exemple réel sur l'API locale (port 8001), routes de `data/api/gor_v1.py` :
+Exemple réel sur l'API locale (port 8001), routes de `data/api/gor_v1.py`. Sur le schéma, le numéro 1 est la requête (étapes 1 et 2 ci-dessous), le numéro 2 la lecture des fichiers et le filtre sur les comptes du commercial (étapes 3 et 4), et le numéro 3 la réponse JSON qui contient `OPP-001` et `OPP-002` (fin de l'étape 4) :
 
 1. Le commercial `USER-002` (propriétaire de VitaSpring Drinks, `ACC-002`) demande ses pistes, depuis Swagger (`/docs`, section « GOR V3 ») ou depuis l'app.
 2. La demande arrive sur `GET /gor/v1/opportunities?user_id=USER-002` (fonction `lister_pistes`).
