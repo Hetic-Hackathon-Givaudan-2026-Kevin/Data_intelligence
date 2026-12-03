@@ -116,6 +116,8 @@ un message clair ; le reste de l'API marche.
 
 Les messages d'erreur ne contiennent aucune donnée d'un autre compte.
 
+Vidéo de démo Swagger des routes `/gor/v1` (données GOR V3) : [`docs/demo/demo_swagger_gor_G03.mp4`](../../docs/demo/demo_swagger_gor_G03.mp4).
+
 ### Ollama (mode `llm_v2`)
 
 | Variable | Défaut | Rôle |

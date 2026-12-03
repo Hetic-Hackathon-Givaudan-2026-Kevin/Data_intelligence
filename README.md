@@ -69,6 +69,8 @@ uvicorn --app-dir data/api main:app --port 8001
 
 Swagger : http://localhost:8001/docs (section « GOR V3 » pour les routes `/gor/v1`).
 
+Vidéo de démo Swagger des routes /gor/v1 : [`docs/demo/demo_swagger_gor_G03.mp4`](docs/demo/demo_swagger_gor_G03.mp4).
+
 **Dépendances externes :**
 
 - **Ollama**, seulement pour le mode `llm_v2` du compte rendu (`POST /v2/meetings/report?mode=llm_v2`), facultatif : sans Ollama, l'API revient aux règles (`rules_v1`).
