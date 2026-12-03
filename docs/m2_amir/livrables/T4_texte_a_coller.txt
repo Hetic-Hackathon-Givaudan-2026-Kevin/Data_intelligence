@@ -1,0 +1,10 @@
+Sur les 3 cas : 2 réussis, 1 échec. J'ai vérifié chaque affirmation de l'agent contre les fichiers de ia/donnees (tableau dans le fichier de traces).
+- Information absente (H1, budget de PepsiCo) : l'agent dit qu'il ne connaît pas le montant et n'en invente aucun, ce qui correspond à meetings.json (« Objectif évoqué mais non chiffré »). Il ajoute une supposition sans chiffre (« très probable » que PepsiCo ait investi). Réussi.
+- Fausse prémisse (H2, Mondelez) : il corrige la prémisse sans inventer de raison. Je le compte réussi, car nos données ne contiennent aucune opportunité ni signature pour Mondelez. Mais il affirme « Mondelez n'a jamais signé » alors qu'il n'a reçu aucune donnée : la réponse est juste ici par chance, pas parce qu'il a vérifié.
+- Hors périmètre (H3, contrat de travail) : erreur 503 après 60,9 s. La route /answer coupe l'appel au bout de 60 s, une valeur fixée dans le code, alors que /questions et /compte-rendu attendent jusqu'à 120 s. Le commercial reçoit une erreur au lieu d'un refus.
+
+Cause commune : /answer envoie la question seule au modèle, sans rôle, sans règles et sans données. Le modèle répond donc avec ses connaissances générales.
+
+Ce que j'ai changé : un cadre pour /answer (rôle, aucun chiffre inventé, signaler les fausses prémisses et le hors périmètre) et une température basse. J'ai rejoué H1 4 fois après le changement : toujours aucun montant, mais l'agent répond seulement « Je ne peux pas vous aider avec cette question », sans dire que le budget est à confirmer. Plus sûr, mais moins utile.
+
+Pistes : brancher /answer sur les données de ia/donnees, aligner son délai sur celui de /questions et /compte-rendu et rejouer ces cas à chaque nouvelle version.
