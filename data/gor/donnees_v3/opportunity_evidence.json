@@ -1,0 +1,86 @@
+[
+  {
+    "opportunity_id": "OPP-001",
+    "evidence_id": "DOC-PRJ-001",
+    "evidence_role": "SOURCE_OUTCOME",
+    "relevance_reason": "Validation client du projet de référence",
+    "is_simulated": true
+  },
+  {
+    "opportunity_id": "OPP-001",
+    "evidence_id": "EV-BLK-PRJ-002",
+    "evidence_role": "TARGET_BLOCKER",
+    "relevance_reason": "Blocage noté dans le suivi projet",
+    "is_simulated": true
+  },
+  {
+    "opportunity_id": "OPP-002",
+    "evidence_id": "DOC-PRJ-001",
+    "evidence_role": "SOURCE_OUTCOME",
+    "relevance_reason": "Validation client du projet de référence",
+    "is_simulated": true
+  },
+  {
+    "opportunity_id": "OPP-002",
+    "evidence_id": "EV-BLK-PRJ-002",
+    "evidence_role": "TARGET_BLOCKER",
+    "relevance_reason": "Blocage noté dans le suivi projet",
+    "is_simulated": true
+  },
+  {
+    "opportunity_id": "OPP-003",
+    "evidence_id": "DOC-PRJ-001",
+    "evidence_role": "SOURCE_OUTCOME",
+    "relevance_reason": "Validation client du projet de référence",
+    "is_simulated": true
+  },
+  {
+    "opportunity_id": "OPP-003",
+    "evidence_id": "DOC-PRJ-006",
+    "evidence_role": "SOURCE_OUTCOME",
+    "relevance_reason": "Validation client du projet de référence",
+    "is_simulated": true
+  },
+  {
+    "opportunity_id": "OPP-003",
+    "evidence_id": "EV-BLK-PRJ-008",
+    "evidence_role": "TARGET_BLOCKER",
+    "relevance_reason": "Blocage noté dans le suivi projet",
+    "is_simulated": true
+  },
+  {
+    "opportunity_id": "OPP-004",
+    "evidence_id": "EV-SIG-003",
+    "evidence_role": "SIGNAL",
+    "relevance_reason": "Annonce publique datée",
+    "is_simulated": true
+  },
+  {
+    "opportunity_id": "OPP-005",
+    "evidence_id": "EV-SIG-004",
+    "evidence_role": "SIGNAL",
+    "relevance_reason": "Annonce publique datée",
+    "is_simulated": true
+  },
+  {
+    "opportunity_id": "OPP-005",
+    "evidence_id": "EV-BLK-PRJ-004",
+    "evidence_role": "TARGET_BLOCKER",
+    "relevance_reason": "Mise en pause notée dans le suivi projet",
+    "is_simulated": true
+  },
+  {
+    "opportunity_id": "OPP-006",
+    "evidence_id": "EV-SIG-005",
+    "evidence_role": "SIGNAL",
+    "relevance_reason": "Annonce publique datée",
+    "is_simulated": true
+  },
+  {
+    "opportunity_id": "OPP-006",
+    "evidence_id": "DOC-PRJ-006",
+    "evidence_role": "REFERENCE_OUTCOME",
+    "relevance_reason": "Validation client d'un projet du même secteur",
+    "is_simulated": true
+  }
+]

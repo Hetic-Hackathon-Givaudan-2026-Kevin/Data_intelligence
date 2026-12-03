@@ -207,6 +207,24 @@ REGISTRE = [
        ("Demander à un modèle d'IA de deviner le client", "Pas vérifiable, et risque d'inventer un lien")],
       ["data/referentiels/themes.py", "data/tests/test_schema_signaux.py"],
       "Liens thème → secteur choisis par l'équipe, à faire valider par un commercial. Reconnaissance par mots-clés : simple et explicable, mais rate les formulations non prévues. Deux thèmes (réduction du sucre, parfums et cosmétique) n'ont encore aucun signal : c'est la cible de l'enrichissement."),
+    e("D-23", "Conformité", "Valeurs de référence du document Product DATA V3", "fictif",
+      ["data/gor/valeurs_data_v3.json"],
+      "Recopiées le 02/12/2026 du document Product « GOR — Réponses DATA et décisions de cadrage » (DATA V3) : fiches des 10 comptes, projets et signaux (§1.3), contacts (§7.3) et exemple de projet (§8), soit 297 valeurs.",
+      "Le contrôle data/gor/controle_data_v3.py compare les données GOR V3 à ces valeurs, sans lire le PDF ni le code qui les produit : il vérifie que les données de démo disent bien ce que le Product a écrit.",
+      [("Lire le PDF à chaque contrôle", "Il faut un outil d'extraction PDF sur chaque poste, et la mise en page du PDF coupe certaines lignes"),
+       ("Comparer aux fichiers GOR eux-mêmes", "Le contrôle ne serait plus indépendant : il validerait les données avec elles-mêmes")],
+      ["data/gor/controle_data_v3.py", "data/tests/test_controle_data_v3.py"],
+      "Valeurs fictives, comme tout le document DATA V3. Si le Product change le document, il faut recopier les valeurs. « URL fictive dans l'environnement de démonstration » est lu comme : une URL fictive est attendue."),
+    e("D-24", "Données", "Copie du jeu GOR V3 dans ce dépôt", "fictif",
+      [f"data/gor/donnees_v3/{n}.json" for n in (
+          "accounts", "clients", "contacts", "evidence", "export_app", "opportunities", "opportunity_accounts",
+          "opportunity_evidence", "preparations", "project_relations", "projects", "prospects", "signals", "tests_p0")],
+      "Copie sans modification, le 02/12/2026, des 14 fichiers JSON de app-hackathon/web/data/gor : le jeu GOR V3 de l'équipe Data, construit d'après le document Product DATA V3 et les 20 fiches existantes de l'app.",
+      "Le jeu n'est pas encore poussé dans app-hackathon : sans cette copie, un correcteur qui clone seulement Data_intelligence ne peut ni lancer les routes /gor/v1 ni le contrôle DATA V3. Les deux cherchent d'abord GOR_DATA_DIR, puis app-hackathon à côté du dépôt, puis cette copie.",
+      [("Lire seulement app-hackathon/web/data/gor", "Le jeu n'existe que dans une branche locale : rien ne marche sur une autre machine"),
+       ("Modifier la copie pour corriger les écarts (URL des signaux)", "La copie ne serait plus le jeu de l'équipe, et le contrôle ne mesurerait plus le vrai jeu")],
+      ["data/gor/donnees_v3/LISEZMOI.md", "data/api/gor_v1.py", "data/gor/controle_data_v3.py"],
+      "Copie figée : elle peut prendre du retard sur le jeu d'app-hackathon. Il faut la recopier quand le jeu change, puis relancer le contrôle et les tests. Données simulées (is_simulated = true dans les 12 fichiers de données)."),
 ]
 
 FAQ = [

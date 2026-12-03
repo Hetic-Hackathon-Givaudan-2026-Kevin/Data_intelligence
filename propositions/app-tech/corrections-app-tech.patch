@@ -1,0 +1,236 @@
+From 93c2d97546d353ae2570ce4e950a8949123395dd Mon Sep 17 00:00:00 2001
+From: Ossama-Farhaoui <ossamafarhaoui8@gmail.com>
+Date: Sat, 28 Nov 2026 21:57:24 +0000
+Subject: [PATCH] =?UTF-8?q?Donn=C3=A9es=20:=20r=C3=B4les=20=C3=A0=20la=20p?=
+ =?UTF-8?q?lace=20des=20noms,=20correspondance=20avec=20la=20Data?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- web/data/json/clients.json : les 10 noms de personnes du champ
+  account_manager deviennent des rôles anonymes « KAM A (fictif) » …
+  « KAM J (fictif) » (même lettre pour une même personne), comme dans le
+  dépôt Data_intelligence (RGPD, minimisation).
+- web/lib/correspondance-data.ts : correspondance entre les codes de la
+  Data (API v2) et les valeurs de l'application (statuts, priorités,
+  niveaux, nature, dates, identifiants, compteurs). Non branché : à utiliser
+  le jour où l'application lira l'API v2. Vérifié avec tsc --strict.
+
+Proposition d'Ossama (équipe Data), à discuter en groupe.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01NJWtRXLN6Zxy2YSfxKxytY
+---
+ web/data/json/clients.json     | 24 +++++-----
+ web/lib/correspondance-data.ts | 87 ++++++++++++++++++++++++++++++++++
+ 2 files changed, 99 insertions(+), 12 deletions(-)
+ create mode 100644 web/lib/correspondance-data.ts
+
+diff --git a/web/data/json/clients.json b/web/data/json/clients.json
+index 0d0290a..98db2f6 100644
+--- a/web/data/json/clients.json
++++ b/web/data/json/clients.json
+@@ -4,7 +4,7 @@
+     "name": "Maison Nova Drinks",
+     "sector": "Boissons",
+     "country": "France",
+-    "account_manager": "Thomas Leroy",
++    "account_manager": "KAM A (fictif)",
+     "relationship_status": "Client stratégique",
+     "last_updated": "05/11/2026",
+     "projectsCount": 3,
+@@ -16,7 +16,7 @@
+     "name": "Nordic Food Industries",
+     "sector": "Agroalimentaire",
+     "country": "Danemark",
+-    "account_manager": "Marie Curie",
++    "account_manager": "KAM B (fictif)",
+     "relationship_status": "Actif",
+     "last_updated": "04/11/2026",
+     "projectsCount": 2,
+@@ -28,7 +28,7 @@
+     "name": "Alimenta Distribution",
+     "sector": "Distribution alimentaire",
+     "country": "Espagne",
+-    "account_manager": "Marc Lelièvre",
++    "account_manager": "KAM C (fictif)",
+     "relationship_status": "Actif",
+     "last_updated": "02/11/2026",
+     "projectsCount": 1,
+@@ -40,7 +40,7 @@
+     "name": "PepsiCo",
+     "sector": "Boissons & Snacks",
+     "country": "États-Unis",
+-    "account_manager": "Thomas Leroy",
++    "account_manager": "KAM A (fictif)",
+     "relationship_status": "Client stratégique",
+     "last_updated": "01/11/2026",
+     "projectsCount": 4,
+@@ -52,7 +52,7 @@
+     "name": "Danone",
+     "sector": "Produits laitiers",
+     "country": "France",
+-    "account_manager": "Claire Moreau",
++    "account_manager": "KAM D (fictif)",
+     "relationship_status": "Actif",
+     "last_updated": "30/10/2026",
+     "projectsCount": 2,
+@@ -64,7 +64,7 @@
+     "name": "Nestlé",
+     "sector": "Nutrition",
+     "country": "Suisse",
+-    "account_manager": "Pierre Martin",
++    "account_manager": "KAM E (fictif)",
+     "relationship_status": "Actif",
+     "last_updated": "28/10/2026",
+     "projectsCount": 3,
+@@ -76,7 +76,7 @@
+     "name": "L'Oréal",
+     "sector": "Cosmétique",
+     "country": "France",
+-    "account_manager": "Sophie Bernard",
++    "account_manager": "KAM F (fictif)",
+     "relationship_status": "Actif",
+     "last_updated": "25/10/2026",
+     "projectsCount": 2,
+@@ -88,7 +88,7 @@
+     "name": "Unilever",
+     "sector": "Hygiène & Beauté",
+     "country": "Royaume-Uni",
+-    "account_manager": "David Simon",
++    "account_manager": "KAM G (fictif)",
+     "relationship_status": "Actif",
+     "last_updated": "24/10/2026",
+     "projectsCount": 3,
+@@ -100,7 +100,7 @@
+     "name": "Coca-Cola",
+     "sector": "Boissons",
+     "country": "États-Unis",
+-    "account_manager": "Thomas Leroy",
++    "account_manager": "KAM A (fictif)",
+     "relationship_status": "Actif",
+     "last_updated": "22/10/2026",
+     "projectsCount": 2,
+@@ -112,7 +112,7 @@
+     "name": "Mondelez",
+     "sector": "Snacks",
+     "country": "États-Unis",
+-    "account_manager": "Élodie Roux",
++    "account_manager": "KAM H (fictif)",
+     "relationship_status": "Actif",
+     "last_updated": "20/10/2026",
+     "projectsCount": 1,
+@@ -124,7 +124,7 @@
+     "name": "L'Occitane",
+     "sector": "Cosmétique & Parfums",
+     "country": "France",
+-    "account_manager": "Nicolas Faure",
++    "account_manager": "KAM I (fictif)",
+     "relationship_status": "En négociation",
+     "last_updated": "18/10/2026",
+     "projectsCount": 2,
+@@ -136,7 +136,7 @@
+     "name": "Yves Rocher",
+     "sector": "Cosmétique végétale",
+     "country": "France",
+-    "account_manager": "Julie Gauthier",
++    "account_manager": "KAM J (fictif)",
+     "relationship_status": "Actif",
+     "last_updated": "15/10/2026",
+     "projectsCount": 2,
+diff --git a/web/lib/correspondance-data.ts b/web/lib/correspondance-data.ts
+new file mode 100644
+index 0000000..23f20ec
+--- /dev/null
++++ b/web/lib/correspondance-data.ts
+@@ -0,0 +1,87 @@
++/**
++ * Correspondance entre les codes de la Data (API v2, data/demo_v2) et les valeurs de l'application.
++ *
++ * Proposition d'Ossama (équipe Data), 28/11/2026 : voir docs/DICTIONNAIRE_DONNEES.md, section 6,
++ * dans le dépôt Data_intelligence. La Data écrit des codes anglais ; l'application garde ses
++ * valeurs françaises. Les lignes marquées « à valider » n'ont pas d'équivalent exact côté application.
++ * Ce module n'est utilisé nulle part tant que l'application lit ses propres fichiers JSON.
++ */
++import type { EvidenceType, Level, Opportunity, OpportunityStatus, Priority, Project, Signal } from '@/lib/crm';
++
++type Niveau = 'low' | 'medium' | 'high';
++type MeetingStatus = 'a_preparer' | 'realise';
++
++export const STATUT_OPPORTUNITE: Record<'detected' | 'to_qualify' | 'confirmed', OpportunityStatus> = {
++  detected: 'detectee',
++  to_qualify: 'a_qualifier',
++  confirmed: 'confirmee',
++};
++
++export const PRIORITE: Record<Niveau, Priority> = { high: 'haute', medium: 'moyenne', low: 'basse' };
++
++export const NIVEAU: Record<Niveau, Level> = { high: 'elevee', medium: 'moyenne', low: 'faible' };
++
++export const FIABILITE: Record<Niveau, Signal['confidence']> = { high: 'haute', medium: 'moyenne', low: 'faible' };
++
++export const NATURE: Record<'fact' | 'hypothesis' | 'to_confirm', EvidenceType> = {
++  fact: 'fait',
++  hypothesis: 'hypothese',
++  to_confirm: 'a_confirmer',
++};
++
++export const STATUT_PROJET: Record<'active' | 'completed', Project['status']> = { active: 'actif', completed: 'termine' };
++
++export const STATUT_RDV: Record<'planned' | 'completed', MeetingStatus> = { planned: 'a_preparer', completed: 'realise' };
++
++/** À valider : « En négociation » (application) n'a pas d'équivalent côté Data. */
++export const STATUT_RELATION: Record<'strategic' | 'active' | 'to_develop', string> = {
++  strategic: 'Client stratégique',
++  active: 'Actif',
++  to_develop: 'À développer',
++};
++
++/** À valider : l'application a « projet » et « historique », et un seul « veille_marche » pour le marché. */
++export const TYPE_SOURCE: Record<string, string> = {
++  meeting_report: 'compte_rendu',
++  client_request: 'demande_client',
++  project_history: 'projet',
++  market_trend: 'veille_marche',
++  commodity_price: 'veille_marche',
++  company_report: 'veille_marche',
++  regulation: 'veille_marche',
++};
++
++/** Potentiel : null (inconnu) reste null. */
++export function potentiel(code: Niveau | null): Level | null {
++  return code === null ? null : NIVEAU[code];
++}
++
++/** Faisabilité : « to_confirm » devient « a_confirmer ». */
++export function faisabilite(code: Niveau | 'to_confirm'): Opportunity['feasibility'] {
++  return code === 'to_confirm' ? 'a_confirmer' : NIVEAU[code];
++}
++
++/** Complexité : l'application n'a pas de valeur « à confirmer » ; null = inconnue (à afficher comme telle). */
++export function complexite(code: Niveau | 'to_confirm'): Level | null {
++  return code === 'to_confirm' ? null : NIVEAU[code];
++}
++
++/** Date : « 2026-11-05 » (Data) devient « 05/11/2026 » (format de clients.json dans l'application). */
++export function dateFr(iso: string): string {
++  const [annee, mois, jour] = iso.split('-');
++  return `${jour}/${mois}/${annee}`;
++}
++
++/** Identifiant de client : « C-01 » (Data) devient « 1 » (application). */
++export function idClient(id: string): string {
++  return String(Number(id.replace(/^C-/, '')));
++}
++
++/** Compteurs d'un client : noms de l'API v2 vers noms de l'application. */
++export function compteursClient(c: { active_projects: number; detected_opportunities: number; to_qualify: number }) {
++  return {
++    projectsCount: c.active_projects,
++    opportunitiesDetected: c.detected_opportunities,
++    opportunitiesToQualify: c.to_qualify,
++  };
++}
+-- 
+2.43.0
+

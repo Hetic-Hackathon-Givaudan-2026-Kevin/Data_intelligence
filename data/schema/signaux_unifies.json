@@ -412,7 +412,7 @@
     "evidence_type": "fact",
     "category": "Optimisation",
     "is_real_source": true,
-    "source_ref": "https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/010002028 (échantillon : D:/open_data/insee_ippmp_sucre/010002028.csv)",
+    "source_ref": "https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/010002028",
     "collected_at": null
   },
   {
@@ -428,7 +428,7 @@
     "evidence_type": "fact",
     "category": "Nouvelle référence",
     "is_real_source": true,
-    "source_ref": "Rapport intégré Givaudan 2025 (giv-2025-integrated-report.pdf), pp. 49-50",
+    "source_ref": "Rapport intégré Givaudan 2025 (https://www.givaudan.com/files/giv-2025-integrated-report.pdf), pp. 49-50",
     "collected_at": null
   },
   {
@@ -460,7 +460,7 @@
     "evidence_type": "fact",
     "category": "Nouvelle référence",
     "is_real_source": true,
-    "source_ref": "https://ec.europa.eu/food/food-feed-portal/screen/food-flavourings/search/details/POL-FFL-IMPORT-3388 (échantillon : D:/open_data/eu_food_flavourings/food_flavourings_200.json)",
+    "source_ref": "https://ec.europa.eu/food/food-feed-portal/screen/food-flavourings/search/details/POL-FFL-IMPORT-3388",
     "collected_at": null
   }
 ]

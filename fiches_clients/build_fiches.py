@@ -34,7 +34,7 @@ for cid in IDS:
     assert len(qs)==3
 json.dump(fiches,open("fiches_clients.json","w",encoding="utf-8"),ensure_ascii=False,indent=2)
 modele={
- "identite":{"id":"string","name":"string (nom fictif)","sector":"string","country":"string","account_manager":"string (nom fictif)","relationship_status":"string","last_updated":"JJ/MM/AAAA"},
+ "identite":{"id":"string","name":"string (nom fictif)","sector":"string","country":"string","account_manager":"string (rôle fictif, jamais un nom de personne)","relationship_status":"string","last_updated":"JJ/MM/AAAA"},
  "indicateurs":{"projets_actifs":"int","opportunites_detectees":"int","opportunites_a_qualifier":"int"},
  "synthese":{"situation":"string","important_projects":["string"],"expressed_needs":["string"],"recent_signals":["string"],"attention_points":["string"]},
  "historique":[{"date":"AAAA-MM-JJ","event":"string"}],

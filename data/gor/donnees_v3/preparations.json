@@ -1,0 +1,271 @@
+[
+  {
+    "preparation_id": "PREP-001",
+    "opportunity_id": "OPP-001",
+    "account_id": "ACC-002",
+    "user_id": "USER-002",
+    "version": 1,
+    "generated_at": "2026-12-02",
+    "model_version": "gor-data-1.0",
+    "status": "DRAFT",
+    "structured_content": {
+      "client_context": "VitaSpring Drinks (Belgique) : fabricant de boissons fonctionnelles et de boissons bien-être. Client avec un projet bloqué.",
+      "trigger_and_date": "Projet bloqué, dernière activité le 15 novembre 2026 (suivi projet).",
+      "givaudan_relevance": "FreshWave Beverages voulait réduire la teneur en sucre sans dégrader le profil gustatif. Givaudan y est arrivé grâce à la modulation aromatique, et le client a validé le résultat. VitaSpring Drinks a un projet proche : développer une boisson bien-être à teneur réduite en sucre.",
+      "recommended_next_action": "Proposer à VitaSpring Drinks une revue technique avec nos experts, en s'appuyant sur le projet réussi chez FreshWave Beverages.",
+      "supporting_resources": [
+        "Emma Laurent, Product Development Manager (chef de projet)",
+        "Lucas Bernard, R&D Specialist (contact technique)",
+        "Dossier de validation du projet réussi chez FreshWave Beverages"
+      ],
+      "watchouts": [
+        "Rien ne garantit que la même méthode marchera chez VitaSpring Drinks : l'équipe technique doit le vérifier.",
+        "Le nom de l'autre client est une information interne : ne pas le citer sans accord.",
+        "Données simulées pour la démonstration."
+      ],
+      "discovery_questions": [
+        {
+          "question": "Jusqu'où voulez-vous réduire le sucre, et qu'est-ce qui ne doit surtout pas changer dans le goût ?",
+          "why": "Le besoin est connu, mais sans objectif chiffré. Sans lui, on ne peut pas dire si l'expérience de l'autre client s'applique.",
+          "info_sought": "L'objectif chiffré et ce qui doit rester intact",
+          "source_references": ["PEG-002"]
+        },
+        {
+          "question": "Qui prendra la décision finale sur ce projet ?",
+          "why": "Nos contacts connus (chef de projet, contact technique) ne sont pas décideurs.",
+          "info_sought": "Le nom et le rôle du décideur",
+          "source_references": ["CON-003", "CON-004"]
+        },
+        {
+          "question": "Avez-vous une date de lancement en tête pour ce produit ?",
+          "why": "Aucune échéance n'est notée dans le suivi projet. Elle dit à quelle vitesse mobiliser les experts.",
+          "info_sought": "L'échéance du client",
+          "source_references": ["PEG-002"]
+        }
+      ],
+      "source_references": ["DOC-PRJ-001", "EV-BLK-PRJ-002"]
+    },
+    "is_simulated": true
+  },
+  {
+    "preparation_id": "PREP-002",
+    "opportunity_id": "OPP-002",
+    "account_id": "ACC-002",
+    "user_id": "USER-002",
+    "version": 1,
+    "generated_at": "2026-12-02",
+    "model_version": "gor-data-1.0",
+    "status": "DRAFT",
+    "structured_content": {
+      "client_context": "VitaSpring Drinks (Belgique) : fabricant de boissons fonctionnelles et de boissons bien-être. Client avec un projet bloqué.",
+      "trigger_and_date": "Projet bloqué, dernière activité le 15 novembre 2026 (suivi projet).",
+      "givaudan_relevance": "Le projet de VitaSpring Drinks est bloqué : le goût n'est pas encore au niveau attendu. FreshWave Beverages a eu la même difficulté, et la modulation aromatique l'a résolue. C'est une piste à examiner avec l'équipe technique.",
+      "recommended_next_action": "Faire analyser le blocage par nos experts avant de revenir vers VitaSpring Drinks.",
+      "supporting_resources": [
+        "Emma Laurent, Product Development Manager (chef de projet)",
+        "Lucas Bernard, R&D Specialist (contact technique)",
+        "Dossier de validation du projet réussi chez FreshWave Beverages"
+      ],
+      "watchouts": [
+        "Rien ne garantit que la même méthode marchera chez VitaSpring Drinks : l'équipe technique doit le vérifier.",
+        "Le nom de l'autre client est une information interne : ne pas le citer sans accord.",
+        "Données simulées pour la démonstration."
+      ],
+      "discovery_questions": [
+        {
+          "question": "Lors de vos derniers tests, qu'est-ce qui a le plus gêné dans le goût ?",
+          "why": "Le blocage est noté dans le suivi projet (« Profil gustatif jugé insuffisant lors des tests ») sans plus de détail. C'est ce détail qui permet aux experts de choisir la bonne approche.",
+          "info_sought": "Le défaut de goût précis",
+          "source_references": ["EV-BLK-PRJ-002"]
+        },
+        {
+          "question": "Qui prendra la décision finale sur ce projet ?",
+          "why": "Nos contacts connus (chef de projet, contact technique) ne sont pas décideurs.",
+          "info_sought": "Le nom et le rôle du décideur",
+          "source_references": ["CON-003", "CON-004"]
+        },
+        {
+          "question": "Avez-vous une date de lancement en tête pour ce produit ?",
+          "why": "Aucune échéance n'est notée dans le suivi projet. Elle dit à quelle vitesse mobiliser les experts.",
+          "info_sought": "L'échéance du client",
+          "source_references": ["PEG-002"]
+        }
+      ],
+      "source_references": ["DOC-PRJ-001", "EV-BLK-PRJ-002"]
+    },
+    "is_simulated": true
+  },
+  {
+    "preparation_id": "PREP-003",
+    "opportunity_id": "OPP-003",
+    "account_id": "ACC-008",
+    "user_id": "USER-008",
+    "version": 1,
+    "generated_at": "2026-12-02",
+    "model_version": "gor-data-1.0",
+    "status": "DRAFT",
+    "structured_content": {
+      "client_context": "GreenBite Foods (Espagne) : fabricant de produits alimentaires végétaux. Client avec un projet bloqué.",
+      "trigger_and_date": "Projet bloqué, dernière activité le 10 novembre 2026 (suivi projet).",
+      "givaudan_relevance": "Le projet de GreenBite Foods est bloqué : le goût n'est pas encore au niveau attendu. Deux projets réussis ont résolu une difficulté proche : chez FreshWave Beverages (modulation aromatique) et chez Animalia Foods (amélioration de l'appétence). Ce sont des pistes à faire examiner par l'équipe technique, pas des solutions prêtes à l'emploi.",
+      "recommended_next_action": "Faire analyser le blocage par nos experts avant de revenir vers GreenBite Foods.",
+      "supporting_resources": [
+        "Marta Ruiz, R&D Manager (contact technique)",
+        "Dossier de validation du projet réussi chez FreshWave Beverages",
+        "Dossier de validation du projet réussi chez Animalia Foods"
+      ],
+      "watchouts": [
+        "Rien ne garantit que la même méthode marchera chez GreenBite Foods : l'équipe technique doit le vérifier.",
+        "Le nom de l'autre client est une information interne : ne pas le citer sans accord.",
+        "Données simulées pour la démonstration."
+      ],
+      "discovery_questions": [
+        {
+          "question": "Lors de vos derniers tests, qu'est-ce qui a le plus gêné dans le goût ?",
+          "why": "Le blocage est noté dans le suivi projet (« Résultat sensoriel non validé ») sans plus de détail. C'est ce détail qui permet aux experts de choisir la bonne approche.",
+          "info_sought": "Le défaut de goût précis",
+          "source_references": ["EV-BLK-PRJ-008"]
+        },
+        {
+          "question": "Qui prendra la décision finale sur ce projet ?",
+          "why": "Nos contacts connus (contact technique) ne sont pas décideurs.",
+          "info_sought": "Le nom et le rôle du décideur",
+          "source_references": ["CON-009"]
+        },
+        {
+          "question": "Avez-vous une date de lancement en tête pour ce produit ?",
+          "why": "Aucune échéance n'est notée dans le suivi projet. Elle dit à quelle vitesse mobiliser les experts.",
+          "info_sought": "L'échéance du client",
+          "source_references": ["PEG-008"]
+        }
+      ],
+      "source_references": ["DOC-PRJ-001", "DOC-PRJ-006", "EV-BLK-PRJ-008"]
+    },
+    "is_simulated": true
+  },
+  {
+    "preparation_id": "PREP-004",
+    "opportunity_id": "OPP-004",
+    "account_id": "ACC-003",
+    "user_id": "USER-003",
+    "version": 1,
+    "generated_at": "2026-12-02",
+    "model_version": "gor-data-1.0",
+    "status": "DRAFT",
+    "structured_content": {
+      "client_context": "Maison Éclat Parfums (France) : marque de parfums premium développant des collections saisonnières. Prospect connu dans Salesforce.",
+      "trigger_and_date": "Annonce du 20 novembre 2026 (site officiel de l'entreprise) : nouvelle collection de parfums.",
+      "givaudan_relevance": "Le 20 novembre 2026, Maison Éclat Parfums a annoncé : « Annonce d'une nouvelle collection de parfums ». Nous n'avons pas encore de projet de référence dans ce secteur.",
+      "recommended_next_action": "Proposer un premier échange pour comprendre leurs priorités.",
+      "supporting_resources": [
+        "Camille Rousseau, Innovation Manager (décideur)"
+      ],
+      "watchouts": [
+        "Une annonce publique ne prouve pas une intention d'achat.",
+        "On ne connaît pas encore leurs besoins : ne pas leur en prêter.",
+        "Données simulées pour la démonstration."
+      ],
+      "discovery_questions": [
+        {
+          "question": "Avez-vous déjà un brief pour cette collection, ou est-ce encore ouvert ?",
+          "why": "On sait seulement qu'ils ont annoncé un lancement le 20 novembre 2026. Leur besoin n'est pas renseigné dans Salesforce.",
+          "info_sought": "Leur besoin principal pour ce lancement",
+          "source_references": ["EV-SIG-003"]
+        },
+        {
+          "question": "Travaillez-vous déjà avec un parfumeur pour ce lancement ?",
+          "why": "Nous n'avons aucune information sur leurs fournisseurs actuels.",
+          "info_sought": "Le fournisseur en place et ce qui lui manque",
+          "source_references": []
+        }
+      ],
+      "source_references": ["EV-SIG-003"]
+    },
+    "is_simulated": true
+  },
+  {
+    "preparation_id": "PREP-005",
+    "opportunity_id": "OPP-005",
+    "account_id": "ACC-004",
+    "user_id": "USER-004",
+    "version": 1,
+    "generated_at": "2026-12-02",
+    "model_version": "gor-data-1.0",
+    "status": "DRAFT",
+    "structured_content": {
+      "client_context": "PureHome Care (Allemagne) : fabricant de produits d'entretien et de solutions ménagères. Client sans activité récente.",
+      "trigger_and_date": "Annonce du 25 novembre 2026 (site officiel de l'entreprise) : nouvelle gamme de lessive.",
+      "givaudan_relevance": "Le 25 novembre 2026, PureHome Care a annoncé : « Annonce d'une nouvelle gamme de lessive ». Nous avions un projet avec eux sur ce sujet (développer une signature parfumée pour une nouvelle gamme de lessive), mis en pause car le client a changé ses priorités. Pas de nouvelles depuis le 15 septembre 2025.",
+      "recommended_next_action": "Reprendre contact pour savoir si le projet peut redémarrer.",
+      "supporting_resources": [],
+      "watchouts": [
+        "Le besoin a peut-être changé : le confirmer avec le client avant de relancer.",
+        "Données simulées pour la démonstration."
+      ],
+      "discovery_questions": [
+        {
+          "question": "Votre nouvelle gamme de lessive reprend-elle le projet que nous avions mis en pause ensemble ?",
+          "why": "L'annonce et le projet en pause parlent du même sujet, mais rien ne prouve que c'est le même projet.",
+          "info_sought": "Si le projet en pause est concerné",
+          "source_references": ["EV-SIG-004", "EV-BLK-PRJ-004"]
+        },
+        {
+          "question": "Qui suit ce lancement chez vous aujourd'hui ?",
+          "why": "Notre seul contact connu (chef de projet) n'est plus actif.",
+          "info_sought": "La personne qui suit le projet aujourd'hui",
+          "source_references": ["CON-006"]
+        }
+      ],
+      "source_references": ["EV-SIG-004", "EV-BLK-PRJ-004"]
+    },
+    "is_simulated": true
+  },
+  {
+    "preparation_id": "PREP-006",
+    "opportunity_id": "OPP-006",
+    "account_id": "ACC-005",
+    "user_id": "USER-005",
+    "version": 1,
+    "generated_at": "2026-12-02",
+    "model_version": "gor-data-1.0",
+    "status": "DRAFT",
+    "structured_content": {
+      "client_context": "NutriPaws Nutrition (Pays-Bas) : fabricant d'aliments pour chiens et chats. Prospect connu dans Salesforce.",
+      "trigger_and_date": "Annonce du 24 novembre 2026 (site officiel de l'entreprise) : nouvelle gamme de nutrition animale.",
+      "givaudan_relevance": "Le 24 novembre 2026, NutriPaws Nutrition a annoncé : « Lancement d'une nouvelle gamme de nutrition animale ». Givaudan a déjà réussi un projet dans le même secteur : améliorer l'appétence d'une gamme d'aliments secs pour animaux, résultat validé par le client.",
+      "recommended_next_action": "Proposer un premier échange pour comprendre leurs priorités.",
+      "supporting_resources": [
+        "Noah Visser, Product Development Manager (chef de projet)",
+        "Dossier de validation du projet réussi chez Animalia Foods"
+      ],
+      "watchouts": [
+        "Une annonce publique ne prouve pas une intention d'achat.",
+        "On ne connaît pas encore leurs besoins : ne pas leur en prêter.",
+        "Le projet de référence devra être adapté : faisabilité technique et réglementaire à vérifier.",
+        "Données simulées pour la démonstration."
+      ],
+      "discovery_questions": [
+        {
+          "question": "Pour cette nouvelle gamme, qu'attendez-vous en priorité : que l'animal l'apprécie davantage, une meilleure odeur, autre chose ?",
+          "why": "On sait seulement qu'ils ont annoncé un lancement le 24 novembre 2026. Leur besoin n'est pas renseigné dans Salesforce.",
+          "info_sought": "Leur besoin principal pour ce lancement",
+          "source_references": ["EV-SIG-005"]
+        },
+        {
+          "question": "Qui prendra la décision finale sur ce projet ?",
+          "why": "Nos contacts connus (chef de projet) ne sont pas décideurs.",
+          "info_sought": "Le nom et le rôle du décideur",
+          "source_references": ["CON-007"]
+        },
+        {
+          "question": "Travaillez-vous déjà avec un fournisseur d'arômes pour ce lancement ?",
+          "why": "Nous n'avons aucune information sur leurs fournisseurs actuels.",
+          "info_sought": "Le fournisseur en place et ce qui lui manque",
+          "source_references": []
+        }
+      ],
+      "source_references": ["EV-SIG-005", "DOC-PRJ-006"]
+    },
+    "is_simulated": true
+  }
+]

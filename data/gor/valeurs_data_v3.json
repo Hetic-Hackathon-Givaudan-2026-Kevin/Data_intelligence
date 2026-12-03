@@ -1,0 +1,1787 @@
+{
+ "_lisezmoi": "Valeurs du jeu de référence du document Product DATA V3 (02/12/2026), recopiées des §1.3 (fiches des 10 comptes, projets et signaux associés), §7.3 (contacts) et §8 (exemple PRJ-001). Sert de référence à controle_data_v3.py. « URL fictive dans l'environnement de démonstration » veut dire : une URL fictive est attendue.",
+ "valeurs": [
+  {
+   "id": "ACC-001",
+   "champ": "account_name",
+   "valeur": "FreshWave Beverages",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-001",
+   "champ": "account_type",
+   "valeur": "CUSTOMER",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-001",
+   "champ": "account_situation",
+   "valeur": "SUCCESSFUL_PROJECT_CUSTOMER",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-001",
+   "champ": "relationship_status",
+   "valeur": "ACTIVE",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-001",
+   "champ": "country",
+   "valeur": "France",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-001",
+   "champ": "industry",
+   "valeur": "Beverages",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-001",
+   "champ": "sub_industry",
+   "valeur": "Functional drinks",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-001",
+   "champ": "business_description",
+   "valeur": "Fabricant de boissons fonctionnelles et de boissons fruitées",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-001",
+   "champ": "product_categories",
+   "valeur": "Functional drinks, fruit beverages",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-001",
+   "champ": "account_owner_id",
+   "valeur": "USER-001",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-001",
+   "champ": "account_owner_name",
+   "valeur": "Sophie Martin",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-001",
+   "champ": "commercial_region",
+   "valeur": "Western Europe",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-001",
+   "champ": "project_history",
+   "valeur": "Un projet réussi de réduction du sucre dans une boisson fruitée",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-001",
+   "champ": "gor_role",
+   "valeur": "SOURCE_ACCOUNT",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-001",
+   "champ": "project_name",
+   "valeur": "Sugar Reduction — Fruit Drink",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-001",
+   "champ": "project_category",
+   "valeur": "Sugar reduction",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-001",
+   "champ": "project_status",
+   "valeur": "SUCCESSFUL",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-001",
+   "champ": "project_start_date",
+   "valeur": "2025-02-10",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-001",
+   "champ": "project_end_date",
+   "valeur": "2025-09-30",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-001",
+   "champ": "customer_need",
+   "valeur": "Réduire la teneur en sucre sans dégrader le profil gustatif",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-001",
+   "champ": "initial_problem",
+   "valeur": "La réduction du sucre entraînait une perte de rondeur et d'intensité aromatique",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-001",
+   "champ": "solution_category",
+   "valeur": "Flavour modulation",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-001",
+   "champ": "developed_expertise",
+   "valeur": "Rééquilibrage aromatique et compensation de la perte de perception sucrée",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-001",
+   "champ": "project_outcome",
+   "valeur": "Solution validée par le client et projet commercialisé",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-001",
+   "champ": "outcome_evidence",
+   "valeur": "Validation client et passage en production",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-001",
+   "champ": "evidence_reference",
+   "valeur": "DOC-PRJ-001",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-001",
+   "champ": "last_updated_at",
+   "valeur": "2025-10-05",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-002",
+   "champ": "account_name",
+   "valeur": "VitaSpring Drinks",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-002",
+   "champ": "account_type",
+   "valeur": "CUSTOMER",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-002",
+   "champ": "account_situation",
+   "valeur": "BLOCKED_PROJECT_CUSTOMER",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-002",
+   "champ": "relationship_status",
+   "valeur": "ACTIVE",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-002",
+   "champ": "country",
+   "valeur": "Belgique",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-002",
+   "champ": "industry",
+   "valeur": "Beverages",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-002",
+   "champ": "sub_industry",
+   "valeur": "Functional drinks",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-002",
+   "champ": "business_description",
+   "valeur": "Fabricant de boissons fonctionnelles et de boissons bien-être",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-002",
+   "champ": "product_categories",
+   "valeur": "Functional drinks, wellness beverages",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-002",
+   "champ": "account_owner_id",
+   "valeur": "USER-002",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-002",
+   "champ": "account_owner_name",
+   "valeur": "Thomas Bernard",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-002",
+   "champ": "commercial_region",
+   "valeur": "Western Europe",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-002",
+   "champ": "gor_role",
+   "valeur": "TARGET_ACCOUNT",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-002",
+   "champ": "project_name",
+   "valeur": "Reduced Sugar Wellness Drink",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-002",
+   "champ": "project_category",
+   "valeur": "Sugar reduction",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-002",
+   "champ": "project_status",
+   "valeur": "BLOCKED",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-002",
+   "champ": "project_start_date",
+   "valeur": "2026-03-01",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-002",
+   "champ": "project_end_date",
+   "valeur": null,
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-002",
+   "champ": "customer_need",
+   "valeur": "Développer une boisson bien-être à teneur réduite en sucre",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-002",
+   "champ": "initial_problem",
+   "valeur": "Perte de goût et d'intensité après réduction du sucre",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-002",
+   "champ": "current_blocker",
+   "valeur": "Profil gustatif jugé insuffisant lors des tests",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-002",
+   "champ": "blocker_category",
+   "valeur": "SENSORY_PERFORMANCE",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-002",
+   "champ": "last_known_project_stage",
+   "valeur": "CUSTOMER_VALIDATION",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-002",
+   "champ": "last_activity_at",
+   "valeur": "2026-11-15",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-002",
+   "champ": "project_owner_id",
+   "valeur": "USER-002",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-002",
+   "champ": "gor_expected_action",
+   "valeur": "Identifier une référence Givaudan comparable et proposer une piste de résolution à faire valider par les experts",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-003",
+   "champ": "account_name",
+   "valeur": "Maison Éclat Parfums",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-003",
+   "champ": "account_type",
+   "valeur": "PROSPECT",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-003",
+   "champ": "account_situation",
+   "valeur": "KNOWN_PROSPECT",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-003",
+   "champ": "relationship_status",
+   "valeur": "NEW",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-003",
+   "champ": "country",
+   "valeur": "France",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-003",
+   "champ": "industry",
+   "valeur": "Fine Fragrance",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-003",
+   "champ": "sub_industry",
+   "valeur": "Premium perfumery",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-003",
+   "champ": "business_description",
+   "valeur": "Marque de parfums premium développant des collections saisonnières",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-003",
+   "champ": "product_categories",
+   "valeur": "Fine fragrance, premium perfumes",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-003",
+   "champ": "account_owner_id",
+   "valeur": "USER-003",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-003",
+   "champ": "account_owner_name",
+   "valeur": "Claire Dubois",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-003",
+   "champ": "commercial_region",
+   "valeur": "Western Europe",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-003",
+   "champ": "known_need",
+   "valeur": null,
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-003",
+   "champ": "gor_role",
+   "valeur": "PROSPECT_TARGET",
+   "section": "§1.3"
+  },
+  {
+   "id": "SIG-003",
+   "champ": "signal_type",
+   "valeur": "PRODUCT_LAUNCH",
+   "section": "§1.3"
+  },
+  {
+   "id": "SIG-003",
+   "champ": "signal_title",
+   "valeur": "Annonce d'une nouvelle collection de parfums",
+   "section": "§1.3"
+  },
+  {
+   "id": "SIG-003",
+   "champ": "signal_description",
+   "valeur": "La marque communique publiquement sur le lancement d'une nouvelle collection premium",
+   "section": "§1.3"
+  },
+  {
+   "id": "SIG-003",
+   "champ": "source_name",
+   "valeur": "Site officiel de l'entreprise",
+   "section": "§1.3"
+  },
+  {
+   "id": "SIG-003",
+   "champ": "source_url",
+   "valeur": "URL fictive dans l'environnement de démonstration",
+   "section": "§1.3"
+  },
+  {
+   "id": "SIG-003",
+   "champ": "published_at",
+   "valeur": "2026-11-20",
+   "section": "§1.3"
+  },
+  {
+   "id": "SIG-003",
+   "champ": "collected_at",
+   "valeur": "2026-11-21",
+   "section": "§1.3"
+  },
+  {
+   "id": "SIG-003",
+   "champ": "signal_status",
+   "valeur": "VALIDATED",
+   "section": "§1.3"
+  },
+  {
+   "id": "SIG-003",
+   "champ": "source_reliability",
+   "valeur": "HIGH",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-004",
+   "champ": "account_name",
+   "valeur": "PureHome Care",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-004",
+   "champ": "account_type",
+   "valeur": "CUSTOMER",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-004",
+   "champ": "account_situation",
+   "valeur": "DORMANT_CUSTOMER",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-004",
+   "champ": "relationship_status",
+   "valeur": "INACTIVE",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-004",
+   "champ": "country",
+   "valeur": "Allemagne",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-004",
+   "champ": "industry",
+   "valeur": "Home Care",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-004",
+   "champ": "sub_industry",
+   "valeur": "Household cleaning products",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-004",
+   "champ": "business_description",
+   "valeur": "Fabricant de produits d'entretien et de solutions ménagères",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-004",
+   "champ": "product_categories",
+   "valeur": "Laundry care, surface cleaners",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-004",
+   "champ": "account_owner_id",
+   "valeur": "USER-004",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-004",
+   "champ": "account_owner_name",
+   "valeur": "Marc Petit",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-004",
+   "champ": "commercial_region",
+   "valeur": "Central Europe",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-004",
+   "champ": "gor_role",
+   "valeur": "REACTIVATION_TARGET",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-004",
+   "champ": "project_name",
+   "valeur": "Fresh Laundry Fragrance",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-004",
+   "champ": "project_category",
+   "valeur": "Fragrance development",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-004",
+   "champ": "project_status",
+   "valeur": "SUSPENDED",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-004",
+   "champ": "project_start_date",
+   "valeur": "2025-05-01",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-004",
+   "champ": "project_end_date",
+   "valeur": null,
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-004",
+   "champ": "customer_need",
+   "valeur": "Développer une signature parfumée pour une nouvelle gamme de lessive",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-004",
+   "champ": "initial_problem",
+   "valeur": "Le projet a été suspendu à la suite d'une réorientation du calendrier de lancement",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-004",
+   "champ": "current_blocker",
+   "valeur": "Priorité commerciale du client modifiée",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-004",
+   "champ": "blocker_category",
+   "valeur": "CUSTOMER_PRIORITY",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-004",
+   "champ": "last_activity_at",
+   "valeur": "2025-09-15",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-004",
+   "champ": "project_owner_id",
+   "valeur": "USER-004",
+   "section": "§1.3"
+  },
+  {
+   "id": "SIG-004",
+   "champ": "signal_type",
+   "valeur": "PRODUCT_LAUNCH",
+   "section": "§1.3"
+  },
+  {
+   "id": "SIG-004",
+   "champ": "signal_title",
+   "valeur": "Annonce d'une nouvelle gamme de lessive",
+   "section": "§1.3"
+  },
+  {
+   "id": "SIG-004",
+   "champ": "signal_description",
+   "valeur": "Le client annonce publiquement une nouvelle gamme de produits de lessive",
+   "section": "§1.3"
+  },
+  {
+   "id": "SIG-004",
+   "champ": "source_name",
+   "valeur": "Site officiel de l'entreprise",
+   "section": "§1.3"
+  },
+  {
+   "id": "SIG-004",
+   "champ": "published_at",
+   "valeur": "2026-11-25",
+   "section": "§1.3"
+  },
+  {
+   "id": "SIG-004",
+   "champ": "collected_at",
+   "valeur": "2026-11-26",
+   "section": "§1.3"
+  },
+  {
+   "id": "SIG-004",
+   "champ": "signal_status",
+   "valeur": "VALIDATED",
+   "section": "§1.3"
+  },
+  {
+   "id": "SIG-004",
+   "champ": "source_reliability",
+   "valeur": "HIGH",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-005",
+   "champ": "account_name",
+   "valeur": "NutriPaws Nutrition",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-005",
+   "champ": "account_type",
+   "valeur": "PROSPECT",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-005",
+   "champ": "account_situation",
+   "valeur": "KNOWN_PROSPECT",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-005",
+   "champ": "relationship_status",
+   "valeur": "NEW",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-005",
+   "champ": "country",
+   "valeur": "Pays-Bas",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-005",
+   "champ": "industry",
+   "valeur": "Animal Nutrition",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-005",
+   "champ": "sub_industry",
+   "valeur": "Pet food",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-005",
+   "champ": "business_description",
+   "valeur": "Fabricant d'aliments pour chiens et chats",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-005",
+   "champ": "product_categories",
+   "valeur": "Dry pet food, wet pet food",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-005",
+   "champ": "account_owner_id",
+   "valeur": "USER-005",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-005",
+   "champ": "account_owner_name",
+   "valeur": "Julien Moreau",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-005",
+   "champ": "commercial_region",
+   "valeur": "Western Europe",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-005",
+   "champ": "known_need",
+   "valeur": null,
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-005",
+   "champ": "gor_role",
+   "valeur": "PROSPECT_TARGET",
+   "section": "§1.3"
+  },
+  {
+   "id": "SIG-005",
+   "champ": "signal_type",
+   "valeur": "PRODUCT_LAUNCH",
+   "section": "§1.3"
+  },
+  {
+   "id": "SIG-005",
+   "champ": "signal_title",
+   "valeur": "Lancement d'une nouvelle gamme de nutrition animale",
+   "section": "§1.3"
+  },
+  {
+   "id": "SIG-005",
+   "champ": "signal_description",
+   "valeur": "L'entreprise annonce une gamme d'aliments premium pour animaux de compagnie",
+   "section": "§1.3"
+  },
+  {
+   "id": "SIG-005",
+   "champ": "source_name",
+   "valeur": "Site officiel de l'entreprise",
+   "section": "§1.3"
+  },
+  {
+   "id": "SIG-005",
+   "champ": "published_at",
+   "valeur": "2026-11-24",
+   "section": "§1.3"
+  },
+  {
+   "id": "SIG-005",
+   "champ": "collected_at",
+   "valeur": "2026-11-25",
+   "section": "§1.3"
+  },
+  {
+   "id": "SIG-005",
+   "champ": "signal_status",
+   "valeur": "VALIDATED",
+   "section": "§1.3"
+  },
+  {
+   "id": "SIG-005",
+   "champ": "source_reliability",
+   "valeur": "HIGH",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-006",
+   "champ": "account_name",
+   "valeur": "Animalia Foods",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-006",
+   "champ": "account_type",
+   "valeur": "CUSTOMER",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-006",
+   "champ": "account_situation",
+   "valeur": "SUCCESSFUL_PROJECT_CUSTOMER",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-006",
+   "champ": "relationship_status",
+   "valeur": "ACTIVE",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-006",
+   "champ": "country",
+   "valeur": "France",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-006",
+   "champ": "industry",
+   "valeur": "Animal Nutrition",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-006",
+   "champ": "sub_industry",
+   "valeur": "Pet food",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-006",
+   "champ": "business_description",
+   "valeur": "Fabricant d'aliments premium pour chiens et chats",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-006",
+   "champ": "product_categories",
+   "valeur": "Dry pet food, pet treats",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-006",
+   "champ": "account_owner_id",
+   "valeur": "USER-006",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-006",
+   "champ": "account_owner_name",
+   "valeur": "Émilie Laurent",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-006",
+   "champ": "commercial_region",
+   "valeur": "Western Europe",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-006",
+   "champ": "gor_role",
+   "valeur": "SOURCE_ACCOUNT",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-006",
+   "champ": "project_name",
+   "valeur": "Palatability Improvement — Pet Food",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-006",
+   "champ": "project_category",
+   "valeur": "Palatability improvement",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-006",
+   "champ": "project_status",
+   "valeur": "SUCCESSFUL",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-006",
+   "champ": "project_start_date",
+   "valeur": "2025-01-15",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-006",
+   "champ": "project_end_date",
+   "valeur": "2025-08-20",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-006",
+   "champ": "customer_need",
+   "valeur": "Améliorer l'appétence d'une gamme d'aliments secs pour animaux",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-006",
+   "champ": "initial_problem",
+   "valeur": "Acceptabilité gustative insuffisante lors des tests",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-006",
+   "champ": "solution_category",
+   "valeur": "Palatability enhancement",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-006",
+   "champ": "developed_expertise",
+   "valeur": "Amélioration de l'appétence et du profil aromatique",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-006",
+   "champ": "project_outcome",
+   "valeur": "Formulation validée par le client",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-006",
+   "champ": "outcome_evidence",
+   "valeur": "Validation client et clôture positive du projet",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-006",
+   "champ": "evidence_reference",
+   "valeur": "DOC-PRJ-006",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-006",
+   "champ": "last_updated_at",
+   "valeur": "2025-09-01",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-007",
+   "champ": "account_name",
+   "valeur": "DermaNova Laboratories",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-007",
+   "champ": "account_type",
+   "valeur": "CUSTOMER",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-007",
+   "champ": "account_situation",
+   "valeur": "SUCCESSFUL_PROJECT_CUSTOMER",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-007",
+   "champ": "relationship_status",
+   "valeur": "ACTIVE",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-007",
+   "champ": "country",
+   "valeur": "Suisse",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-007",
+   "champ": "industry",
+   "valeur": "Personal Care",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-007",
+   "champ": "sub_industry",
+   "valeur": "Skin care",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-007",
+   "champ": "business_description",
+   "valeur": "Développeur de produits de soin et d'hygiène",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-007",
+   "champ": "product_categories",
+   "valeur": "Skin care, body care",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-007",
+   "champ": "account_owner_id",
+   "valeur": "USER-007",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-007",
+   "champ": "account_owner_name",
+   "valeur": "Nicolas Robert",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-007",
+   "champ": "commercial_region",
+   "valeur": "Central Europe",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-007",
+   "champ": "gor_role",
+   "valeur": "SOURCE_ACCOUNT",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-007",
+   "champ": "project_name",
+   "valeur": "Sensory Improvement — Skin Care",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-007",
+   "champ": "project_category",
+   "valeur": "Sensory enhancement",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-007",
+   "champ": "project_status",
+   "valeur": "SUCCESSFUL",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-007",
+   "champ": "project_start_date",
+   "valeur": "2025-03-10",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-007",
+   "champ": "project_end_date",
+   "valeur": "2025-10-15",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-007",
+   "champ": "customer_need",
+   "valeur": "Améliorer l'expérience sensorielle d'une gamme de soins",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-007",
+   "champ": "initial_problem",
+   "valeur": "Expérience utilisateur jugée insuffisamment différenciante",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-007",
+   "champ": "solution_category",
+   "valeur": "Sensory profile optimization",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-007",
+   "champ": "developed_expertise",
+   "valeur": "Optimisation du profil sensoriel",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-007",
+   "champ": "project_outcome",
+   "valeur": "Projet validé",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-007",
+   "champ": "outcome_evidence",
+   "valeur": "Validation client documentée",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-007",
+   "champ": "evidence_reference",
+   "valeur": "DOC-PRJ-007",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-008",
+   "champ": "account_name",
+   "valeur": "GreenBite Foods",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-008",
+   "champ": "account_type",
+   "valeur": "CUSTOMER",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-008",
+   "champ": "account_situation",
+   "valeur": "BLOCKED_PROJECT_CUSTOMER",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-008",
+   "champ": "relationship_status",
+   "valeur": "ACTIVE",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-008",
+   "champ": "country",
+   "valeur": "Espagne",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-008",
+   "champ": "industry",
+   "valeur": "Food",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-008",
+   "champ": "sub_industry",
+   "valeur": "Plant-based food",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-008",
+   "champ": "business_description",
+   "valeur": "Fabricant de produits alimentaires végétaux",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-008",
+   "champ": "product_categories",
+   "valeur": "Plant-based products, meat alternatives",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-008",
+   "champ": "account_owner_id",
+   "valeur": "USER-008",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-008",
+   "champ": "account_owner_name",
+   "valeur": "Laura Garcia",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-008",
+   "champ": "commercial_region",
+   "valeur": "Southern Europe",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-008",
+   "champ": "gor_role",
+   "valeur": "TARGET_ACCOUNT",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-008",
+   "champ": "project_name",
+   "valeur": "Plant-Based Taste Optimization",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-008",
+   "champ": "project_category",
+   "valeur": "Taste optimization",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-008",
+   "champ": "project_status",
+   "valeur": "BLOCKED",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-008",
+   "champ": "project_start_date",
+   "valeur": "2026-02-01",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-008",
+   "champ": "customer_need",
+   "valeur": "Améliorer le goût d'une alternative végétale",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-008",
+   "champ": "initial_problem",
+   "valeur": "Notes végétales trop prononcées et profil gustatif insuffisamment équilibré",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-008",
+   "champ": "current_blocker",
+   "valeur": "Résultat sensoriel non validé",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-008",
+   "champ": "blocker_category",
+   "valeur": "SENSORY_PERFORMANCE",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-008",
+   "champ": "last_activity_at",
+   "valeur": "2026-11-10",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-008",
+   "champ": "project_owner_id",
+   "valeur": "USER-008",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-009",
+   "champ": "account_name",
+   "valeur": "BluePeak Refreshments",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-009",
+   "champ": "account_type",
+   "valeur": "CUSTOMER",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-009",
+   "champ": "account_situation",
+   "valeur": "ACTIVE_CUSTOMER",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-009",
+   "champ": "relationship_status",
+   "valeur": "ACTIVE",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-009",
+   "champ": "country",
+   "valeur": "Royaume-Uni",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-009",
+   "champ": "industry",
+   "valeur": "Beverages",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-009",
+   "champ": "sub_industry",
+   "valeur": "Soft drinks",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-009",
+   "champ": "business_description",
+   "valeur": "Fabricant de boissons rafraîchissantes",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-009",
+   "champ": "product_categories",
+   "valeur": "Soft drinks, flavoured water",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-009",
+   "champ": "account_owner_id",
+   "valeur": "USER-009",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-009",
+   "champ": "account_owner_name",
+   "valeur": "James Wilson",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-009",
+   "champ": "commercial_region",
+   "valeur": "Northern Europe",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-009",
+   "champ": "gor_role",
+   "valeur": "ADDITIONAL_TARGET",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-010",
+   "champ": "account_name",
+   "valeur": "EcoLiving Products",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-010",
+   "champ": "account_type",
+   "valeur": "PROSPECT",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-010",
+   "champ": "account_situation",
+   "valeur": "KNOWN_PROSPECT",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-010",
+   "champ": "relationship_status",
+   "valeur": "NEW",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-010",
+   "champ": "country",
+   "valeur": "Italie",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-010",
+   "champ": "industry",
+   "valeur": "Home Care",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-010",
+   "champ": "sub_industry",
+   "valeur": "Eco-friendly cleaning products",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-010",
+   "champ": "business_description",
+   "valeur": "Marque de produits d'entretien écologiques",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-010",
+   "champ": "product_categories",
+   "valeur": "Surface cleaners, laundry care",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-010",
+   "champ": "account_owner_id",
+   "valeur": "USER-010",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-010",
+   "champ": "account_owner_name",
+   "valeur": "Alessia Romano",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-010",
+   "champ": "commercial_region",
+   "valeur": "Southern Europe",
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-010",
+   "champ": "known_need",
+   "valeur": null,
+   "section": "§1.3"
+  },
+  {
+   "id": "ACC-010",
+   "champ": "gor_role",
+   "valeur": "PROSPECT_TARGET",
+   "section": "§1.3"
+  },
+  {
+   "id": "PRJ-001",
+   "champ": "product_category",
+   "valeur": "Functional drinks",
+   "section": "§8"
+  },
+  {
+   "id": "PRJ-001",
+   "champ": "technical_constraint",
+   "valeur": "Maintenir le profil sensoriel",
+   "section": "§8"
+  },
+  {
+   "id": "PRJ-001",
+   "champ": "last_activity_at",
+   "valeur": "2025-09-30",
+   "section": "§8"
+  },
+  {
+   "id": "PRJ-001",
+   "champ": "source_system",
+   "valeur": "Pegasus",
+   "section": "§8"
+  },
+  {
+   "id": "PRJ-001",
+   "champ": "source_record_id",
+   "valeur": "PEG-001",
+   "section": "§8"
+  },
+  {
+   "id": "PRJ-001",
+   "champ": "outcome_evidence_id",
+   "valeur": "DOC-PRJ-001",
+   "section": "§8"
+  },
+  {
+   "id": "CON-001",
+   "champ": "account_id",
+   "valeur": "ACC-001",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-001",
+   "champ": "first_name",
+   "valeur": "Alice",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-001",
+   "champ": "last_name",
+   "valeur": "Morel",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-001",
+   "champ": "job_title",
+   "valeur": "R&D Manager",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-001",
+   "champ": "role_in_project",
+   "valeur": "TECHNICAL_CONTACT",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-001",
+   "champ": "is_active",
+   "valeur": true,
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-002",
+   "champ": "account_id",
+   "valeur": "ACC-001",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-002",
+   "champ": "first_name",
+   "valeur": "David",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-002",
+   "champ": "last_name",
+   "valeur": "Leroy",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-002",
+   "champ": "job_title",
+   "valeur": "Innovation Director",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-002",
+   "champ": "role_in_project",
+   "valeur": "DECISION_MAKER",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-002",
+   "champ": "is_active",
+   "valeur": true,
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-003",
+   "champ": "account_id",
+   "valeur": "ACC-002",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-003",
+   "champ": "first_name",
+   "valeur": "Emma",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-003",
+   "champ": "last_name",
+   "valeur": "Laurent",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-003",
+   "champ": "job_title",
+   "valeur": "Product Development Manager",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-003",
+   "champ": "role_in_project",
+   "valeur": "PROJECT_MANAGER",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-003",
+   "champ": "is_active",
+   "valeur": true,
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-004",
+   "champ": "account_id",
+   "valeur": "ACC-002",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-004",
+   "champ": "first_name",
+   "valeur": "Lucas",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-004",
+   "champ": "last_name",
+   "valeur": "Bernard",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-004",
+   "champ": "job_title",
+   "valeur": "R&D Specialist",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-004",
+   "champ": "role_in_project",
+   "valeur": "TECHNICAL_CONTACT",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-004",
+   "champ": "is_active",
+   "valeur": true,
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-005",
+   "champ": "account_id",
+   "valeur": "ACC-003",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-005",
+   "champ": "first_name",
+   "valeur": "Camille",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-005",
+   "champ": "last_name",
+   "valeur": "Rousseau",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-005",
+   "champ": "job_title",
+   "valeur": "Innovation Manager",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-005",
+   "champ": "role_in_project",
+   "valeur": "DECISION_MAKER",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-005",
+   "champ": "is_active",
+   "valeur": true,
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-006",
+   "champ": "account_id",
+   "valeur": "ACC-004",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-006",
+   "champ": "first_name",
+   "valeur": "Sophie",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-006",
+   "champ": "last_name",
+   "valeur": "Weber",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-006",
+   "champ": "job_title",
+   "valeur": "Product Manager",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-006",
+   "champ": "role_in_project",
+   "valeur": "PROJECT_MANAGER",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-006",
+   "champ": "is_active",
+   "valeur": false,
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-007",
+   "champ": "account_id",
+   "valeur": "ACC-005",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-007",
+   "champ": "first_name",
+   "valeur": "Noah",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-007",
+   "champ": "last_name",
+   "valeur": "Visser",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-007",
+   "champ": "job_title",
+   "valeur": "Product Development Manager",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-007",
+   "champ": "role_in_project",
+   "valeur": "PROJECT_MANAGER",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-007",
+   "champ": "is_active",
+   "valeur": true,
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-008",
+   "champ": "account_id",
+   "valeur": "ACC-006",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-008",
+   "champ": "first_name",
+   "valeur": "Léa",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-008",
+   "champ": "last_name",
+   "valeur": "Fontaine",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-008",
+   "champ": "job_title",
+   "valeur": "R&D Manager",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-008",
+   "champ": "role_in_project",
+   "valeur": "TECHNICAL_CONTACT",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-008",
+   "champ": "is_active",
+   "valeur": true,
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-009",
+   "champ": "account_id",
+   "valeur": "ACC-008",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-009",
+   "champ": "first_name",
+   "valeur": "Marta",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-009",
+   "champ": "last_name",
+   "valeur": "Ruiz",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-009",
+   "champ": "job_title",
+   "valeur": "R&D Manager",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-009",
+   "champ": "role_in_project",
+   "valeur": "TECHNICAL_CONTACT",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-009",
+   "champ": "is_active",
+   "valeur": true,
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-010",
+   "champ": "account_id",
+   "valeur": "ACC-009",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-010",
+   "champ": "first_name",
+   "valeur": "Oliver",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-010",
+   "champ": "last_name",
+   "valeur": "Smith",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-010",
+   "champ": "job_title",
+   "valeur": "Innovation Director",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-010",
+   "champ": "role_in_project",
+   "valeur": "DECISION_MAKER",
+   "section": "§7.3"
+  },
+  {
+   "id": "CON-010",
+   "champ": "is_active",
+   "valeur": true,
+   "section": "§7.3"
+  }
+ ]
+}

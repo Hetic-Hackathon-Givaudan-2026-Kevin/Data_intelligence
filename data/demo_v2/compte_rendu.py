@@ -288,7 +288,9 @@ def construire_rapport(elements, opp, client, contexte, signaux, engine, sources
                  for p in POINTS if p not in couverts]
     les_equipes = equipes(opp, elements, signaux, sources_texte)
 
-    actions = [item(f"Vérifier auprès du client : {e['excerpt']}", extrait=e["excerpt"], point=e["point"])
+    actions = [item(f"Vérifier auprès du client : {e['excerpt']}" if e.get("excerpt") else
+                    f"Vérifier auprès du client : {CHECKLIST.get(e['point'], 'ce point').lower()} "
+                    "(point coché, sans détail dans les notes).", extrait=e["excerpt"], point=e["point"])
                for e in elements if e["status"] == "to_verify"]
     actions += [item(f"Obtenir l'information manquante : {CHECKLIST[m['point']].lower()}.", point=m["point"])
                 for m in manquants]

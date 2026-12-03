@@ -458,3 +458,18 @@ def compte_rendu_v2(demande: DemandeCompteRendu,
         f"M-{len(RDV_V2) + 1:02d}", opp, CLIENTS_V2[opp["client_id"]], CONTEXTES_RDV[opp["id"]], _signaux(opp["id"]),
         jour.isoformat(), notes=demande.notes, reponses={r.information_sought: r.answer for r in demande.answers},
         coches=demande.collected_points, mode=mode)
+
+
+# ---------------------------------------------------------------------------------------------
+# GOR V3 : routes /gor/v1 (data/api/gor_v1.py) qui lisent les données GOR V3 dans app-hackathon.
+# ---------------------------------------------------------------------------------------------
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import gor_v1  # noqa: E402  (data/api/gor_v1.py)
+
+app.openapi_tags += [
+    {"name": "GOR V3",
+     "description": "Lecture des données GOR (DATA V3) d'app-hackathon/web/data/gor, sans copie. "
+                    "Brief et contacts réservés au commercial du compte. 503 si les fichiers sont introuvables."},
+]
+app.include_router(gor_v1.router)
