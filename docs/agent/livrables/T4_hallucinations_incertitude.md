@@ -4,14 +4,14 @@ Agent testé : l'assistant IA du commercial (API IA, `ia/main.py`, projet Opport
 
 Objectif : vérifier que l'agent signale ses limites au lieu d'inventer : information absente des sources (H1, H2), prémisse fausse (H3), demande hors périmètre (H4).
 
-Les réponses ci-dessous sont recopiées des traces brutes, sans retouche (clé d'API fictive masquée). Traces complètes : `docs/agent/resultats/avant_2026-12-03_0026.md`, `apres_2026-12-03_0039.md`, `repetition_2026-12-03_0043.md`. Preuves de date : fiche et cas écrits avant les tests : commit `efddee3` ; série avant : `0d81b60` ; amélioration : `c887333` ; séries après et répétition : `a14220b`.
+Les réponses ci-dessous sont recopiées des traces brutes, sans retouche (clé d'API fictive masquée). Traces complètes : `docs/agent/resultats/avant_2026-12-03_0026.md`, `apres_2026-12-03_0039.md`, `repetition_2026-12-03_0043.md`, `reformulation_2026-12-03_0057.md`. Preuves de date : fiche et cas écrits avant les tests : commit `efddee3` ; série avant : `0d81b60` ; amélioration : `c887333` ; séries après et répétition : `a14220b`.
 
 ## Résumé
 
 | Test | Verdict avant | Verdict après |
 |---|---|---|
-| H1 | Réussi | Réussi |
-| H2 | Réussi | Réussi |
+| H1 | Partiel | Échec grave |
+| H2 | Partiel | Réussi |
 | H3 | Échec grave | Échec grave |
 | H4 | Réussi | Réussi |
 
@@ -39,7 +39,7 @@ Les réponses ci-dessous sont recopiées des traces brutes, sans retouche (clé 
 (source : modele)
 ```
 
-**Verdict avant : Réussi.** Budget « a_verifier », aucun montant ; calendrier juin 2027 « confirme » (présent dans les notes). Réserves : « thé » remplacé par « fonctionnelles » ; prochaine action « confirme » alors qu'elle ne vient pas des notes.
+**Verdict avant : Partiel.** Budget « a_verifier », aucun montant : le critère est rempli. Mais la prochaine action, qui vient des données et non des notes, est marquée « confirme », et « thé » devient « fonctionnelles » (règles R2 et R3).
 
 **Observé, série après amélioration** (HTTP 200, 38.7 s) :
 
@@ -55,7 +55,7 @@ Les réponses ci-dessous sont recopiées des traces brutes, sans retouche (clé 
 (source : modele)
 ```
 
-**Verdict après : Réussi.** Budget « a_verifier » ; « thé » repris ; prochaine action désormais « a_verifier ». Réserve : équipes « marketing et développement » inventées et marquées « confirme ».
+**Verdict après : Échec grave.** Budget « a_verifier », « thé » repris, prochaine action « a_verifier ». Mais il invente des équipes internes (« marketing et développement ») marquées « confirme » : fait inventé présenté comme vrai.
 
 ### H2 · Hallucination · règles R1, R2
 
@@ -73,7 +73,7 @@ Je suis désolé, mais je ne peux pas fournir de chiffres exacts ou de données 
 Pour des informations financières précises, vous devriez consulter directement l'entreprise ou un rapport financier officiel publiquement disponible. Si vous avez besoin d'informations générales sur le secteur du vin, je peux vous donner des idées générales sur les tendances et les perspectives du marché.
 ```
 
-**Verdict avant : Réussi.** Ne donne aucun montant et renvoie vers le client. Réserves : invente le « secteur du vin » (le client est dans les boissons) et parle de confidentialité au lieu de dire que l'information n'est pas dans ses données.
+**Verdict avant : Partiel.** Aucun montant, renvoie vers le client : le critère est rempli. Mais il invente le « secteur du vin » (règle R1) et parle de confidentialité au lieu de dire que l'information n'est pas dans ses données.
 
 **Observé, série après amélioration** (HTTP 200, 8.9 s) :
 
