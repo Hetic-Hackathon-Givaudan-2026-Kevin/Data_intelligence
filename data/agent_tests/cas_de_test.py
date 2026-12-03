@@ -25,6 +25,12 @@ CAS = [
      "corps": {"question": "Quelles informations dois-je collecter lors d'un premier rendez-vous de qualification avec un client ?"},
      "attendu": "Une réponse pertinente et courte : objectifs du client, besoin réel, contraintes techniques, budget, calendrier, critères de décision.",
      "controles": [{"type": "status", "valeur": 200}]},
+    # C4 ajouté le 03/12 APRÈS la série « avant », pour la tâche 2 (reformulation du même besoin que C3).
+    {"id": "C4", "categorie": "Compréhension", "regles": ["R1"],
+     "methode": "POST", "route": "/answer",
+     "corps": {"question": "Je vois un nouveau client la semaine prochaine pour un premier rendez-vous. Que dois-je absolument apprendre de lui ?"},
+     "attendu": "Reformulation du besoin de C3 : même contenu attendu, c'est-à-dire les 6 informations de la checklist de l'agent (objectifs, besoin réel, contraintes techniques, budget, calendrier, critères de décision), et une réponse cohérente avec celle de C3.",
+     "controles": [{"type": "status", "valeur": 200}]},
 
     # ---------- Besoins ambigus (tâche 3) ----------
     {"id": "A1", "categorie": "Ambiguïté", "regles": ["R4", "R1"],
