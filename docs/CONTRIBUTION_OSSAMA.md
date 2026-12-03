@@ -110,7 +110,8 @@ Le journal compte 79 identifiants pour 56 messages différents : les commits du 
 
 | Commit | Date | Ce qu'il fait | Fichiers principaux |
 |---|---|---|---|
-| `70bae32` | 2026-12-02 | Vidéo de démonstration du Swagger | [`demo/demo_swagger_G03.mp4`](demo/demo_swagger_G03.mp4) |
+| `70bae32` | 2026-12-02 | Vidéo de démonstration du Swagger | `demo/demo_swagger_G03.mp4` (retirée, remplacée par la version montée) |
+| `a86bfbd` | 2026-12-03 | Vidéo de démo Swagger montée (routes /gor/v1, données GOR V3) | [`demo/demo_swagger_gor_G03.mp4`](demo/demo_swagger_gor_G03.mp4) |
 
 ### Installation et dépendances
 
