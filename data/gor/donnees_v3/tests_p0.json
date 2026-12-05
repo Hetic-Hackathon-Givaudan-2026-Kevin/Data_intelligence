@@ -1,0 +1,146 @@
+[
+  {
+    "id": "P0.1-a",
+    "scenario": "P0.1",
+    "label": "PRJ-001 identifié comme projet réussi avec preuve validée",
+    "expected": "SUCCESSFUL + DOC-PRJ-001 VALIDATED",
+    "obtained": "SUCCESSFUL + DOC-PRJ-001 VALIDATED",
+    "ok": true
+  },
+  {
+    "id": "P0.1-b",
+    "scenario": "P0.1",
+    "label": "Relation PRJ-001 → PRJ-002 créée",
+    "expected": "SUCCESSFUL_REFERENCE_FOR",
+    "obtained": "SUCCESSFUL_REFERENCE_FOR",
+    "ok": true
+  },
+  {
+    "id": "P0.1-c",
+    "scenario": "P0.1",
+    "label": "Dimensions de similarité enregistrées",
+    "expected": "SAME_INDUSTRY, SIMILAR_PRODUCT_CATEGORY, SIMILAR_NEED, SIMILAR_PROBLEM, SIMILAR_SOLUTION",
+    "obtained": "SAME_INDUSTRY, SIMILAR_PRODUCT_CATEGORY, SIMILAR_NEED, SIMILAR_PROBLEM, SIMILAR_SOLUTION",
+    "ok": true
+  },
+  {
+    "id": "P0.1-d",
+    "scenario": "P0.1",
+    "label": "Piste transmise à GOR pour VitaSpring (ACC-002)",
+    "expected": "SUCCESS_REPLICATION / REPLICATE_SUCCESS",
+    "obtained": "SUCCESS_REPLICATION / REPLICATE_SUCCESS",
+    "ok": true
+  },
+  {
+    "id": "P0.1-e",
+    "scenario": "P0.1",
+    "label": "La piste ne présente pas la solution comme garantie",
+    "expected": "true",
+    "obtained": "true",
+    "ok": true
+  },
+  {
+    "id": "P0.2-a",
+    "scenario": "P0.2",
+    "label": "Projets BLOCKED du jeu de référence",
+    "expected": "PRJ-002, PRJ-008",
+    "obtained": "PRJ-002, PRJ-008",
+    "ok": true
+  },
+  {
+    "id": "P0.2-b",
+    "scenario": "P0.2",
+    "label": "Catégorie du blocage de PRJ-002",
+    "expected": "SENSORY_PERFORMANCE",
+    "obtained": "SENSORY_PERFORMANCE",
+    "ok": true
+  },
+  {
+    "id": "P0.2-c",
+    "scenario": "P0.2",
+    "label": "Référence de déblocage trouvée pour PRJ-002",
+    "expected": "PRJ-001 (POTENTIAL_RECOVERY_REFERENCE)",
+    "obtained": "PRJ-001 (POTENTIAL_RECOVERY_REFERENCE)",
+    "ok": true
+  },
+  {
+    "id": "P0.2-d",
+    "scenario": "P0.2",
+    "label": "Piste de déblocage avec preuves source et blocage",
+    "expected": "BLOCKED_PROJECT_RECOVERY, preuves DOC-PRJ-001 + EV-BLK-PRJ-002",
+    "obtained": "BLOCKED_PROJECT_RECOVERY, preuves DOC-PRJ-001 + EV-BLK-PRJ-002",
+    "ok": true
+  },
+  {
+    "id": "P0.2-e",
+    "scenario": "P0.2",
+    "label": "La piste ne présente pas la solution comme garantie",
+    "expected": "true",
+    "obtained": "true",
+    "ok": true
+  },
+  {
+    "id": "G-1",
+    "scenario": "Garde-fou",
+    "label": "PRJ-008 (2 points communs seulement) : références de déblocage de niveau moyen, jamais fort",
+    "expected": "PRJ-001 MEDIUM, PRJ-006 MEDIUM",
+    "obtained": "PRJ-001 MEDIUM, PRJ-006 MEDIUM",
+    "ok": true
+  },
+  {
+    "id": "G-2",
+    "scenario": "Garde-fou",
+    "label": "PRJ-001 SUCCESSFUL sans activité récente reste SUCCESSFUL",
+    "expected": "SUCCESSFUL / DORMANT",
+    "obtained": "SUCCESSFUL / DORMANT",
+    "ok": true
+  },
+  {
+    "id": "G-3",
+    "scenario": "Garde-fou",
+    "label": "PRJ-004 SUSPENDED depuis plus de 180 jours garde son statut",
+    "expected": "SUSPENDED / DORMANT",
+    "obtained": "SUSPENDED / DORMANT",
+    "ok": true
+  },
+  {
+    "id": "G-4",
+    "scenario": "Garde-fou",
+    "label": "Aucune piste en double (deduplication_key unique)",
+    "expected": "6",
+    "obtained": "6",
+    "ok": true
+  },
+  {
+    "id": "G-5",
+    "scenario": "Garde-fou",
+    "label": "Prospects : aucun besoin inventé (known_need vide)",
+    "expected": "null, null, null",
+    "obtained": "null, null, null",
+    "ok": true
+  },
+  {
+    "id": "G-6",
+    "scenario": "Garde-fou",
+    "label": "Toute preuve citée par une piste existe",
+    "expected": "true",
+    "obtained": "true",
+    "ok": true
+  },
+  {
+    "id": "G-7",
+    "scenario": "Garde-fou",
+    "label": "Aucun code technique dans les textes lus par le commercial",
+    "expected": "0",
+    "obtained": "0",
+    "ok": true
+  },
+  {
+    "id": "NS-1",
+    "scenario": "North Star (indicateur de test)",
+    "label": "Pistes attendues par DATA_V3 retrouvées, sans piste en trop",
+    "expected": "6/6 retrouvées, 0 en trop",
+    "obtained": "6/6 retrouvées, 0 en trop",
+    "ok": true
+  }
+]

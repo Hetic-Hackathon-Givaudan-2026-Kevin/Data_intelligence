@@ -5,7 +5,7 @@
       "name": "Maison Nova Drinks",
       "sector": "Boissons",
       "country": "France",
-      "account_manager": "Thomas Leroy",
+      "account_manager": "KAM A (fictif)",
       "relationship_status": "Client stratégique",
       "last_updated": "05/11/2026"
     },
@@ -165,7 +165,7 @@
       "name": "Nordic Food Industries",
       "sector": "Agroalimentaire",
       "country": "Danemark",
-      "account_manager": "Marie Curie",
+      "account_manager": "KAM B (fictif)",
       "relationship_status": "Actif",
       "last_updated": "04/11/2026"
     },
@@ -341,7 +341,7 @@
       "name": "Alimenta Distribution",
       "sector": "Distribution alimentaire",
       "country": "Espagne",
-      "account_manager": "Marc Lelièvre",
+      "account_manager": "KAM C (fictif)",
       "relationship_status": "Actif",
       "last_updated": "02/11/2026"
     },
@@ -452,7 +452,7 @@
       "name": "PepsiCo",
       "sector": "Boissons & Snacks",
       "country": "États-Unis",
-      "account_manager": "Thomas Leroy",
+      "account_manager": "KAM A (fictif)",
       "relationship_status": "Client stratégique",
       "last_updated": "01/11/2026"
     },
@@ -645,7 +645,7 @@
       "name": "Danone",
       "sector": "Produits laitiers",
       "country": "France",
-      "account_manager": "Claire Moreau",
+      "account_manager": "KAM D (fictif)",
       "relationship_status": "Actif",
       "last_updated": "30/10/2026"
     },
@@ -765,7 +765,7 @@
       "name": "Nestlé",
       "sector": "Nutrition",
       "country": "Suisse",
-      "account_manager": "Pierre Martin",
+      "account_manager": "KAM E (fictif)",
       "relationship_status": "Actif",
       "last_updated": "28/10/2026"
     },

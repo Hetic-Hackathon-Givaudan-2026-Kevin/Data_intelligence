@@ -226,3 +226,17 @@ def test_banc_resultats_complets_et_v1_reproductible():
     assert set(v2) >= {"par_rubrique", "garde_fou", "justesse_statut", "retours_rules_v1", "depassements_delai",
                        "temps_moyen_s"}
     assert (DATA / "cas_test" / "resultats_v1_v2.md").read_text(encoding="utf-8").count("## ") >= 3
+
+
+def test_point_coche_sans_detail_sans_none(api):
+    """Un point coché sans détail dans les notes ne doit pas produire « Vérifier auprès du client : None »."""
+    _, client = api
+    corps = {"opportunity_id": "O-01", "collected_points": ["client_objectives", "technical_constraints"],
+             "answers": [{"information_sought": "client_objectives",
+                          "answer": "Lancer une gamme de boissons fonctionnelles l'an prochain."}],
+             "notes": "Goût et coût sont les freins cités."}
+    reponse = client.post("/v2/meetings/report?mode=rules_v1", json=corps)
+    assert reponse.status_code == 200
+    actions = reponse.json()["next_actions"]
+    assert not any("None" in action for action in actions)
+    assert "Vérifier auprès du client : contraintes techniques (point coché, sans détail dans les notes)." in actions

@@ -4,7 +4,7 @@
     "name": "string (nom fictif)",
     "sector": "string",
     "country": "string",
-    "account_manager": "string (nom fictif)",
+    "account_manager": "string (rôle fictif, jamais un nom de personne)",
     "relationship_status": "string",
     "last_updated": "JJ/MM/AAAA"
   },

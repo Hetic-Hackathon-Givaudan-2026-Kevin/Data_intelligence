@@ -228,7 +228,7 @@ CRITERES_QUALIFIES = ["estimated_potential", "feasibility", "complexity"]  # sai
 SEUIL_HIGH, SEUIL_MEDIUM = GRILLE["seuils"]["high"], GRILLE["seuils"]["medium"]
 
 FICHIER_OFF = DOSSIER.parent / "signaux" / "signaux_marche.json"
-GIVAUDAN = "Rapport intégré Givaudan 2025 (giv-2025-integrated-report.pdf)"
+GIVAUDAN = "Rapport intégré Givaudan 2025 (https://www.givaudan.com/files/giv-2025-integrated-report.pdf)"
 
 
 def valeur_qualifiee(q, champ):
@@ -355,8 +355,7 @@ def construire_signaux(signaux_off):
                          "l'import, pas le coût réel du client."),
          "source_type": "commodity_price", "source_date": "2026-09-30", "confidence": "medium",
          "evidence_type": "fact", "is_real_source": True,
-         "source_ref": ("https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/010002028 "
-                        "(échantillon : D:/open_data/insee_ippmp_sucre/010002028.csv)")},
+         "source_ref": "https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/010002028"},
         {"id": "S-09", "client_id": None, "category": "Nouvelle référence",
          "description": ("Givaudan cite la demande de transparence, de produits durables et clean label, et "
                          "d'ingrédients naturels parmi les tendances de sa stratégie 2030 (rapport intégré "
@@ -376,8 +375,7 @@ def construire_signaux(signaux_off):
          "source_type": "regulation", "source_date": "2012-10-02", "confidence": "high",
          "evidence_type": "fact", "is_real_source": True,
          "source_ref": ("https://ec.europa.eu/food/food-feed-portal/screen/food-flavourings/search/details/"
-                        "POL-FFL-IMPORT-3388 (échantillon : D:/open_data/eu_food_flavourings/"
-                        "food_flavourings_200.json)")},
+                        "POL-FFL-IMPORT-3388")},
     ]
 
 

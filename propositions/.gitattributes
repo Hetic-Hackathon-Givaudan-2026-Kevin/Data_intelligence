@@ -1,0 +1,2 @@
+# Les correctifs gardent leurs fins de ligne telles quelles (git am échoue sur des fins de ligne Windows)
+*.patch -text

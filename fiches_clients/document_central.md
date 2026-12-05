@@ -85,7 +85,7 @@ DONNÉES DU CLIENT
 
 | Secteur | Pays | Responsable commercial | Statut | Mise à jour |
 |---|---|---|---|---|
-| Boissons | France | Thomas Leroy | Client stratégique | 05/11/2026 |
+| Boissons | France | KAM A (fictif) | Client stratégique | 05/11/2026 |
 
 Projets actifs : **3** · Opportunités détectées : **2** · À qualifier : **1**
 
@@ -132,7 +132,7 @@ Client stratégique avec trois projets actifs et un échange récent sur une nou
 
 | Secteur | Pays | Responsable commercial | Statut | Mise à jour |
 |---|---|---|---|---|
-| Agroalimentaire | Danemark | Marie Curie | Actif | 04/11/2026 |
+| Agroalimentaire | Danemark | KAM B (fictif) | Actif | 04/11/2026 |
 
 Projets actifs : **2** · Opportunités détectées : **3** · À qualifier : **1**
 
@@ -179,7 +179,7 @@ Client actif avec deux projets en cours et plusieurs pistes d'amélioration iden
 
 | Secteur | Pays | Responsable commercial | Statut | Mise à jour |
 |---|---|---|---|---|
-| Distribution alimentaire | Espagne | Marc Lelièvre | Actif | 02/11/2026 |
+| Distribution alimentaire | Espagne | KAM C (fictif) | Actif | 02/11/2026 |
 
 Projets actifs : **1** · Opportunités détectées : **1** · À qualifier : **0**
 
@@ -221,7 +221,7 @@ Distributeur avec un projet actif et une première piste liée à une tendance d
 
 | Secteur | Pays | Responsable commercial | Statut | Mise à jour |
 |---|---|---|---|---|
-| Boissons & Snacks | États-Unis | Thomas Leroy | Client stratégique | 01/11/2026 |
+| Boissons & Snacks | États-Unis | KAM A (fictif) | Client stratégique | 01/11/2026 |
 
 Projets actifs : **4** · Opportunités détectées : **3** · À qualifier : **2**
 
@@ -270,7 +270,7 @@ Client stratégique avec quatre projets actifs, centrés sur la réduction du su
 
 | Secteur | Pays | Responsable commercial | Statut | Mise à jour |
 |---|---|---|---|---|
-| Produits laitiers | France | Claire Moreau | Actif | 30/10/2026 |
+| Produits laitiers | France | KAM D (fictif) | Actif | 30/10/2026 |
 
 Projets actifs : **2** · Opportunités détectées : **1** · À qualifier : **1**
 
@@ -312,7 +312,7 @@ Client actif avec deux projets en cours et une question récente sur le végéta
 
 | Secteur | Pays | Responsable commercial | Statut | Mise à jour |
 |---|---|---|---|---|
-| Nutrition | Suisse | Pierre Martin | Actif | 28/10/2026 |
+| Nutrition | Suisse | KAM E (fictif) | Actif | 28/10/2026 |
 
 Projets actifs : **3** · Opportunités détectées : **2** · À qualifier : **1**
 

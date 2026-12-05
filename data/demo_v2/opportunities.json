@@ -35,7 +35,7 @@
           ]
         },
         {
-          "text": "Signal de marché rattaché (tendance de marché, 31/12/2022, S-02) : Part des nouveaux produits boissons fonctionnelles en France : +100 % entre 2020 et 2022 (Open Food Facts). Petit échantillon : 139 produits en 2020, 172 en 2022. Produits référencés, pas des ventes.",
+          "text": "Signal de marché rattaché (tendance de marché, 31/12/2022, S-02) : Part des nouveaux produits boissons fonctionnelles en France : +100 % entre 2020 et 2022 (Open Food Facts). Petit échantillon : 139 produits en 2020, 172 en 2022. Produits référencés, pas des ventes. Donnée ancienne : plus d'un an avant le signal le plus récent (05/11/2026), à réactualiser.",
           "evidence_type": "fact",
           "sources": [
             "S-02"
@@ -292,7 +292,7 @@
           ]
         },
         {
-          "text": "Hypothèse : Signal de marché rattaché (tendance de marché, 31/12/2022, S-05) : Part des nouveaux produits alternatives végétales à la viande et aux laitiers en France : +30 % entre 2020 et 2022 (Open Food Facts ; 500 produits en 2020, 404 en 2022). Chiffre français : le client est en Suède, la tendance n'y est pas mesurée.",
+          "text": "Hypothèse : Signal de marché rattaché (tendance de marché, 31/12/2022, S-05) : Part des nouveaux produits alternatives végétales à la viande et aux laitiers en France : +30 % entre 2020 et 2022 (Open Food Facts ; 500 produits en 2020, 404 en 2022). Chiffre français : le client est en Suède, la tendance n'y est pas mesurée. Donnée ancienne : plus d'un an avant le signal le plus récent (22/10/2026), à réactualiser.",
           "evidence_type": "hypothesis",
           "sources": [
             "S-05"

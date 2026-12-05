@@ -57,6 +57,25 @@ uvicorn main:app --env-file .env --port 8000
 
 Swagger : http://localhost:8000/docs. Pour l'API RAG, voir le README du dépôt Gr03-Marvels-MD4.
 
+## Installation de l'API data (routes `/v2` et `/gor/v1`)
+
+Depuis la racine du dépôt, avec **Python 3.11** :
+
+```bash
+pip install -r requirements.txt
+python -m pytest -q                                   # 472 tests réussis attendus
+uvicorn --app-dir data/api main:app --port 8001
+```
+
+Swagger : http://localhost:8001/docs (section « GOR V3 » pour les routes `/gor/v1`).
+
+Vidéo de démo Swagger des routes /gor/v1 : [`docs/demo/demo_swagger_gor_G03.mp4`](docs/demo/demo_swagger_gor_G03.mp4).
+
+**Dépendances externes :**
+
+- **Ollama**, seulement pour le mode `llm_v2` du compte rendu (`POST /v2/meetings/report?mode=llm_v2`), facultatif : sans Ollama, l'API revient aux règles (`rules_v1`).
+- **Les routes `/gor/v1` n'ont besoin d'aucun service externe** : elles lisent des fichiers JSON. Le jeu GOR V3 est copié dans `data/gor/donnees_v3/` ; la variable facultative `GOR_DATA_DIR` permet de lire un autre dossier (voir `.env.example` et `data/api/README.md`).
+
 ## Reproduire la partie data/
 
 Le jeu de démo v2 et son API, depuis la racine du dépôt (Python 3.11, Ollama
